@@ -1,0 +1,53 @@
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { AGENTES_GRUPOS, buscarAgente, porId } = require('../js/agentes.js');
+const LabCore = require('../laboratorio/js/lab-core.js');
+
+const carga = (f, nombre) => vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8') + ';' + nombre);
+const REF = carga('referencia.js', 'REF_AGENTS');
+const MECHS = carga('mecanismos.js', 'MECHS');
+const todos = AGENTES_GRUPOS.flatMap(g => g.agentes);
+
+test('ids únicos y cada agente tiene ficha o laboratorio', () => {
+  assert.equal(new Set(todos.map(a => a.id)).size, todos.length);
+  todos.forEach(a => assert.ok(a.nombre && (a.fichas.length || a.lab), a.id));
+});
+
+test('todas las fichas de Referencia aparecen y existen', () => {
+  const usadas = new Set(todos.flatMap(a => a.fichas));
+  REF.forEach(r => assert.ok(usadas.has(r.id), 'falta ficha ' + r.id));
+  usadas.forEach(id => assert.ok(REF.some(r => r.id === id), 'ficha inexistente ' + id));
+});
+
+test('todos los mecanismos aparecen y existen', () => {
+  const usados = new Set(todos.flatMap(a => a.mecs));
+  MECHS.forEach(m => assert.ok(usados.has(m.num), 'falta mecanismo ' + m.num));
+  usados.forEach(n => assert.ok(MECHS.some(m => m.num === n)));
+});
+
+test('todos los módulos del laboratorio aparecen y su archivo está cargado', () => {
+  const enLab = LabCore.GROUPS.flatMap(g => g.agents.map(a => a.id)).sort();
+  assert.deepEqual(todos.filter(a => a.lab).map(a => a.lab).sort(), enLab);
+});
+
+test('fichas compartidas llevan nota', () => {
+  const veces = {};
+  todos.forEach(a => a.fichas.forEach(f => { veces[f] = (veces[f] || 0) + 1; }));
+  todos.filter(a => a.fichas.some(f => veces[f] > 1)).forEach(a => assert.ok(a.nota, a.id + ' sin nota'));
+});
+
+test('buscarAgente', () => {
+  assert.equal(buscarAgente('tens').lab, 'tens');
+  assert.equal(buscarAgente('ondah').lab, null);
+  assert.equal(buscarAgente('zzz'), null);
+});
+
+test('porId encuentra fichas aunque la lista de Referencia tenga huecos', () => {
+  todos.flatMap(a => a.fichas).forEach(id => assert.equal(porId(REF, id).id, id));
+  // eslint-disable-next-line no-sparse-arrays
+  assert.equal(porId([{ id: 'a' }, , { id: 'b' }], 'b').id, 'b');
+  assert.equal(porId(REF, 'zzz'), null);
+});

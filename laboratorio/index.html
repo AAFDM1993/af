@@ -60,6 +60,15 @@
   var $ = function (id) { return document.getElementById(id); };
   var portada = $('portada'), modulo = $('modulo'), volver = $('volver');
 
+  /* Dentro de la app principal (?embed=1): sin cabecera propia y avisando la altura al marco. */
+  if (/[?&]embed=1(&|$)/.test(location.search)) {
+    document.body.classList.add('embed');
+    document.documentElement.style.overflow = document.body.style.overflow = 'hidden'; /* el desplazamiento lo hace la app */
+    var aviso = function () { parent.postMessage({ labHeight: document.body.offsetHeight }, '*'); };
+    if (window.ResizeObserver) new ResizeObserver(aviso).observe(document.body);
+    window.addEventListener('load', aviso);
+  }
+
   function drawPortada() {
     portada.innerHTML = '';
     LabCore.portadaGroups(LabCore.registered()).forEach(function (g) {

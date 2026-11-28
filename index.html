@@ -843,6 +843,23 @@ input.sim-slider { width: 100%; accent-color: var(--accent2); }
 .agent-card.correct { outline: 2px solid var(--green); }
 .agent-card.incorrect { outline: 2px solid var(--red); }
 .agent-card.disabled { pointer-events: none; opacity: .85; }
+
+/* ─── CENTRO POR AGENTE ───────────────────────────────────────── */
+.ag-grupo { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin: 18px 0 8px; }
+.ag-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.ag-card { display: flex; flex-direction: column; gap: 4px; text-align: left; font: inherit; cursor: pointer; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border2); border-radius: 12px; color: var(--text); }
+.ag-card:hover, .ag-card:focus-visible { border-color: var(--accent); background: var(--surface2); }
+.ag-nombre { font-size: 14px; font-weight: 600; }
+.ag-que { font-size: 11px; color: var(--text3); }
+.ag-volver, .ag-vista { font: inherit; font-size: 13px; cursor: pointer; padding: 8px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border2); color: var(--text2); }
+.ag-titulo { font-size: 20px; font-weight: 700; margin: 14px 0 8px; color: var(--text); }
+.ag-aviso, .ag-falta { font-size: 12px; margin-bottom: 12px; color: var(--text2); }
+.ag-aviso { border-left: 3px solid #e0a52b; padding: 6px 10px; background: var(--surface); }
+.ag-nota { margin-bottom: 12px; font-size: 12px; }
+.ag-vistas { display: flex; gap: 8px; margin-bottom: 14px; }
+.ag-vista.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.ag-caja .mech-card { margin-top: 12px; }
+.ag-marco { display: block; width: 100%; height: 80vh; border: 0; border-radius: 12px; background: #fbf6f0; }
 </style>
 </head>
 <body>
@@ -864,6 +881,14 @@ input.sim-slider { width: 100%; accent-color: var(--accent2); }
 
 <!-- PAGES -->
 <div class="main">
+
+  <!-- PAGE: AGENTES -->
+  <div class="page" id="page-agentes">
+    <div class="section-eyebrow">Todo en un solo lugar</div>
+    <div class="section-title">Agentes físicos</div>
+    <div class="section-sub">Elige un agente para ver su ficha y su laboratorio con esquemas, dosis, seguridad y casos.</div>
+    <div id="agentes-content"></div>
+  </div>
 
   <!-- PAGE: FLUJOGRAMA -->
   <div class="page active" id="page-flow">
@@ -971,6 +996,10 @@ input.sim-slider { width: 100%; accent-color: var(--accent2); }
     </div>
   </div>
 
+  <div class="nav-item" onclick="showPage('agentes',this)">
+    <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+    <span class="nav-label">Agentes</span>
+  </div>
   <div class="nav-item active" onclick="showPage('flow',this)">
     <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg></span>
     <span class="nav-label">Flujograma</span>
@@ -1026,7 +1055,8 @@ input.sim-slider { width: 100%; accent-color: var(--accent2); }
 <script src="js/farmacologia.js?v=2"></script>
 <script src="js/dolor.js?v=2"></script>
 <script src="js/pruebas.js?v=2"></script>
-<script src="js/simulador.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/simulador.js?v=4"></script>
+<script src="js/agentes.js?v=1"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>

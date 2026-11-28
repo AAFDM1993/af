@@ -242,3 +242,26 @@ test('evaluateSliders: los límites validMin/validMax cuentan como correctos', (
   const r = evaluateSliders(agent, values);
   assert.equal(r.allOk, true);
 });
+
+/* ===== SEGURIDAD: exclusiones según las contraindicaciones de la Referencia ===== */
+const EXCLUSIONES_REFERENCIA = {
+  marcapasos: ['galv', 'diad', 'hvpc', 'trabert', 'tc'],
+  embarazo: ['galv', 'diad', 'hvpc', 'trabert', 'tc'],
+  trombosis: ['galv', 'diad', 'hvpc', 'trabert', 'tc'],
+  neoplasia: ['galv', 'diad', 'hvpc', 'trabert', 'tc'],
+  metal: ['galv', 'tc'],
+  piel: ['galv', 'diad', 'trabert', 'tc'],
+};
+
+test('las comorbilidades excluyen los agentes que la Referencia contraindica', () => {
+  Object.entries(EXCLUSIONES_REFERENCIA).forEach(([id, agentes]) => {
+    const com = SIM_COMORBILIDADES.find(c => c.id === id);
+    agentes.forEach(a => assert.ok(com.excludes.includes(a), `${id} debe excluir ${a}`));
+  });
+});
+
+test('con marcapasos ningún caso conserva un agente de corriente contraindicado', () => {
+  const com = SIM_COMORBILIDADES.find(c => c.id === 'marcapasos');
+  SIM_CASES.forEach(c => survivingAgents(c, com).forEach(a =>
+    assert.ok(!['galv', 'diad', 'hvpc', 'trabert', 'tc', 'tens', 'inter', 'us', 'mag', 'rusa', 'ondah'].includes(a.agentBase), `${c.id}: ${a.agentBase}`)));
+});

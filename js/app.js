@@ -371,9 +371,17 @@ function buildRef() {
     };
     tabs.appendChild(t);
 
-    const p = document.createElement('div');
+    const p = buildRefPanel(a);
     p.className = 'ref-panel' + (i===0?' active':'');
     p.id = 'ref-panel-'+a.id;
+    cont.appendChild(p);
+  });
+}
+
+/* Panel completo de un agente (lo usan Referencia y la sección Agentes). */
+function buildRefPanel(a) {
+    const p = document.createElement('div');
+    p.className = 'ref-panel';
 
     // Header
     const hdr = document.createElement('div'); hdr.className='ref-agent-header';
@@ -500,8 +508,7 @@ function buildRef() {
     const cb = document.createElement('div'); cb.className='contra-box';
     cb.innerHTML = `<div class="contra-title">⚠ Contraindicaciones principales</div>${a.contra}`;
     p.appendChild(cb);
-    cont.appendChild(p);
-  });
+    return p;
 }
 
 /* ===== MECANISMOS ===== */
@@ -1036,6 +1043,7 @@ function buildDolor() {
 
 /* ===== INIT ===== */
 renderFlow('start');
+buildAgentes();
 buildRef();
 buildMech();
 buildDolor();

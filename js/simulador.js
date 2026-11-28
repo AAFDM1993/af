@@ -671,17 +671,17 @@ const SIM_CASES = [
 
 const SIM_COMORBILIDADES = [
   { id:'marcapasos', label:'Marcapasos / dispositivo electrónico implantado',
-    excludes:['tens','inter','us','mag','rusa','ondah'] },
+    excludes:['tens','inter','us','mag','rusa','ondah','galv','diad','hvpc','trabert','tc'] },
   { id:'embarazo', label:'Embarazo (zona tratada abdominal/lumbar/pélvica)',
-    excludes:['tens','inter','us','mag','laser','rusa','oc','ondah'] },
+    excludes:['tens','inter','us','mag','laser','rusa','oc','ondah','galv','diad','hvpc','trabert','tc'] },
   { id:'metal', label:'Implante metálico en la zona tratada',
-    excludes:['inter','us'] },
+    excludes:['inter','us','galv','tc'] },
   { id:'trombosis', label:'Trombosis venosa activa / TVP',
-    excludes:['tens','inter','us','rusa','ondah','oc','termo','ir'] },
+    excludes:['tens','inter','us','rusa','ondah','oc','termo','ir','galv','diad','hvpc','trabert','tc'] },
   { id:'piel', label:'Piel lesionada / herida abierta en la zona',
-    excludes:['tens','us','termo','hidro','ir'] },
+    excludes:['tens','us','termo','hidro','ir','galv','diad','trabert','tc'] },
   { id:'neoplasia', label:'Neoplasia activa en la zona tratada',
-    excludes:['tens','inter','us','mag','laser','rusa','oc','ondah','termo','ir'] },
+    excludes:['tens','inter','us','mag','laser','rusa','oc','ondah','termo','ir','galv','diad','hvpc','trabert','tc'] },
 ];
 
 /* ===== SIMULADOR — GENERADOR DE PACIENTE ===== */

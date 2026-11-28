@@ -16,3 +16,7 @@ header.top span{font-size:18px;opacity:.9}
 .agente small{display:block;font-size:13px;font-weight:normal}
 #modulo[hidden],#portada[hidden]{display:none}
 @media(max-width:640px){body{font-size:18px}header.top{padding:10px 12px}#portada{padding:12px}}
+
+/* Dentro de la app principal */
+body.embed{min-height:0;margin:0}
+body.embed header.top{display:none}
