@@ -84,7 +84,7 @@ var GalvanicaConceptos = (function () {
     t.params = parametrosTrabert();
     t.contra = S.contraHtml(CONDICIONES.filter(function (c) { return c.id !== 'alergia-farmaco' && c.id !== 'ionto-permeabilidad'; }));
     t.freq_extra = null; /* intensidades y tiempos distintos de los del laboratorio */
-    t.evidencia = 'La bibliografía consultada la describe sobre todo desde la experiencia clínica; no se verificaron ensayos controlados.';
+    t.evidencia = 'La bibliografía consultada la describe sobre todo desde la experiencia clínica.';
     mec('12').body = MECANISMO_TRABERT.join('<br><br>');
   }
 

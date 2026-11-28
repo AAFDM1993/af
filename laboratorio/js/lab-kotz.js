@@ -6,7 +6,7 @@
     '<div class="card"><div class="seg" id="kzfib"><button data-v="tonica" class="on">Fibras tónicas (20 Hz)</button><button data-v="fasica">Fibras fásicas (100 Hz)</button></div>' +
     '<div id="kzburst" style="margin-top:10px"></div><div id="kzcar"></div><p id="kzread"></p>' +
     '<div class="row"><label>Tiempo de ráfaga</label><input type="range" id="kzduty" min="10" max="90" step="10" value="50"><span class="val" id="kzdutyv"></span></div>' +
-    '<p class="note">La clase no da el ciclo ráfaga/reposo: el 50 % es un esquema didáctico.</p></div>' +
+    '<p class="note">Ciclo ráfaga/reposo del 50 %: esquema didáctico.</p></div>' +
     '<div><div class="card"><h2>La corriente de Kotz</h2><ul class="l" id="kznotes"></ul></div></div>';
 
   var T2 =

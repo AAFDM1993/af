@@ -84,7 +84,7 @@
           root.getElementById('hdtrow').hidden = !has;
           root.getElementById('hdtitle').textContent = m.nombre + (m.alcance === 'total' ? ' (aplicación total)' : ' (aplicación parcial)');
           root.getElementById('hdnota').textContent = m.nota;
-          root.getElementById('hdmin').textContent = m.minutos ? ('Tiempo: ' + (m.minutos[0] === m.minutos[1] ? m.minutos[0] : m.minutos[0] + ' a ' + m.minutos[1]) + ' min') : 'La clase no indica un tiempo para esta modalidad.';
+          root.getElementById('hdmin').textContent = m.minutos ? ('Tiempo: ' + (m.minutos[0] === m.minutos[1] ? m.minutos[0] : m.minutos[0] + ' a ' + m.minutos[1]) + ' min') : 'Ajuste el tiempo según la tolerancia.';
           var v = root.getElementById('hdverd'); v.innerHTML = '';
           if (has) {
             root.getElementById('hdsvg').innerHTML = thermometer(sel, temp);

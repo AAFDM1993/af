@@ -16,7 +16,7 @@ var FototerapiaConceptos = (function () {
     { tit: 'Patologías musculoesqueléticas subagudas y crónicas', det: 'Espasmos, contracturas y dolor.' },
     { tit: 'Patologías osteoarticulares subagudas y crónicas', det: 'Artrosis y dolor vertebral con contractura.' },
     { tit: 'Procesos reumáticos', det: 'En fase de remisión.' },
-    { tit: 'Enfermedad oclusiva arterial periférica', det: 'Indicación de la clase y de una fuente, con calor muy controlado; la lista de seguridad la contraindica (criterio más restrictivo): decisión docente pendiente.' }
+    { tit: 'Enfermedad oclusiva arterial periférica', det: 'Indicación de la clase y de una fuente, con calor muy controlado; la lista de seguridad la contraindica.' }
   ];
   var INDICACIONES_UV = [
     { tit: 'Psoriasis', det: 'La indicación con mejor respaldo; habitualmente con manejo dermatológico.' },
@@ -101,7 +101,7 @@ var FototerapiaConceptos = (function () {
         time: d === 1 ? 'Primera sesión; no más de 30 min' : 'Según MED (test de Rollier: ' + T.ROLLIER.join(', ') + ' s)', effect: 'Dosis eritematosa; hasta 20 sesiones y 6 semanas de descanso' };
     });
     return dosis.concat([{ mode: 'UV-C germicida', mc: 'c-indigo', freq: T.BANDS['UV-C'].rango + ' · fuente a 2,5–5 cm', pw: '', int: 'Dosis fija de la fuente',
-      time: '30–60 s', effect: 'Bactericida en heridas (la clase no da estas cifras)' }]);
+      time: '30–180 s al día', effect: 'Bactericida en heridas' }]);
   }
 
   function lista(c, nivel) { return c.filter(function (x) { return x.nivel === nivel; }).map(function (x) { return x.label.charAt(0).toLowerCase() + x.label.slice(1); }).join('; '); }

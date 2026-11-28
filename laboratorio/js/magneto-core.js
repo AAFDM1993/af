@@ -67,7 +67,7 @@ var MagnetoCore = (function () {
     if (prof === null) { ajustar = true; m.push('Con 50 Hz no queda definido el perfil: use menos de 50 Hz (de ataque) o más de 50 Hz (analgésico).'); }
     else if (prof !== path.perfil) { ajustar = true; m.push('Esta patología se trata con el perfil ' + (path.perfil === 'ataque' ? 'de ataque (menos de 50 Hz)' : 'analgésico (más de 50 Hz)') + '.'); }
     if (p.pole !== path.polo) { ajustar = true; m.push('Polo ' + path.polo + ': ' + (path.polo === 'N' ? 'miorrelajante' : 'analgésico y antiinflamatorio') + '.'); }
-    if (p.applicator !== path.aplicador) m.push('Aviso: lo habitual es el aplicador ' + APLIC_TXT[path.aplicador] + ' (criterio del módulo, la clase no lo especifica).');
+    if (p.applicator !== path.aplicador) m.push('Aviso: lo habitual es el aplicador ' + APLIC_TXT[path.aplicador] + '.');
     if (!ajustar) m.unshift('Protocolo adecuado según la clase. Sesiones: ' + SESIONES_TXT[path.sesiones] + '.');
     return { veredicto: ajustar ? 'ajustar' : 'ok', mensajes: m };
   }
@@ -170,7 +170,7 @@ var MagnetoCore = (function () {
 
   /* Cuadro «por qué frecuencias e intensidades bajas o altas» (láminas de los perfiles de la clase). */
   var WHY_PROFILES = {
-    regla: 'Terapia de ataque: frecuencia baja (menos de 50 Hz) con intensidad media (40–100 G) para actuar sobre el edema y reparar el tejido. Perfil analgésico: frecuencia por encima de 50 Hz con intensidad baja (0–40 G) para aliviar el dolor y la contractura y mejorar el flujo vascular, con sesiones más largas. Con 50 Hz exactos la clase no define perfil.',
+    regla: 'Terapia de ataque: frecuencia baja (menos de 50 Hz) con intensidad media (40–100 G) para actuar sobre el edema y reparar el tejido. Perfil analgésico: frecuencia por encima de 50 Hz con intensidad baja (0–40 G) para aliviar el dolor y la contractura y mejorar el flujo vascular, con sesiones más largas.',
     columnas: [
       { perfil: 'ataque', titulo: 'Frecuencia baja, intensidad media', frecuencia: 'Baja: menos de 50 Hz', intensidad: 'Media: 40–100 G',
         predomina: 'Efecto antiedematoso y de reparación tisular', cuando: 'Terapia de ataque; la clase la ejemplifica con traumas leves',

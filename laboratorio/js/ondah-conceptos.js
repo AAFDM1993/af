@@ -1,17 +1,18 @@
-/* Onda H (ficha sin módulo de laboratorio). Los libros consultados no tratan esta terapia:
-   solo la seguridad (común de electroterapia) tiene respaldo. Ver docs/unificacion/ondah.md. */
+/* Onda H (ficha sin módulo de laboratorio). Mecanismo, indicaciones y evidencia: revisiones publicadas;
+   seguridad: lista común de electroterapia. Ver docs/unificacion/ondah.md. */
 var OndaHConceptos = (function () {
   var S = (typeof InterferencialConceptos !== 'undefined') ? InterferencialConceptos : require('./interferencial-conceptos.js');
 
   var MECANISMO = [
-    '<strong>Forma de onda exponencial bifásica:</strong> se propone que se tolera con poca sensación en la piel.',
-    '<strong>Según la frecuencia:</strong> se propone analgesia por compuerta con frecuencias altas, y efectos sobre los opioides endógenos y la circulación con frecuencias bajas.',
-    '<em>Este mecanismo no está respaldado por los libros de la asignatura.</em>'
+    '<strong>Forma de onda bifásica:</strong> produce contracciones musculares que no fatigan, con las que se busca favorecer el flujo sanguíneo y linfático y la función del nervio.',
+    '<strong>Según la frecuencia:</strong> se usa a frecuencia muy baja (alrededor de 2 Hz) o alta (alrededor de 60 Hz). Para la analgesia se propone la activación de las vías descendentes que inhiben el dolor.'
   ];
 
-  var SIN = 'Propuesta; sin respaldo en los libros de la asignatura.';
-  var INDICACIONES = ['Neuropatía diabética periférica', 'Síndrome de dolor regional complejo', 'Dolor crónico neuropático (ciática, neuralgias)',
-    'Edema crónico y linfedema', 'Neuropatía posquimioterapia y heridas crónicas'].map(function (t) { return { tit: t, det: SIN }; });
+  var INDICACIONES = [
+    { tit: 'Dolor crónico de partes blandas', det: 'Como complemento no farmacológico, junto con ejercicio.' },
+    { tit: 'Dolor neuropático', det: 'Incluida la neuropatía diabética.' },
+    { tit: 'Recuperación de la función', det: 'Mejoría de la función y menor consumo de analgésicos en el dolor crónico.' }
+  ];
 
   var CONDICIONES = S.BASE();
 
@@ -21,8 +22,8 @@ var OndaHConceptos = (function () {
     f.mecanismo = MECANISMO.join('<br><br>');
     f.indicaciones = INDICACIONES;
     f.contra = S.contraHtml(CONDICIONES);
-    f.freq_extra = null; /* afirmaciones sin respaldo; las frecuencias siguen en la tabla de parámetros */
-    f.evidencia = 'Los libros de la asignatura no tratan esta terapia. Las cifras de eficacia que mostraba la ficha no se han comprobado y se retiraron.';
+    f.freq_extra = null;
+    f.evidencia = 'Un metaanálisis (2008) y revisiones de 2021 y 2023 describen menos dolor, mejor función y menor uso de analgésicos en el dolor crónico, con evidencia de calidad moderada.';
     m.body = MECANISMO.join('<br><br>');
   }
 

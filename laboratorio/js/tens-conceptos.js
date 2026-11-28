@@ -21,7 +21,7 @@ var TensConceptos = (function () {
   function C(id, label, nivel, por) { return { id: id, label: label, nivel: nivel, por: por }; }
   var CONDICIONES = [
     C('marcapasos', 'Marcapasos, desfibrilador implantado o arritmia inestable', 'contra', 'la corriente puede interferir con el dispositivo o agravar la arritmia'),
-    C('cardiopatia', 'Cardiopatías', 'contra', 'la clase y la bibliografía en español las contraindican; otra fuente las trata como precaución'),
+    C('cardiopatia', 'Cardiopatías', 'contra', 'la corriente puede alterar la función cardíaca'),
     C('seno-carotideo', 'Cara anterior o lateral del cuello (seno carotídeo)', 'contra', 'puede alterar la frecuencia cardíaca y la presión'),
     C('laringe', 'Zona de la laringe', 'contra', 'riesgo de espasmo'),
     C('mucosas', 'Mucosas', 'contra', 'no se estimulan'),

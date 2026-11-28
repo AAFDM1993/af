@@ -69,8 +69,8 @@ var ChcConceptos = (function () {
     f.mecanismo = texto;
     f.indicaciones = pre('CHC', INDICACIONES).concat(pre('Parafina', P.INDICACIONES), pre('Crioterapia', F.INDICACIONES));
     f.params = parametros().concat(P.parametros(), F.parametros(), [
-      { mode: 'Baño de contraste', mc: 'c-purple', freq: '38–44 °C / 10–15 °C alternados', pw: '',
-        int: 'Ciclos de 3–4 min calor y 1 min frío; 4–6 ciclos', time: '16–30 min', effect: 'Alternancia vasodilatación–vasoconstricción (la clase no da estas cifras)' }]);
+      { mode: 'Baño de contraste', mc: 'c-purple', freq: '38–40 °C / 10–18 °C alternados', pw: '',
+        int: 'Ciclos de 3 min calor y 1 min frío; 5 repeticiones', time: '20 min', effect: 'Alternancia vasodilatación–vasoconstricción' }]);
     f.freq_extra = null; /* repetía cifras distintas a las de la clase */
     f.contra = [seguridadHtml('Compresas calientes', CONDICIONES), seguridadHtml('Parafina', P.CONDICIONES),
       seguridadHtml('Crioterapia', F.CONDICIONES), '<strong>Baño de contraste — contraindicado:</strong> ' + CONTRASTE + '.'].join('<br><br>');

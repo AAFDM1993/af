@@ -47,3 +47,9 @@ Lista común (ver interferencial.md) con estos cambios:
 | Estado mental que impide cooperar | Contra | L1 p303 | |
 | Alergia al fármaco | Contra (iontoforesis) | clase; L1 p318 | |
 | Calor, hielo o ultrasonido previos | Contra (iontoforesis) | L3 p281–282 | **Discrepa:** L1 p315 propone aplicar agentes antes para aumentar la penetración |
+
+## Actualización 2026-11-28: polaridad en iontoforesis (corregida)
+La clase mostraba lidocaína, novocaína y xilocaína en el cátodo y piroxicam, ibuprofeno y diclofenaco en el ánodo. Quedó al revés:
+anestésicos locales (cationes) en el ánodo (+) y antiinflamatorios (aniones) en el cátodo (−).
+Respaldo: L1 p317 y L3 p281 (anestésicos); https://pmc.ncbi.nlm.nih.gov/articles/PMC6320882 (regla de cargas).
+Diclofenaco catódico: https://pubmed.ncbi.nlm.nih.gov/16827697/ . Ibuprofeno y piroxicam: se deducen por ser aniones; sin fuente directa.

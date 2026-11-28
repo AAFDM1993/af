@@ -22,14 +22,14 @@ var EmsConceptos = (function () {
     I('Circulación y edema por falta de movimiento', 'Bombeo muscular. No lo use en el edema inflamatorio.'),
     I('Electrostretching', 'Estiramiento del músculo acortado con estimulación de agonista y antagonista.'),
     I('Parálisis central y espasticidad', 'La reducción de la espasticidad es temporal.'),
-    I('Incontinencia urinaria de esfuerzo', 'Junto con ejercicios del suelo pélvico; la clase no da parámetros para esta indicación.'),
+    I('Incontinencia urinaria de esfuerzo', 'Junto con ejercicios del suelo pélvico.'),
     I('Dolor crónico', 'Protocolo de la clase.')
   ];
 
   function C(id, label, nivel, por) { return { id: id, label: label, nivel: nivel, por: por }; }
   var CONDICIONES = [
     C('marcapasos', 'Marcapasos, desfibrilador u otro dispositivo electrónico implantado, o arritmia inestable', 'contra', 'la corriente puede interferir con el dispositivo o agravar la arritmia'),
-    C('cardiopatia', 'Cardiopatías', 'contra', 'contraindicación de la clase; otra fuente las trata como precaución'),
+    C('cardiopatia', 'Cardiopatías', 'contra', 'contraindicación de la clase'),
     C('torax', 'Tórax y área cardíaca', 'contra', 'riesgo de arritmia o de interferir con la respiración'),
     C('craneo', 'Aplicación transcraneal o sobre el cerebro', 'contra', 'la corriente no debe atravesar el encéfalo'),
     C('seno-carotideo', 'Cara anterior o lateral del cuello (seno carotídeo)', 'contra', 'puede alterar la frecuencia cardíaca y la presión'),

@@ -56,15 +56,15 @@ var HidroterapiaConceptos = (function () {
 
   function rango(a, b) { return a === b ? String(a) : a + '–' + b; }
   /* Cifras que la clase no da y la ficha ya tenía: se conservan marcadas. */
-  var FUERA = { piscina: { time: '20–45 min, 2–3 veces por semana (la clase no da el tiempo)' },
-    'whirlpool-frio': { freq: '10–15 °C (la clase no la da)', time: '5–10 min (la clase no lo da)' } };
+  var FUERA = { piscina: { time: '10–30 min (15–20 min como máximo en mayores, hipertensos o cardiópatas)' },
+    'whirlpool-frio': { freq: '10–15 °C', time: '5–15 min' } };
   function parametros() {
     return T.MODALITIES.map(function (m) {
       var x = FUERA[m.id] || {};
       return { mode: m.nombre, mc: m.id === 'whirlpool-frio' ? 'c-purple' : 'c-blue',
-        freq: m.tempMinC !== null ? rango(m.tempMinC, m.tempMaxC) + ' °C' : (x.freq || 'La clase no da temperatura'), pw: '',
+        freq: m.tempMinC !== null ? rango(m.tempMinC, m.tempMaxC) + ' °C' : (x.freq || 'Según tolerancia'), pw: '',
         int: m.alcance === 'total' ? 'Aplicación total' : 'Aplicación parcial',
-        time: m.minutos ? rango(m.minutos[0], m.minutos[1]) + ' min' : (x.time || 'La clase no da tiempo'), effect: m.nota };
+        time: m.minutos ? rango(m.minutos[0], m.minutos[1]) + ' min' : (x.time || 'Según tolerancia'), effect: m.nota };
     });
   }
 

@@ -40,10 +40,10 @@ test('evaluateTrabert: pulso farádico, intensidad y tiempo', () => {
 });
 
 test('drugPole y polarEffect', () => {
-  assert.equal(G.drugPole('lidocaína'), 'catodo');
-  assert.equal(G.drugPole('Xilocaina'), 'catodo');
-  assert.equal(G.drugPole('ibuprofeno'), 'anodo');
-  assert.equal(G.drugPole('diclofenaco'), 'anodo');
+  assert.equal(G.drugPole('lidocaína'), 'anodo');
+  assert.equal(G.drugPole('Xilocaina'), 'anodo');
+  assert.equal(G.drugPole('ibuprofeno'), 'catodo');
+  assert.equal(G.drugPole('diclofenaco'), 'catodo');
   assert.equal(G.drugPole('agua'), null);
   assert.ok(/alcalina/.test(G.polarEffect('catodo').reaccion));
   assert.ok(/ácida/.test(G.polarEffect('anodo').reaccion));

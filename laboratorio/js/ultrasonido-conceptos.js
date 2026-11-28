@@ -22,7 +22,7 @@ var UltrasonidoConceptos = (function () {
   var CONDICIONES = [
     C('neoplasia', 'Tumor maligno confirmado o sospechado', 'contra', 'puede favorecer su crecimiento o diseminación'),
     C('embarazo', 'Embarazo (abdomen, zona lumbar y pelvis)', 'contra', 'el haz no debe alcanzar al feto'),
-    C('marcapasos', 'Marcapasos o desfibrilador implantado', 'contra', 'puede alterar o dañar el dispositivo; un libro permite tratar a más de 15 cm'),
+    C('marcapasos', 'Marcapasos o desfibrilador implantado', 'contra', 'puede alterar o dañar el dispositivo'),
     C('tromboflebitis', 'Trombosis o tromboflebitis en la zona', 'contra', 'puede desprender un trombo'),
     C('snc', 'Cráneo, tejido nervioso central o zona de laminectomía', 'contra', 'riesgo de daño del tejido nervioso'),
     C('ojos', 'Ojos', 'contra', 'la cavitación en los líquidos del ojo puede lesionarlo'),

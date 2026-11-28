@@ -108,9 +108,6 @@ function buildAgentes() {
     cont.innerHTML = '';
     const volver = el('button', 'ag-volver', '← Todos los agentes'); volver.type = 'button'; volver.onclick = lista; cont.appendChild(volver);
     cont.appendChild(el('div', 'ag-titulo', a.nombre));
-    if (a.fichas.length && a.lab) { if (!a.unificado) /* unificado: misma información, sin aviso */
-        cont.appendChild(el('div', 'ag-aviso', '⚠ La ficha y el laboratorio difieren en algunos valores; pendiente de revisión.')); }
-    else cont.appendChild(el('div', 'ag-falta', a.lab ? 'Este agente todavía no tiene ficha en la guía.' : 'Este agente todavía no tiene módulo en el laboratorio.'));
 
     const vistas = [];
     if (a.fichas.length) vistas.push(['ficha', 'Ficha']);

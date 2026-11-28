@@ -4,13 +4,13 @@ var HidroCore = (function () {
 
   var MODALITIES = [
     { id: 'hubbard', nombre: 'Tanque de Hubbard', alcance: 'total', tempMinC: 35, tempMaxC: 37, minutos: [20, 20],
-      nota: 'Tanque de acero inoxidable en forma de mariposa, 1 514 L de agua a 36 °C en promedio (la clase no da rango: se tolera 35–37 °C). Llenado 30 min, terapia 20 min, evacuación 7 min; 4 o 5 pacientes por llenado; desinfección con sablón. Turbina directa: relajante muscular y analgésica; indirecta: espasticidad y dolor exacerbado. Movilizaciones libres, activas, asistidas y pasivas.' },
+      nota: 'Tanque de acero inoxidable en forma de mariposa, 1 514 L de agua a 36 °C en promedio (se tolera 35–37 °C). Llenado 30 min, terapia 20 min, evacuación 7 min; 4 o 5 pacientes por llenado; desinfección con sablón. Turbina directa: relajante muscular y analgésica; indirecta: espasticidad y dolor exacerbado. Movilizaciones libres, activas, asistidas y pasivas.' },
     { id: 'piscina', nombre: 'Piscina terapéutica', alcance: 'total', tempMinC: 35, tempMaxC: 36, minutos: null,
       nota: 'Aplicación total de 35 a 36 °C: ejercicio acuático con flotabilidad (menor carga articular) y resistencia del agua.' },
     { id: 'whirlpool', nombre: 'Whirlpool caliente', alcance: 'parcial', tempMinC: 38, tempMaxC: 39, minutos: null,
       nota: 'Aplicación parcial de 38 a 39 °C: facilita el movimiento y los ejercicios en estados subagudos y crónicos y el estiramiento de contracturas (aplicación previa o simultánea).' },
     { id: 'whirlpool-frio', nombre: 'Whirlpool frío', alcance: 'parcial', tempMinC: null, tempMaxC: null, minutos: null,
-      nota: 'Agua fría: modula el dolor y la inflamación en esguinces y distensiones. La clase no da su temperatura.' },
+      nota: 'Agua fría: modula el dolor y la inflamación en esguinces y distensiones.' },
     { id: 'sauna', nombre: 'Sauna', alcance: 'total', tempMinC: 45, tempMaxC: 50, minutos: [30, 30],
       nota: 'Aire seco a 45–50 °C (a nivel del techo 80–100 °C). Su conductividad térmica es 20 veces menor que la del vapor de agua. Efectos terapéuticos después de 30 min.' },
     { id: 'turco', nombre: 'Baño turco (romano)', alcance: 'total', tempMinC: 38, tempMaxC: 45, minutos: [30, 30],
@@ -20,7 +20,7 @@ var HidroCore = (function () {
     { id: 'ablucion', nombre: 'Abluciones', alcance: 'parcial', tempMinC: null, tempMaxC: null, minutos: [3, 5],
       nota: 'Esponja o paño frío que no debe calentarse; 3 a 5 min (total 10–15 min). Indicado en estados febriles y de ansiedad.' },
     { id: 'contraste', nombre: 'Baño de contraste', alcance: 'parcial', tempMinC: null, tempMaxC: null, minutos: null,
-      nota: 'Alterna agua fría y caliente; la clase no da tiempos ni temperaturas.' }
+      nota: 'Alterna agua fría y caliente.' }
   ];
 
   function getModality(id) {
@@ -30,7 +30,7 @@ var HidroCore = (function () {
   }
   function checkTemperature(id, tempC) {
     var m = getModality(id);
-    if (m.tempMinC === null) throw new Error('la clase no da temperatura para: ' + id);
+    if (m.tempMinC === null) throw new Error('sin temperatura definida para: ' + id);
     var b = K.band(tempC, m.tempMinC, m.tempMaxC);
     return b === 'ventana' ? 'ok' : b;
   }

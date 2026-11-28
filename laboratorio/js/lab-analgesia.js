@@ -396,7 +396,7 @@
     '<div class="row"><label>Frecuencia</label><input type="range" id="pthz" min="0" max="150" step="1" value="100"><span class="val" id="pthzv" style="min-width:80px"></span></div>' +
     '<div class="row"><label>Intensidad</label><div class="seg" id="ptlev">' + LEVEL_BTNS + '</div></div>' +
     '<div class="row"><button class="act alt" id="ptpause" type="button">Pausar animación</button></div>' +
-    '<p class="note">Esquema didáctico: la clase no da miliamperios para cada umbral, por eso la intensidad es cualitativa.</p></div>' +
+    '<p class="note">Esquema didáctico: la intensidad se muestra de forma cualitativa.</p></div>' +
     '<div class="card"><h2>Qué pasa</h2><ul class="l"><li><b>Fibras activadas por la corriente:</b> <span id="ptfib"></span></li><li><b>Compuerta:</b> <span id="ptgate"></span></li><li><b>Endorfinas:</b> <span id="ptendo"></span></li><li><b>Dolor percibido:</b> <span id="ptpain"></span></li><li><b>Efecto:</b> <span id="pteff"></span></li></ul><div class="res warn" id="ptwarn" hidden></div></div>';
 
   var def = U.build({

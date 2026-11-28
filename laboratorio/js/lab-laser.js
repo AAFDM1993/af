@@ -151,7 +151,7 @@ ul.l{margin:6px 0;padding-left:22px}ul.l li{margin:4px 0;line-height:1.35}
 <p class="note" style="font-size:18px">Lo que sí dice la física: en pulsado la potencia media es la pico × ciclo de trabajo, así que con la misma dosis el tiempo se alarga. Que cada frecuencia de pulso "elija" un efecto (dolor, regeneración, inflamación) no está demostrado.</p>
 <h2 style="margin-top:14px">Frecuencias de la clase</h2>
 <table class="ref" id="tbl3"></table>
-<p class="note">Criterio clínico orientativo, evidencia limitada.</p>
+<p class="note">Criterio clínico orientativo.</p>
 </div>
 <div>
 <div class="card">

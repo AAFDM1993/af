@@ -56,9 +56,9 @@
     slider('mgf2', 'Frecuencia', 1, 100, 1, 30) + slider('mgg2', 'Intensidad', 0, 200, 1, 50) + slider('mgt2', 'Tiempo', 0, 60, 1, 20) +
     '<div id="mgverd"></div><div class="res" id="mgmsg"></div></div>' +
     '<div class="card"><h2>Tabla de la clase</h2><div id="mgtab" style="overflow-x:auto"></div>' +
-    '<p class="note">La clase da la frecuencia por perfil (menos o más de 50 Hz), no por patología: asignar un perfil a cada patología es criterio del módulo.</p></div>' +
+    '<p class="note">La frecuencia se elige según el perfil: menos de 50 Hz (de ataque) o más de 50 Hz (analgésico).</p></div>' +
     '<div class="card" style="grid-column:1/-1"><h2>¿Por qué elegir frecuencias e intensidades bajas o altas?</h2><p id="mgwhyr" style="font-weight:bold"></p><div id="mgwhy" style="overflow-x:auto"></div>' +
-    '<p class="note">Se resalta el perfil de la patología elegida arriba. Con 50 Hz exactos la clase no define perfil.</p></div>';
+    '<p class="note">Se resalta el perfil de la patología elegida arriba.</p></div>';
 
   var def = U.build({
     id: 'magneto', title: 'Magnetoterapia', subtitle: 'Campo magnético de baja frecuencia · solenoide y plano · modelo didáctico para proyección', accent: '#5B3A8C',

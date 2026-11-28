@@ -102,7 +102,7 @@ var LaserCore = (function () {
     if (fr < 0.1) m.push('Solo llega ' + Math.round(fr * 100) + ' % de la luz al tejido blanco: es un blanco profundo para 830 nm. Verifique el contacto con la piel y la técnica (varios puntos o barrido) antes de pensar en cambiar la dosis.');
     if (p.mode === 'pulsado' && p.hz > 0) {
       const e = classFrequencyEffect(p.hz), lab = { dolor: 'dolor', regeneracion: 'regeneración', inflamacion: 'inflamación', 'sin rango': 'ningún rango' }[e];
-      m.push('Con ' + p.hz + ' Hz la clase lo asocia con ' + lab + ' (criterio orientativo, evidencia limitada).');
+      m.push('Con ' + p.hz + ' Hz la clase lo asocia con ' + lab + ' (criterio orientativo).');
     }
     if (caso.areaCm2 >= 10 && p.method === 'punteado') m.push('Área de ' + caso.areaCm2 + ' cm²: con punteado use varios puntos o cambie a barrido.');
     if (p.method === 'bano') m.push('Con baño la sonda está a distancia: la dosis por cm² baja, ajuste el tiempo para compensar.');

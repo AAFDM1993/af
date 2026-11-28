@@ -23,7 +23,8 @@ var GalvanicaCore = (function () {
   }
 
   function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-  var NEG = ['lidocaina', 'novocaina', 'xilocaina'], POS = ['piroxicam', 'ibuprofeno', 'diclofenaco'];
+  /* El fármaco se coloca en el electrodo de su misma carga, que lo repele: anestésicos locales (cationes) en el ánodo; AINE (aniones) en el cátodo. */
+  var NEG = ['piroxicam', 'ibuprofeno', 'diclofenaco'], POS = ['lidocaina', 'novocaina', 'xilocaina'];
   function drugPole(drug) {
     var d = norm(drug);
     if (NEG.indexOf(d) > -1) return 'catodo';

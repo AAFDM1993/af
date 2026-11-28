@@ -851,6 +851,15 @@ body::before {
 .ag-ampliar { display: inline-block; margin: 0 0 10px; padding: 9px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
 .ag-ampliar:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
 @media (min-width: 769px) { .tissue-esquema svg { max-height: max(360px, calc(100vh - 250px)); } }
+.usc { margin: 20px 0 14px; padding: 18px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius-lg); }
+.usc-titulo { font-weight: 700; margin-bottom: 4px; }
+.usc-nota { font-size: 12px; color: var(--text2); margin-bottom: 12px; }
+.usc-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.usc-campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--text2); }
+.usc-campo input, .usc-campo select { font: inherit; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--surface2); color: var(--text); }
+.usc-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; text-align: center; margin-bottom: 14px; padding: 12px; border-radius: var(--radius-md); background: var(--surface2); }
+.usc-res div { display: flex; flex-direction: column; font-size: 11px; color: var(--text2); }
+.usc-res b { font-size: 22px; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -1056,7 +1065,7 @@ body::before {
 <script src="laboratorio/js/magneto-conceptos.js"></script>
 <script src="laboratorio/js/oc-conceptos.js"></script>
 <script src="laboratorio/js/tc-conceptos.js"></script>
-<script src="js/agentes.js?v=8"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/agentes.js?v=9"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>

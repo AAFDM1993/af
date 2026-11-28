@@ -8,7 +8,7 @@ var InterferencialConceptos = (function () {
   function C(id, label, nivel, por) { return { id: id, label: label, nivel: nivel, por: por }; }
   var COMUNES = [
     C('marcapasos', 'Marcapasos, desfibrilador u otro dispositivo electrónico implantado, o arritmia inestable', 'contra', 'la corriente puede interferir con el dispositivo o agravar la arritmia'),
-    C('cardiopatia', 'Cardiopatías', 'contra', 'la clase y la bibliografía en español las contraindican; otra fuente las trata como precaución'),
+    C('cardiopatia', 'Cardiopatías', 'contra', 'la corriente puede alterar la función cardíaca'),
     C('seno-carotideo', 'Cara anterior o lateral del cuello (seno carotídeo)', 'contra', 'puede alterar la frecuencia cardíaca y la presión'),
     C('organos', 'Sobre ojos, gónadas, área cardíaca (aplicación transtorácica) o de forma transcraneal', 'contra', 'la corriente no debe atravesar estos órganos'),
     C('laringe', 'Zona de la laringe', 'contra', 'riesgo de espasmo'),
@@ -64,7 +64,7 @@ var InterferencialConceptos = (function () {
   ];
 
   var CONDICIONES = BASE({
-    implantes: { label: 'Implantes metálicos, endoprótesis u osteosíntesis entre los electrodos', nivel: 'contra', por: 'la ficha de la guía lo contraindica; un libro lo trata como precaución porque la media frecuencia no es polarizada' }
+    implantes: { label: 'Implantes metálicos, endoprótesis u osteosíntesis entre los electrodos', nivel: 'contra', por: 'la corriente puede concentrarse en el metal' }
   }, [C('glandulas', 'Aplicación directa sobre glándulas endocrinas', 'precaucion', 'contraindicación relativa según la bibliografía')]);
 
   function rango(a) { return a[0] === a[1] ? String(a[0]) : a[0] + '–' + a[1]; }

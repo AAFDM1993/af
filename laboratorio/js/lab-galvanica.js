@@ -16,7 +16,7 @@
     '<div class="row"><label>Intensidad</label><input type="range" id="gvma" min="0" max="20" step="0.1" value="6"><span class="val" id="gvmav"></span></div>' +
     '<div class="row"><label>Duración</label><input type="range" id="gvmin" min="0" max="30" step="1" value="15"><span class="val" id="gvminv"></span></div>' +
     '<p id="gvrange" class="note"></p><div id="gvv"></div><div class="res" id="gvm"></div>' +
-    '<div class="row"><label>Fármaco (iontoforesis)</label><select id="gvdrug"></select></div><p id="gvdrugr"></p><p class="note">Revisión pendiente: los libros de la asignatura dan polaridad positiva a los anestésicos locales, lo contrario de lo que muestra este selector. Confirme la polaridad del preparado antes de aplicar.</p></div>' +
+    '<div class="row"><label>Fármaco (iontoforesis)</label><select id="gvdrug"></select></div><p id="gvdrugr"></p><p class="note">El fármaco se coloca bajo el electrodo de su misma carga: anestésicos locales en el ánodo (+) y antiinflamatorios en el cátodo (−). Confirme la polaridad del preparado.</p></div>' +
     '<div class="card"><h2>Trabert</h2>' +
     '<div class="row"><label>Pulso</label><input type="range" id="gvtp" min="0.5" max="14" step="0.5" value="2"><span class="val" id="gvtpv"></span></div>' +
     '<div class="row"><label>Pausa</label><input type="range" id="gvtq" min="0" max="10" step="0.5" value="5"><span class="val" id="gvtqv"></span></div>' +

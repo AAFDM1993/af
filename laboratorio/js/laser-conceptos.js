@@ -28,7 +28,7 @@ var LaserConceptos = (function () {
     C('embarazo', 'Embarazo (abdomen y zona lumbar)', 'contra', 'se desconocen los efectos sobre el feto'),
     C('anestesia', 'Sensibilidad térmica alterada en la zona', 'contra', 'no percibe el calentamiento del aplicador'),
     C('cognitivo', 'Confusión o deterioro mental que impide responder', 'contra', 'no puede avisar de molestias'),
-    C('fotosensibilidad', 'Fotosensibilidad o medicamentos fotosensibilizantes', 'contra', 'posible reacción de la piel; un libro limita el problema a la luz ultravioleta'),
+    C('fotosensibilidad', 'Fotosensibilidad o medicamentos fotosensibilizantes', 'contra', 'posible reacción de la piel; sobre todo con luz ultravioleta'),
     C('tatuajes', 'Tatuajes densos en la zona', 'contra', 'el pigmento absorbe la luz y se calienta'),
     C('hematoma', 'Hematoma reciente', 'precaucion', 'descarte sangrado activo antes de aplicar'),
     C('marcapasos', 'Marcapasos', 'precaucion', 'contraindicación relativa en la bibliografía'),
@@ -57,7 +57,7 @@ var LaserConceptos = (function () {
     var uso = { dolor: 'Alivio del dolor', regeneracion: 'Reparación de tejidos', inflamacion: 'Procesos inflamatorios' };
     return L.FREQ_BANDS.map(function (b) {
       var hasta = b.efecto === 'inflamacion' ? ' a ' + b.max : ' a menos de ' + b.max;
-      return { val: b.min + hasta + ' Hz', mc: 'c-pink', fibra: b.nombre, desc: 'Asociación de la clase; criterio orientativo con evidencia limitada.', uso: uso[b.efecto] };
+      return { val: b.min + hasta + ' Hz', mc: 'c-pink', fibra: b.nombre, desc: 'Asociación orientativa de la clase.', uso: uso[b.efecto] };
     });
   }
 
@@ -68,7 +68,7 @@ var LaserConceptos = (function () {
     f.mecanismo = MECANISMO.join('<br><br>');
     f.indicaciones = INDICACIONES;
     f.params = parametros();
-    f.freq_extra_intro = 'En pulsado, la potencia media es la pico por el ciclo de trabajo, así que para la misma dosis el tiempo se alarga. Que una frecuencia concreta elija un efecto no está demostrado. Por debajo de 500 Hz la clase no asigna efecto.';
+    f.freq_extra_intro = 'En pulsado, la potencia media es la pico por el ciclo de trabajo, así que para la misma dosis el tiempo se alarga. Por debajo de 500 Hz no se asigna un efecto.';
     f.freq_extra = frecuencias();
     f.contra = CONTRA_HTML;
     f.evidencia = EVIDENCIA;

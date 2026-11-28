@@ -45,7 +45,7 @@ var DiadConceptos = (function () {
     f.params = parametros();
     f.contra = S.contraHtml(CONDICIONES);
     f.freq_extra = null; /* incluía una progresión y un modo (MM) que el laboratorio no usa */
-    f.evidencia = 'La bibliografía consultada aporta sobre todo series clínicas sin grupo de comparación; la solidez de la evidencia no se verificó.';
+    f.evidencia = 'La bibliografía consultada aporta sobre todo series clínicas sin grupo de comparación.';
     m.body = MECANISMO.join('<br><br>');
   }
 

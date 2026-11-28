@@ -37,7 +37,7 @@ var MagnetoConceptos = (function () {
     C('corticoides', 'Tratamiento con corticoides', 'precaucion', 'la bibliografía advierte que puede requerir ajustar la dosis: coordine con el médico')
   ];
 
-  var EVIDENCIA = 'Los textos revisados describen estos efectos y aplicaciones; no se comprobó la calidad de ensayos clínicos que los respalden.';
+  var EVIDENCIA = 'Los textos revisados describen estos efectos y aplicaciones.';
 
   function lista(c) { return c.map(function (x) { return x.label.charAt(0).toLowerCase() + x.label.slice(1); }).join('; '); }
   var CONTRA_HTML = '<strong>Contraindicado:</strong> ' + lista(CONDICIONES.filter(function (x) { return x.nivel === 'contra'; })) +

@@ -726,7 +726,7 @@ var MagnetoAnim = (function () {
     }
     function style() {
       R.ttl.textContent = shapeName(shape) + ' · ' + fxHz(hz) + ' Hz';
-      R.nt2.textContent = shape === 'tres-cuartos' ? 'La clase solo nombra la forma «tres cuartos»: este dibujo es un criterio didáctico.' : '';
+      R.nt2.textContent = shape === 'tres-cuartos' ? 'Dibujo didáctico de la forma «tres cuartos».' : '';
       R.nt.textContent = 'Animación ralentizada: ' + fxHz(hz) + ' Hz se muestran a ' + K.fx(M.visualHz(hz), 1) + ' ciclos por segundo.';
       R.svg.setAttribute('aria-label', 'Forma de onda ' + shapeName(shape).toLowerCase() + ' a ' + fxHz(hz) + ' Hz. La animación está ralentizada: se ven ' + K.fx(M.visualHz(hz), 1) + ' ciclos por segundo.');
     }
