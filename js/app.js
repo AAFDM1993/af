@@ -546,6 +546,9 @@ function buildTime() {
     hdr.appendChild(iconEl); hdr.appendChild(info);
     panel.appendChild(hdr);
 
+    const esquema = document.createElement('div'); esquema.className = 'tissue-esquema';
+    panel.appendChild(esquema);
+
     const barDiv = document.createElement('div'); barDiv.className='timeline-bar';
     t.phases.forEach(ph => {
       const seg = document.createElement('div'); seg.className='tbar-seg';
@@ -592,6 +595,7 @@ function buildTime() {
       panel.appendChild(tn);
     }
     cont.appendChild(panel);
+    TiemposEsquemas.render(esquema, t.id); /* solo avanza mientras se ve */
   });
 }
 
