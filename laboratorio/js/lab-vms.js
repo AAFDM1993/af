@@ -46,7 +46,7 @@
         U.slider(root, 'vmhz2', function (v) { return v + ' Hz'; }, upd);
         upd();
       } },
-      { title: 'Seguridad', html: U.safeHtml('vm'), init: function (root) { U.fill(root.getElementById('vmind'), ['Fortalecimiento de vientres musculares']); U.checker(root, 'vmchk', V.CONDITIONS); } },
+      { title: 'Seguridad', html: U.safeHtml('vm'), init: function (root) { U.fill(root.getElementById('vmind'), VmsConceptos.INDICACIONES.map(function (i) { return i.det ? i.tit + ': ' + i.det : i.tit; })); U.checker(root, 'vmchk', V.CONDITIONS); } },
       { title: 'Caso clínico', html: U.caseHtml('vm'), init: function (root) {
         U.cases(root, 'vmcases', V.CASES, {
           apto: { label: '¿Es apto/a?', type: 'select', options: [['si', 'Sí'], ['no', 'No']] },

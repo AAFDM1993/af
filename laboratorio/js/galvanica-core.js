@@ -4,11 +4,14 @@ var GalvanicaCore = (function () {
 
   function galvanicRange(areaCm2) { return { minMA: 0.1 * areaCm2, maxMA: 0.2 * areaCm2 }; }
 
+  var DOSIS = { minutos: [15, 20], sesionesMax: 20 };
+  var TRABERT = { pulsoMs: 2, pausaMs: 5, maxPulsoMs: 10, maxMA: 10, minutos: 10, invertirMin: 5 };
+
   function evaluateGalvanic(p) {
     var r = galvanicRange(p.areaCm2), m = [], v = 'ok';
     if (p.mA > r.maxMA + 1e-9) { v = 'riesgo'; m.push('Por encima de 0,2 mA/cm²: riesgo de quemadura química.'); }
     else if (p.mA < r.minMA - 1e-9) { v = 'ajustar'; m.push('Por debajo de 0,1 mA/cm²: dosis insuficiente.'); }
-    if (p.minutes < 15 || p.minutes > 20) { if (v === 'ok') v = 'ajustar'; m.push('La aplicación dura de 15 a 20 min (sesiones diarias, hasta 20).'); }
+    if (p.minutes < DOSIS.minutos[0] || p.minutes > DOSIS.minutos[1]) { if (v === 'ok') v = 'ajustar'; m.push('La aplicación dura de 15 a 20 min (sesiones diarias, hasta 20).'); }
     if (v === 'ok') m.push('Densidad de corriente adecuada: entre ' + r.minMA.toFixed(1).replace('.', ',') + ' y ' + r.maxMA.toFixed(1).replace('.', ',') + ' mA para este electrodo.');
     return { veredicto: v, mensajes: m };
   }
@@ -32,10 +35,10 @@ var GalvanicaCore = (function () {
 
   function evaluateTrabert(p) {
     var m = [], v = 'ok';
-    if (p.mA > 10) { v = 'riesgo'; m.push('Más de 10 mA: riesgo de quemadura y de dolor intenso; reduzca la intensidad.'); }
-    if (p.pulseMs > 10) { if (v === 'ok') v = 'ajustar'; m.push('El pulso no debe pasar de 10 ms (límite del pulso farádico).'); }
-    if (p.minutes !== 10) { if (v === 'ok') v = 'ajustar'; m.push('La aplicación dura 10 min.'); }
-    if (p.inverted === false && p.minutes === 10) m.push('Si el dolor es difuso, hay que invertir la polaridad a los 5 min.');
+    if (p.mA > TRABERT.maxMA) { v = 'riesgo'; m.push('Más de 10 mA: riesgo de quemadura y de dolor intenso; reduzca la intensidad.'); }
+    if (p.pulseMs > TRABERT.maxPulsoMs) { if (v === 'ok') v = 'ajustar'; m.push('El pulso no debe pasar de 10 ms (límite del pulso farádico).'); }
+    if (p.minutes !== TRABERT.minutos) { if (v === 'ok') v = 'ajustar'; m.push('La aplicación dura 10 min.'); }
+    if (p.inverted === false && p.minutes === TRABERT.minutos) m.push('Si el dolor es difuso, hay que invertir la polaridad a los 5 min.');
     m.push('Frecuencia resultante: ' + Math.round(trabertFreq(p.pulseMs, p.pauseMs)) + ' Hz. Al acomodarse el paciente (hacia los 5 min) reajuste la intensidad.');
     return { veredicto: v, mensajes: m };
   }
@@ -62,7 +65,7 @@ var GalvanicaCore = (function () {
       respuesta: 'No. Las zonas de tromboflebitis son una contraindicación: el estímulo eléctrico y la vasodilatación empeoran la zona y hay riesgo de desprender un trombo.' }
   ];
 
-  return { galvanicRange: galvanicRange, evaluateGalvanic: evaluateGalvanic, polarEffect: polarEffect, drugPole: drugPole, trabertFreq: trabertFreq,
+  return { DOSIS: DOSIS, TRABERT: TRABERT, galvanicRange: galvanicRange, evaluateGalvanic: evaluateGalvanic, polarEffect: polarEffect, drugPole: drugPole, trabertFreq: trabertFreq,
     evaluateTrabert: evaluateTrabert, CONDITIONS: CONDITIONS, INDICATIONS: INDICATIONS, CASES: CASES };
 })();
 if (typeof module !== 'undefined') module.exports = GalvanicaCore;

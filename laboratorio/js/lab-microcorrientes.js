@@ -49,7 +49,7 @@
         U.slider(root, 'mcmin', function (v) { return v + ' min'; }, upd);
         upd();
       } },
-      { title: 'Seguridad', html: U.safeHtml('mc'), init: function (root) { U.fill(root.getElementById('mcind'), M.INDICATIONS); U.checker(root, 'mcchk', M.CONDITIONS); } },
+      { title: 'Seguridad', html: U.safeHtml('mc'), init: function (root) { U.fill(root.getElementById('mcind'), MicrocorrientesConceptos.INDICACIONES.map(function (i) { return i.det ? i.tit + ': ' + i.det : i.tit; })); U.checker(root, 'mcchk', M.CONDITIONS); } },
       { title: 'Caso clínico', html: U.caseHtml('mc'), init: function (root) {
         U.cases(root, 'mccases', M.CASES, {
           apto: { label: '¿Es apto/a?', type: 'select', options: [['si', 'Sí'], ['no', 'No']] },

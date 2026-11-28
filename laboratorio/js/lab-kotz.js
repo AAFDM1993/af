@@ -41,7 +41,7 @@
         U.slider(root, 'kzd', function (v) { return v + ' %'; }, upd);
         upd();
       } },
-      { title: 'Seguridad', html: U.safeHtml('kz'), init: function (root) { U.fill(root.getElementById('kzind'), ['Fortalecimiento muscular']); U.checker(root, 'kzchk', Z.CONDITIONS); } },
+      { title: 'Seguridad', html: U.safeHtml('kz'), init: function (root) { U.fill(root.getElementById('kzind'), KotzConceptos.INDICACIONES.map(function (i) { return i.det ? i.tit + ': ' + i.det : i.tit; })); U.checker(root, 'kzchk', Z.CONDITIONS); } },
       { title: 'Caso clínico', html: U.caseHtml('kz'), init: function (root) {
         U.cases(root, 'kzcases', Z.CASES, {
           apto: { label: '¿Es apto/a?', type: 'select', options: [['si', 'Sí'], ['no', 'No']] },

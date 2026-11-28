@@ -36,7 +36,7 @@ var MicroCore = (function () {
     { id: 'marcapasos', titulo: 'Tendinitis con marcapasos',
       texto: 'Mujer de 66 años con tendinitis del hombro, portadora de marcapasos. Se plantea microcorriente por ser subsensorial. ¿Es apta?',
       spec: { apto: { any: ['no'] } },
-      respuesta: 'No. El marcapasos es una contraindicación aun con corrientes subsensoriales (relativa según la zona): la corriente puede interferir con el dispositivo.' }
+      respuesta: 'No. El marcapasos es una contraindicación aun con corrientes subsensoriales: la corriente puede interferir con el dispositivo.' }
   ];
 
   return { evaluateMicro: evaluateMicro, EFFECTS: EFFECTS, INDICATIONS: INDICATIONS, NOTES: NOTES, CONDITIONS: CONDITIONS, CASES: CASES };

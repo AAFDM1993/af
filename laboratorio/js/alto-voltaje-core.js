@@ -9,16 +9,18 @@ var AltoVoltajeCore = (function () {
     return null;
   }
 
+  var DOSIS = { agudo: { hz: [50, 120], minutos: 20 }, cronico: { hz: [2, 15], minutos: 10 }, voltajeMin: 100 };
+
   function evaluateHV(p) {
     var m = [], v = 'ok';
     if (p.objective === 'agudo') {
-      if (p.hz < 50 || p.hz > 120) { v = 'ajustar'; m.push('Dolor agudo: frecuencia de 50 a 120 Hz.'); }
-      if (p.minutes !== 20) { v = 'ajustar'; m.push('Dolor agudo: 20 minutos, ciclo continuo, electrodos sobre la zona dolorosa.'); }
+      if (p.hz < DOSIS.agudo.hz[0] || p.hz > DOSIS.agudo.hz[1]) { v = 'ajustar'; m.push('Dolor agudo: frecuencia de 50 a 120 Hz.'); }
+      if (p.minutes !== DOSIS.agudo.minutos) { v = 'ajustar'; m.push('Dolor agudo: 20 minutos, ciclo continuo, electrodos sobre la zona dolorosa.'); }
     } else {
-      if (p.hz < 2 || p.hz > 15) { v = 'ajustar'; m.push('Dolor crónico: frecuencia de 2 a 15 Hz.'); }
-      if (p.minutes !== 10) { v = 'ajustar'; m.push('Dolor crónico: 10 minutos, con el electrodo activo más pequeño sobre la zona de dolor.'); }
+      if (p.hz < DOSIS.cronico.hz[0] || p.hz > DOSIS.cronico.hz[1]) { v = 'ajustar'; m.push('Dolor crónico: frecuencia de 2 a 15 Hz.'); }
+      if (p.minutes !== DOSIS.cronico.minutos) { v = 'ajustar'; m.push('Dolor crónico: 10 minutos, con el electrodo activo más pequeño sobre la zona de dolor.'); }
     }
-    if (!(p.volts > 100)) { v = 'ajustar'; m.push('El voltaje terapéutico es mayor de 100 V.'); }
+    if (!(p.volts > DOSIS.voltajeMin)) { v = 'ajustar'; m.push('El voltaje terapéutico es mayor de 100 V.'); }
     if (v === 'ok') m.push('Parámetros adecuados. La sensación es agradable y no se forman efectos térmicos ni químicos en el tejido.');
     return { veredicto: v, mensajes: m };
   }
@@ -47,9 +49,9 @@ var AltoVoltajeCore = (function () {
     { id: 'marcapasos', titulo: 'Contractura con marcapasos',
       texto: 'Hombre de 70 años con una contractura cervical aguda, portador de marcapasos. Se propone alto voltaje. ¿Es apto?',
       spec: { apto: { any: ['no'] } },
-      respuesta: 'No. El marcapasos es una contraindicación (relativa según la zona) y la zona cervical queda cerca del seno carotídeo.' }
+      respuesta: 'No. El marcapasos es una contraindicación y la zona cervical queda cerca del seno carotídeo.' }
   ];
 
-  return { peaksPerSecond: peaksPerSecond, classifyHz: classifyHz, evaluateHV: evaluateHV, EFFECTS: EFFECTS, NOTES: NOTES, CONDITIONS: CONDITIONS, CASES: CASES };
+  return { DOSIS: DOSIS, peaksPerSecond: peaksPerSecond, classifyHz: classifyHz, evaluateHV: evaluateHV, EFFECTS: EFFECTS, NOTES: NOTES, CONDITIONS: CONDITIONS, CASES: CASES };
 })();
 if (typeof module !== 'undefined') module.exports = AltoVoltajeCore;

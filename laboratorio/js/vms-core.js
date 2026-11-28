@@ -3,6 +3,7 @@ var VmsCore = (function () {
   var E = (typeof ElectroCore !== 'undefined') ? ElectroCore : require('./electro-core.js');
 
   /* Según la clase 7: tejido muscular tónico (contracción lenta) 1–200 Hz; fásico (contracción rápida) 40–80 Hz. */
+  var FIBER_HZ = { tonica: [1, 200], fasica: [40, 80] };
   function fiberTarget(hz) {
     if (!(hz >= 1 && hz <= 200)) return null;
     return hz >= 40 && hz <= 80 ? 'ambas' : 'tonica';
@@ -35,9 +36,9 @@ var VmsCore = (function () {
     { id: 'marcapasos', titulo: 'Fortalecimiento con marcapasos',
       texto: 'Mujer de 62 años con debilidad de los glúteos y portadora de marcapasos. Se propone VMS para fortalecer. ¿Es apta?',
       spec: { apto: { any: ['no'] } },
-      respuesta: 'No. El marcapasos es una contraindicación (relativa según la zona): la corriente puede interferir con el dispositivo.' }
+      respuesta: 'No. El marcapasos es una contraindicación: la corriente puede interferir con el dispositivo.' }
   ];
 
-  return { fiberTarget: fiberTarget, evaluateVms: evaluateVms, NOTES: NOTES, CONDITIONS: CONDITIONS, CASES: CASES };
+  return { FIBER_HZ: FIBER_HZ, fiberTarget: fiberTarget, evaluateVms: evaluateVms, NOTES: NOTES, CONDITIONS: CONDITIONS, CASES: CASES };
 })();
 if (typeof module !== 'undefined') module.exports = VmsCore;

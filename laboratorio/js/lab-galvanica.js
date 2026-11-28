@@ -4,7 +4,7 @@
 
   var T1 =
     '<div class="card"><div class="seg" id="gvkind"><button data-v="galv" class="on">Corriente galvánica</button><button data-v="trab">Trabert</button></div><div id="gvwave" style="margin-top:10px"></div><p id="gvread"></p></div>' +
-    '<div><div class="card" id="gvtrab" hidden><h2>Parámetros de Trabert</h2>' +
+    '<div><div class="card"><h2>Mecanismo</h2><div id="gvmec"></div></div><div class="card" id="gvtrab" hidden><h2>Parámetros de Trabert</h2>' +
     '<div class="row"><label>Pulso</label><input type="range" id="gvp" min="0.5" max="12" step="0.5" value="2"><span class="val" id="gvpv"></span></div>' +
     '<div class="row"><label>Pausa</label><input type="range" id="gvq" min="0" max="10" step="0.5" value="5"><span class="val" id="gvqv"></span></div>' +
     '<ul class="l"><li>Vasodilatador, analgésico (SNP) y sedativo (SNC).</li><li>Sensación desagradable, con cansancio al final.</li><li>El pulso rectangular puede llegar hasta 10 ms (límite del pulso farádico).</li></ul></div>' +
@@ -16,7 +16,7 @@
     '<div class="row"><label>Intensidad</label><input type="range" id="gvma" min="0" max="20" step="0.1" value="6"><span class="val" id="gvmav"></span></div>' +
     '<div class="row"><label>Duración</label><input type="range" id="gvmin" min="0" max="30" step="1" value="15"><span class="val" id="gvminv"></span></div>' +
     '<p id="gvrange" class="note"></p><div id="gvv"></div><div class="res" id="gvm"></div>' +
-    '<div class="row"><label>Fármaco (iontoforesis)</label><select id="gvdrug"></select></div><p id="gvdrugr"></p></div>' +
+    '<div class="row"><label>Fármaco (iontoforesis)</label><select id="gvdrug"></select></div><p id="gvdrugr"></p><p class="note">Revisión pendiente: los libros de la asignatura dan polaridad positiva a los anestésicos locales, lo contrario de lo que muestra este selector. Confirme la polaridad del preparado antes de aplicar.</p></div>' +
     '<div class="card"><h2>Trabert</h2>' +
     '<div class="row"><label>Pulso</label><input type="range" id="gvtp" min="0.5" max="14" step="0.5" value="2"><span class="val" id="gvtpv"></span></div>' +
     '<div class="row"><label>Pausa</label><input type="range" id="gvtq" min="0" max="10" step="0.5" value="5"><span class="val" id="gvtqv"></span></div>' +
@@ -40,6 +40,7 @@
         function draw() {
           var p = +$('gvp').value, q = +$('gvq').value;
           $('gvtrab').hidden = kind !== 'trab'; $('gvgalv').hidden = kind !== 'galv';
+          $('gvmec').innerHTML = (kind === 'galv' ? GalvanicaConceptos.MECANISMO : GalvanicaConceptos.MECANISMO_TRABERT).map(function (t) { return '<p>' + t + '</p>'; }).join('');
           if (kind === 'galv') {
             LabWave.line($('gvwave'), { t: [0, 10], v: [1, 1] }, { windowMs: 10, title: 'Corriente continua (galvánica)', annotate: { amp: 'Intensidad constante' }, note: 'Un solo sentido: sin pulsos ni pausas' });
             $('gvread').textContent = 'La intensidad es constante: 0,1 a 0,2 mA por cm² de electrodo, 15 a 20 min.';
@@ -82,7 +83,7 @@
         }
         sel.addEventListener('change', drug); drug(); g(); t();
       } },
-      { title: 'Seguridad', html: U.safeHtml('gv'), init: function (root) { U.fill(root.getElementById('gvind'), G.INDICATIONS); U.checker(root, 'gvchk', G.CONDITIONS); } },
+      { title: 'Seguridad', html: U.safeHtml('gv'), init: function (root) { var C = GalvanicaConceptos; U.fill(root.getElementById('gvind'), C.INDICACIONES.map(function (i) { return i.tit + ': ' + i.det; }).concat(C.INDICACIONES_TRABERT.map(function (i) { return 'Trabert · ' + i.tit + ': ' + i.det; }))); U.checker(root, 'gvchk', G.CONDITIONS); } },
       { title: 'Caso clínico', html: U.caseHtml('gv'), init: function (root) {
         U.cases(root, 'gvcases', G.CASES, {
           apto: { label: '¿Es apto/a?', type: 'select', options: [['si', 'Sí'], ['no', 'No']] },

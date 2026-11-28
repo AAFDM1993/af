@@ -1033,7 +1033,23 @@ function buildDolor() {
 
 /* ===== INIT ===== */
 renderFlow('start');
-TensConceptos.aplicarAGuia(REF_AGENTS, MECHS); /* conceptos unificados */
+/* Conceptos unificados: la ficha y el laboratorio comparten fuente (docs/unificacion/). */
+[TensConceptos,
+  InterferencialConceptos,
+  GalvanicaConceptos,
+  DiadConceptos,
+  AltoVoltajeConceptos,
+  OndaHConceptos,
+  KotzConceptos,
+  ChcConceptos,
+  FototerapiaConceptos,
+  HidroterapiaConceptos,
+  UltrasonidoConceptos,
+  LaserConceptos,
+  MagnetoConceptos,
+  OndasChoqueConceptos,
+  TerapiaCombinadaConceptos]
+  .forEach(c => c.aplicarAGuia(REF_AGENTS, MECHS));
 buildAgentes();
 buildMech();
 buildDolor();

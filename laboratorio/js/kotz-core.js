@@ -36,7 +36,7 @@ var KotzCore = (function () {
     { id: 'marcapasos', titulo: 'Fortalecimiento con marcapasos',
       texto: 'Mujer de 67 años con debilidad de los glúteos y marcapasos. Se plantea Kotz por ser de mediana frecuencia. ¿Es apta?',
       spec: { apto: { any: ['no'] } },
-      respuesta: 'No. El marcapasos es una contraindicación (relativa según la zona): la corriente puede interferir con el dispositivo.' }
+      respuesta: 'No. El marcapasos es una contraindicación: la corriente puede interferir con el dispositivo.' }
   ];
 
   return { CARRIER_HZ: CARRIER_HZ, burstHzFor: burstHzFor, carrierCyclesPerBurst: carrierCyclesPerBurst, evaluateKotz: evaluateKotz, NOTES: NOTES, CONDITIONS: CONDITIONS, CASES: CASES };

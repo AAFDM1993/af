@@ -8,32 +8,32 @@ const AGENTES_GRUPOS = (function () {
   const RUSAS = 'La ficha es compartida: «Corrientes rusas (EMS)» cubre Kotz, EMS y VMS.';
   return [
     { titulo: 'Calor y frío', agentes: [
-      A('chc', 'Compresas calientes (CHC)', ['termo'], ['13'], 'chc', TERMO),
-      A('parafina', 'Parafina', [], [], 'parafina'),
-      A('crioterapia', 'Crioterapia', ['termo'], ['13'], 'crioterapia', TERMO)] },
+      U(A('chc', 'Compresas calientes (CHC)', ['termo'], ['13'], 'chc', TERMO)),
+      U(A('parafina', 'Parafina', ['termo'], ['13'], 'parafina', TERMO)),
+      U(A('crioterapia', 'Crioterapia', ['termo'], ['13'], 'crioterapia', TERMO))] },
     { titulo: 'Luz y agua', agentes: [
-      A('fototerapia', 'Fototerapia (IR y UV)', ['ir', 'uv'], ['14', '15'], 'fototerapia'),
-      A('hidroterapia', 'Hidroterapia', ['hidro'], ['16'], 'hidroterapia')] },
+      U(A('fototerapia', 'Fototerapia (IR y UV)', ['ir', 'uv'], ['14', '15'], 'fototerapia')),
+      U(A('hidroterapia', 'Hidroterapia', ['hidro'], ['16'], 'hidroterapia'))] },
     { titulo: 'Ultrasonido y láser', agentes: [
-      A('ultrasonido', 'Ultrasonido', ['us'], ['3'], 'ultrasonido'),
-      A('laser', 'Láser', ['laser'], ['4'], 'laser')] },
+      U(A('ultrasonido', 'Ultrasonido', ['us'], ['3'], 'ultrasonido')),
+      U(A('laser', 'Láser', ['laser'], ['4'], 'laser'))] },
     { titulo: 'Magnetoterapia', agentes: [
-      A('magneto', 'Magnetoterapia', ['mag'], ['6'], 'magneto')] },
+      U(A('magneto', 'Magnetoterapia', ['mag'], ['6'], 'magneto'))] },
     { titulo: 'Electroterapia', agentes: [
       U(A('tens', 'TENS', ['tens'], ['1'], 'tens')),
-      A('interferencial', 'Interferencial', ['inter'], ['2'], 'interferencial'),
-      A('galvanica', 'Galvánica y Trabert', ['galv', 'trabert'], ['8', '12'], 'galvanica'),
-      A('diadinamicas', 'Diadinámicas', ['diad'], ['9'], 'diadinamicas'),
-      A('alto-voltaje', 'Alto voltaje (CPAV)', ['hvpc'], ['11'], 'alto-voltaje'),
-      A('microcorrientes', 'Microcorrientes', [], [], 'microcorrientes'),
-      A('exponenciales', 'Exponenciales', [], [], 'exponenciales'),
-      A('kotz', 'Kotz (corrientes rusas)', ['rusa'], ['5'], 'kotz', RUSAS),
-      A('ems', 'EMS', ['rusa'], ['5'], 'ems', RUSAS),
-      A('vms', 'VMS', ['rusa'], ['5'], 'vms', RUSAS)] },
+      U(A('interferencial', 'Interferencial', ['inter'], ['2'], 'interferencial')),
+      U(A('galvanica', 'Galvánica y Trabert', ['galv', 'trabert'], ['8', '12'], 'galvanica')),
+      U(A('diadinamicas', 'Diadinámicas', ['diad'], ['9'], 'diadinamicas')),
+      U(A('alto-voltaje', 'Alto voltaje (CPAV)', ['hvpc'], ['11'], 'alto-voltaje')),
+      U(A('microcorrientes', 'Microcorrientes', [], [], 'microcorrientes')),
+      U(A('exponenciales', 'Exponenciales', [], [], 'exponenciales')),
+      U(A('kotz', 'Kotz (corrientes rusas)', ['rusa'], ['5'], 'kotz', RUSAS)),
+      U(A('ems', 'EMS', ['rusa'], ['5'], 'ems', RUSAS)),
+      U(A('vms', 'VMS', ['rusa'], ['5'], 'vms', RUSAS))] },
     { titulo: 'Otros', agentes: [
       A('ondah', 'Onda H', ['ondah'], ['10'], null),
-      A('oc', 'Ondas de choque', ['oc'], ['7'], null),
-      A('tc', 'Terapia combinada', ['tc'], [], null)] }
+      U(A('oc', 'Ondas de choque', ['oc'], ['7'], null)),
+      U(A('tc', 'Terapia combinada', ['tc'], [], null))] }
   ];
 })();
 
@@ -108,9 +108,8 @@ function buildAgentes() {
     cont.innerHTML = '';
     const volver = el('button', 'ag-volver', '← Todos los agentes'); volver.type = 'button'; volver.onclick = lista; cont.appendChild(volver);
     cont.appendChild(el('div', 'ag-titulo', a.nombre));
-    if (a.unificado) { /* sin aviso: misma información en las dos vistas */ }
-    else if (a.fichas.length && a.lab)
-      cont.appendChild(el('div', 'ag-aviso', '⚠ La ficha y el laboratorio difieren en algunos valores; pendiente de revisión.'));
+    if (a.fichas.length && a.lab) { if (!a.unificado) /* unificado: misma información, sin aviso */
+        cont.appendChild(el('div', 'ag-aviso', '⚠ La ficha y el laboratorio difieren en algunos valores; pendiente de revisión.')); }
     else cont.appendChild(el('div', 'ag-falta', a.lab ? 'Este agente todavía no tiene ficha en la guía.' : 'Este agente todavía no tiene módulo en el laboratorio.'));
 
     const vistas = [];

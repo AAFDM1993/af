@@ -7,7 +7,7 @@
     '<div class="row"><label>Segunda corriente</label><input type="range" id="ifamf" min="0" max="250" step="1" value="100"><span class="val" id="ifamfv" style="min-width:110px"></span></div>' +
     '<div class="row"><label>Profundidad de modulación</label><input type="range" id="ifdep" min="0" max="100" step="5" value="100"><span class="val" id="ifdepv" style="min-width:70px"></span></div>' +
     '<h2>Objetivos de esta AMF</h2><ul class="l" id="ifobj"></ul></div>' +
-    '<div><div class="card"><h2>Efectos físicos</h2><ul class="l" id="ifphys"></ul></div><div class="card"><h2>Efectos fisiológicos</h2><ul class="l" id="ifeff"></ul></div></div>';
+    '<div><div class="card"><h2>Mecanismo</h2><div id="ifmec"></div></div><div class="card"><h2>Efectos físicos</h2><ul class="l" id="ifphys"></ul></div><div class="card"><h2>Efectos fisiológicos</h2><ul class="l" id="ifeff"></ul></div></div>';
 
   var T2 =
     '<div class="card"><h2>Aplicación</h2>' +
@@ -35,7 +35,7 @@
         U.slider(root, 'ifdep', function (v) { return v + ' %'; }, draw);
         var ul = $('ifphys'); ul.innerHTML = '';
         I.PHYSICS.forEach(function (p) { var li = U.el('li'); li.appendChild(U.el('b', '', p.nombre + ': ')); li.appendChild(document.createTextNode(p.texto)); ul.appendChild(li); });
-        U.fill($('ifeff'), I.EFFECTS); draw();
+        U.fill($('ifeff'), I.EFFECTS); $('ifmec').innerHTML = InterferencialConceptos.MECANISMO.map(function (t) { return '<p>' + t + '</p>'; }).join(''); draw();
       } },
       { title: 'Dosis y técnica', html: T2, init: function (root) {
         var $ = function (id) { return root.getElementById(id); }, fase = 'aguda', dose = 'mitis';
@@ -49,7 +49,7 @@
         I.TYPES.forEach(function (t) { var li = U.el('li'); li.appendChild(U.el('b', '', t.nombre + ': ')); li.appendChild(document.createTextNode(t.texto)); ul.appendChild(li); });
         U.fill($('ifnotes'), I.NOTES); upd();
       } },
-      { title: 'Seguridad', html: U.safeHtml('if'), init: function (root) { U.fill(root.getElementById('ifind'), I.INDICATIONS); U.checker(root, 'ifchk', I.CONDITIONS); } },
+      { title: 'Seguridad', html: U.safeHtml('if'), init: function (root) { U.fill(root.getElementById('ifind'), InterferencialConceptos.INDICACIONES.map(function (i) { return i.tit + ': ' + i.det; })); U.checker(root, 'ifchk', I.CONDITIONS); } },
       { title: 'Caso clínico', html: U.caseHtml('if'), init: function (root) {
         U.cases(root, 'ifcases', I.CASES, {
           apto: { label: '¿Es apto/a?', type: 'select', options: [['si', 'Sí'], ['no', 'No']] },

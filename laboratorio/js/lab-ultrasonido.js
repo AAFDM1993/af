@@ -37,6 +37,10 @@ input[type=range]{flex:1;min-width:160px;height:32px;accent-color:var(--brown)}
 .case{margin:0 0 10px;font-size:19px;line-height:1.35}
 .reveal{font:inherit;font-weight:bold;padding:8px 18px;border:2px solid var(--brown);border-radius:8px;background:#fff;color:var(--brown);cursor:pointer;transition:background .2s,color .2s}
 .reveal:hover{background:var(--brown);color:#fff}
+.chk{display:block;margin:4px 0;font-size:19px}.chk input{margin-right:8px;transform:scale(1.2)}
+.res{margin-top:10px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:#F2F4FA}
+.res.bad{background:#FBE3E0;border-color:#B3261E}.res.warn{background:#FFF1D6;border-color:#C77700}
+ul.l{margin:6px 0;padding-left:22px}ul.l li{margin:4px 0;line-height:1.35}
 #prop4 .out{font-size:19px}
 .meter{display:grid;grid-template-columns:170px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:8px 0;font-size:19px}
 .bar{height:16px;background:#EFE4D8;border-radius:8px;overflow:hidden}
@@ -49,6 +53,7 @@ input[type=range]{flex:1;min-width:160px;height:32px;accent-color:var(--brown)}
 <button data-t="t2">2 · Cavitación</button>
 <button data-t="t3">3 · Continuo y pulsátil</button>
 <button data-t="t4">4 · Caso: lesión muscular aguda</button>
+<button data-t="t5">5 · Seguridad</button>
 </nav>
 <main>
 
@@ -172,6 +177,15 @@ input[type=range]{flex:1;min-width:160px;height:32px;accent-color:var(--brown)}
 </div>
 </div>
 </div>
+</section>
+
+<!-- SEGURIDAD -->
+<section class="tab" id="t5">
+<div>
+<div class="card"><h2>Cómo actúa</h2><div id="usmec"></div></div>
+<div class="card" style="margin-top:14px"><h2>Indicaciones</h2><ul class="l" id="usind"></ul></div>
+</div>
+<div class="card"><h2>¿Se puede aplicar?</h2><div id="uschk"></div></div>
 </section>
 
 </main>`,
@@ -530,6 +544,10 @@ $('rv4').addEventListener('click',function(){var p=$('prop4'),o=p.style.display=
 
 /* ---------- animación ---------- */
 function frame(ts){if($('t2').classList.contains('on'))render2(ts);if($('t3').classList.contains('on'))render3(ts);if($('t4').classList.contains('on'))render4(ts);if(!dead)raf=requestAnimationFrame(frame)}
+/* ---------- seguridad (misma fuente que la ficha) ---------- */
+$('usmec').innerHTML=UltrasonidoConceptos.MECANISMO.map(function(t){return '<p class="case">'+t+'</p>'}).join('');
+LabKit.ui.fill($('usind'),UltrasonidoConceptos.INDICACIONES.map(function(x){return x.tit+'. '+x.det}));
+LabKit.ui.checker(root,'uschk',USCore.CONDITIONS);
 draw1();draw3();draw4();raf=requestAnimationFrame(frame);
 return {destroy:function(){dead=true;cancelAnimationFrame(raf)}};
   }

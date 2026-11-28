@@ -21,11 +21,13 @@ var DiadCore = (function () {
     return OBJECTIVE[objective];
   }
 
+  var DOSIS = { baseDfMin: [3, 5], sesiones: [12, 15], sesionesMax: 20 };
+
   function evaluateDiad(p) {
     var m = [], v = 'ok';
-    if (p.baseMin < 3 || p.baseMin > 5) { v = 'ajustar'; m.push('Inicie siempre con una base DF de 3 a 5 min para desensibilizar.'); }
-    if (p.sessions > 20) { v = 'ajustar'; m.push('En general máximo 20 sesiones y luego descanso; la clase recomienda 12 a 15.'); }
-    else if (p.sessions > 15) m.push('Más de 15 sesiones: la clase recomienda 12 a 15 (máximo general 20).');
+    if (p.baseMin < DOSIS.baseDfMin[0] || p.baseMin > DOSIS.baseDfMin[1]) { v = 'ajustar'; m.push('Inicie siempre con una base DF de 3 a 5 min para desensibilizar.'); }
+    if (p.sessions > DOSIS.sesionesMax) { v = 'ajustar'; m.push('En general máximo 20 sesiones y luego descanso; la clase recomienda 12 a 15.'); }
+    else if (p.sessions > DOSIS.sesiones[1]) m.push('Más de 15 sesiones: la clase recomienda 12 a 15 (máximo general 20).');
     var ph = { aguda: 'Fase aguda: sesiones diarias.', subaguda: 'Fase subaguda: sesiones diarias o interdiarias, según la disminución de los síntomas.', cronica: 'Fase crónica: 2 o 3 veces por semana.' }[p.phase];
     if (ph) m.push(ph);
     if (v === 'ok') m.push('Base y número de sesiones adecuados. Parta de una base galvánica previa de 2–3 mA y suba la intensidad.');
@@ -58,9 +60,9 @@ var DiadCore = (function () {
     { id: 'marcapasos', titulo: 'Dolor de hombro con marcapasos',
       texto: 'Hombre de 68 años con dolor de hombro, portador de marcapasos desde hace 3 años. Se plantean diadinámicas sobre el hombro. ¿Es apto?',
       spec: { apto: { any: ['no'] } },
-      respuesta: 'No. El marcapasos es una contraindicación (relativa según la zona): la corriente puede interferir con el dispositivo.' }
+      respuesta: 'No. El marcapasos es una contraindicación: la corriente puede interferir con el dispositivo.' }
   ];
 
-  return { CURRENTS: CURRENTS, suggestCurrent: suggestCurrent, evaluateDiad: evaluateDiad, TECHNIQUES: TECHNIQUES, COMBINED: COMBINED, CONDITIONS: CONDITIONS, CASES: CASES };
+  return { DOSIS: DOSIS, CURRENTS: CURRENTS, suggestCurrent: suggestCurrent, evaluateDiad: evaluateDiad, TECHNIQUES: TECHNIQUES, COMBINED: COMBINED, CONDITIONS: CONDITIONS, CASES: CASES };
 })();
 if (typeof module !== 'undefined') module.exports = DiadCore;

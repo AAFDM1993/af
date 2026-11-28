@@ -4,7 +4,7 @@
 
   var T1 =
     '<div class="card"><div id="avwave"></div><div class="row"><label>Pulsaciones por segundo</label><input type="range" id="avpps" min="1" max="150" step="1" value="4"><span class="val" id="avppsv" style="min-width:90px"></span></div><p id="avread"></p></div>' +
-    '<div><div class="card"><h2>Efectos fisiológicos</h2><ul class="l" id="aveff"></ul></div><div class="card"><h2>Características</h2><ul class="l" id="avnotes"></ul></div></div>';
+    '<div><div class="card"><h2>Mecanismo</h2><div id="avmec"></div></div><div class="card"><h2>Efectos fisiológicos</h2><ul class="l" id="aveff"></ul></div><div class="card"><h2>Características</h2><ul class="l" id="avnotes"></ul></div></div>';
 
   var T2 =
     '<div class="card"><h2>Aplicación</h2><div class="row"><label>Dolor</label><div class="seg" id="avobj"><button data-v="agudo" class="on">Agudo</button><button data-v="cronico">Crónico</button></div></div>' +
@@ -28,7 +28,7 @@
         }
         U.slider(root, 'avpps', function (v) { return v + ' PPS'; }, draw);
         draw(4);
-        U.fill($('aveff'), A.EFFECTS); U.fill($('avnotes'), A.NOTES);
+        U.fill($('aveff'), A.EFFECTS); $('avmec').innerHTML = AltoVoltajeConceptos.MECANISMO.map(function (t) { return '<p>' + t + '</p>'; }).join(''); U.fill($('avnotes'), A.NOTES);
       } },
       { title: 'Dosis y técnica', html: T2, init: function (root) {
         var $ = function (id) { return root.getElementById(id); }, obj = 'agudo';
@@ -42,7 +42,7 @@
         upd();
       } },
       { title: 'Seguridad', html: U.safeHtml('av'), init: function (root) {
-        U.fill(root.getElementById('avind'), ['Dolor agudo y dolor crónico', 'Inflamación', 'Edemas', 'Heridas abiertas y úlceras por presión', 'Aumento de la circulación']);
+        U.fill(root.getElementById('avind'), AltoVoltajeConceptos.INDICACIONES.map(function (i) { return i.tit + ': ' + i.det; }));
         U.checker(root, 'avchk', A.CONDITIONS);
       } },
       { title: 'Caso clínico', html: U.caseHtml('av'), init: function (root) {

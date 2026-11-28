@@ -56,6 +56,10 @@ ol.chain{list-style:none;counter-reset:s;margin:0;padding:0}
 ol.chain li{counter-increment:s;position:relative;margin:0 0 8px;padding:8px 12px 8px 46px;background:#F2F4FA;border:2px solid var(--line);border-radius:10px;font-size:19px;line-height:1.35}
 ol.chain li::before{content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--brown);color:#fff;font-weight:bold;text-align:center;line-height:26px;font-size:16px}
 ul.case li{margin-bottom:4px}
+.chk{display:block;margin:4px 0;font-size:19px}.chk input{margin-right:8px;transform:scale(1.2)}
+.res{margin-top:10px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:#F2F4FA}
+.res.bad{background:#FBE3E0;border-color:#B3261E}.res.warn{background:#FFF1D6;border-color:#C77700}
+ul.l{margin:6px 0;padding-left:22px}ul.l li{margin:4px 0;line-height:1.35}
 .zlab{display:flex;justify-content:space-between;font-size:15px;color:#4A5578}
 @media(max-width:640px){.lab{font-size:18px}main{padding:12px}header,nav,.safety{padding-left:12px;padding-right:12px}.row label{min-width:0;width:100%}.out{font-size:19px}}`,
   html: `<header><h1>Láser terapéutico</h1><span>Agentes Físicos · Simulador didáctico para proyección · 830 nm de referencia, 200 mW de potencia de referencia</span><button id="animBtn" class="animbtn" type="button">Pausar animación</button></header>
@@ -68,6 +72,7 @@ ul.case li{margin-bottom:4px}
 <button data-t="t5">5 · Respuesta del tejido</button>
 <button data-t="t6">6 · Técnicas y laterodispersión</button>
 <button data-t="t7">7 · Teoría</button>
+<button data-t="t8">8 · Seguridad</button>
 </nav>
 <main>
 
@@ -287,6 +292,15 @@ ul.case li{margin-bottom:4px}
 <p class="note">Qué es sólido: la media = pico × ciclo y que el apagado reduce el calor. Qué no está demostrado: que una frecuencia concreta "elija" un efecto (dolor, regeneración, inflamación). Es el criterio clínico de la clase, de orientación; lo que decide el efecto es sobre todo la <b>dosis</b> que llega al blanco. Rangos habituales de referencia: 0–10 000 Hz, ciclo 10–90 %.</p>
 </div>
 </div>
+</section>
+
+<!-- SEGURIDAD -->
+<section class="tab" id="t8">
+<div>
+<div class="card"><h2>Cómo actúa</h2><div id="lzmec"></div></div>
+<div class="card" style="margin-top:14px"><h2>Indicaciones</h2><ul class="l" id="lzind"></ul></div>
+</div>
+<div class="card"><h2>¿Se puede aplicar?</h2><div id="lzchk"></div></div>
 </section>
 
 </main>`,
@@ -820,6 +834,10 @@ function frame(now){var dt=anim.last?Math.min(0.05,(now-anim.last)/1000):0;anim.
 $('animBtn').textContent=anim.playing?'Pausar animación':'Reanudar animación';
 $('animBtn').addEventListener('click',function(){anim.playing=!anim.playing;this.textContent=anim.playing?'Pausar animación':'Reanudar animación'});
 raf=requestAnimationFrame(frame);
+/* ---------- seguridad (misma fuente que la ficha) ---------- */
+$('lzmec').innerHTML=LaserConceptos.MECANISMO.map(function(t){return '<p class="case">'+t+'</p>'}).join('');
+LabKit.ui.fill($('lzind'),LaserConceptos.INDICACIONES.map(function(x){return x.tit+'. '+x.det}));
+LabKit.ui.checker(root,'lzchk',LaserCore.CONDITIONS);
 showCase();calc2();calc3();draw1();draw5();
 return {destroy:function(){dead=true;cancelAnimationFrame(raf)}};
   }

@@ -18,6 +18,7 @@ var InterferencialCore = (function () {
     { lo: 100, hi: 160, texto: 'Dolor agudo' },
     { lo: 1, hi: 100, texto: 'Baño de contraste eléctrico' }
   ];
+  var MINUTOS = [10, 15];
   function objectivesForAmf(amfHz) {
     return TABLE.filter(function (r) { return amfHz >= r.lo && amfHz <= r.hi; }).map(function (r) { return r.texto; });
   }
@@ -27,7 +28,7 @@ var InterferencialCore = (function () {
     if (p.amfHz === 0) { v = 'ajustar'; m.push('Con AMF 0 Hz las dos corrientes son iguales: sin batido no hay interferencia ni modulación.'); }
     else if (!(p.amfHz > 0 && p.amfHz <= 250)) { v = 'ajustar'; m.push('La AMF va de 1 a 250 Hz (segunda corriente de 4 001 a 4 250 Hz).'); }
     if (!(p.depthPct >= 0 && p.depthPct <= 100)) { v = 'ajustar'; m.push('La profundidad de modulación va de 0 a 100 %.'); }
-    if (p.minutes < 10 || p.minutes > 15) { v = 'ajustar'; m.push('La duración es de 10 a 15 min.'); }
+    if (p.minutes < MINUTOS[0] || p.minutes > MINUTOS[1]) { v = 'ajustar'; m.push('La duración es de 10 a 15 min.'); }
     if (p.phase === 'aguda') {
       if (p.dose !== 'mitis') { v = 'ajustar'; m.push('En casos agudos: dosis baja (mitis, sensación mínima) y menos tiempo.'); }
     } else if (p.dose === 'mitis') { v = 'ajustar'; m.push('En casos subagudos o crónicos: sensación normal (obvia) a apenas tolerable (fortis), con más tiempo.'); }
@@ -68,10 +69,10 @@ var InterferencialCore = (function () {
     { id: 'marcapasos', titulo: 'Contractura con marcapasos',
       texto: 'Hombre de 74 años con contractura cervical, portador de marcapasos. Se propone interferencial por ser de mediana frecuencia. ¿Es apto?',
       spec: { apto: { any: ['no'] } },
-      respuesta: 'No. El marcapasos es una contraindicación (relativa según la zona) y la zona cervical se acerca al seno carotídeo.' }
+      respuesta: 'No. El marcapasos es una contraindicación y la zona cervical se acerca al seno carotídeo.' }
   ];
 
-  return { CARRIER_HZ: CARRIER_HZ, secondFreq: secondFreq, amfFromFreqs: amfFromFreqs, objectivesForAmf: objectivesForAmf, evaluateIF: evaluateIF,
+  return { TABLE: TABLE, MINUTOS: MINUTOS, CARRIER_HZ: CARRIER_HZ, secondFreq: secondFreq, amfFromFreqs: amfFromFreqs, objectivesForAmf: objectivesForAmf, evaluateIF: evaluateIF,
     PHYSICS: PHYSICS, EFFECTS: EFFECTS, TYPES: TYPES, INDICATIONS: INDICATIONS, NOTES: NOTES, CONDITIONS: CONDITIONS, CASES: CASES };
 })();
 if (typeof module !== 'undefined') module.exports = InterferencialCore;

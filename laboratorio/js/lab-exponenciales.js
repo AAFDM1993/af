@@ -47,7 +47,7 @@
         tis('nervio-normal'); par();
       } },
       { title: 'Seguridad', html: U.safeHtml('ex'), init: function (root) {
-        U.fill(root.getElementById('exind'), ['Músculos denervados', 'Trastornos circulatorios por fallas del sistema neurovegetativo', 'Trastorno circulatorio de tipo arterial', 'Edemas']);
+        U.fill(root.getElementById('exind'), ExponencialesConceptos.INDICACIONES.map(function (i) { return i.det ? i.tit + ': ' + i.det : i.tit; }));
         U.checker(root, 'exchk', X.CONDITIONS);
       } },
       { title: 'Caso clínico', html: U.caseHtml('ex'), init: function (root) {

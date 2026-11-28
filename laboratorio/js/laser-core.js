@@ -47,6 +47,8 @@ var LaserCore = (function () {
     if (hz < 5000) return 'regeneracion';
     return 'inflamacion';
   }
+  /* Las mismas bandas de classFrequencyEffect, para mostrarlas en tablas. max excluido. */
+  const FREQ_BANDS = [{ min: 500, max: 4000, efecto: 'dolor', nombre: 'Dolor' }, { min: 4000, max: 5000, efecto: 'regeneracion', nombre: 'Regeneración' }, { min: 5000, max: DEVICE.hzMax, efecto: 'inflamacion', nombre: 'Inflamación' }];
   // Modelo didáctico bifásico (Arndt-Schulz): campana de estímulo en escala logarítmica con 50 % del máximo
   // en los bordes de la ventana de la clase, menos una inhibición que crece por encima de la ventana.
   function tissueResponse(dose, goal) {
@@ -106,6 +108,6 @@ var LaserCore = (function () {
     if (p.method === 'bano') m.push('Con baño la sonda está a distancia: la dosis por cm² baja, ajuste el tiempo para compensar.');
     return { dosisVeredicto: v, fraccionEnBlanco: fr, mensajes: m };
   }
-  return { DEVICE, WAVELENGTHS, PENETRATION_MM, CLASS_DOSE, GOAL_NAMES, CASES, totalEnergyJ, treatmentTimeS, doseFromTime, avgPowerMW, energyPerPulseMJ, formatDuration, fractionRemaining, depthForFraction, doseAtDepth, classifyDose, classFrequencyEffect, tissueResponse, TECHNIQUES, evaluateCase };
+  return { FREQ_BANDS, DEVICE, WAVELENGTHS, PENETRATION_MM, CLASS_DOSE, GOAL_NAMES, CASES, totalEnergyJ, treatmentTimeS, doseFromTime, avgPowerMW, energyPerPulseMJ, formatDuration, fractionRemaining, depthForFraction, doseAtDepth, classifyDose, classFrequencyEffect, tissueResponse, TECHNIQUES, evaluateCase };
 })();
 if (typeof module !== 'undefined') module.exports = LaserCore;

@@ -5,7 +5,7 @@
 
   var T1 =
     '<div class="card"><div class="seg" id="ddcur"></div><div id="ddwave" style="margin-top:10px"></div><div class="row" id="ddphrow" hidden><label>Duración de la fase</label><div class="seg" id="ddph"><button data-v="6000">6 s</button><button data-v="8000" class="on">8 s</button><button data-v="10000">10 s</button></div></div></div>' +
-    '<div class="card"><h2 id="ddname"></h2><ul class="l" id="ddinfo"></ul><p class="note">Se obtienen por rectificación de una corriente alterna y su posterior modulación: son sinusoidales, interrumpidas y moduladas. Se inicia siempre con una base DF para desensibilizar.</p></div>';
+    '<div><div class="card"><h2 id="ddname"></h2><ul class="l" id="ddinfo"></ul><p class="note">Se obtienen por rectificación de una corriente alterna y su posterior modulación: son sinusoidales, interrumpidas y moduladas. Se inicia siempre con una base DF para desensibilizar.</p></div><div class="card"><h2>Mecanismo</h2><div id="ddmec"></div></div></div>';
 
   var T2 =
     '<div class="card"><h2>¿Qué corriente elijo?</h2><div class="row"><label>Objetivo</label><select id="ddobj"></select></div><p id="ddsug"></p>' +
@@ -41,6 +41,7 @@
           $('ddname').textContent = c.nombre;
           U.fill($('ddinfo'), ['Efecto: ' + c.efecto, 'Sensación: ' + c.sensacion, 'Indicación: ' + c.indicacion].concat(c.pauseMs === 0 || cur === 'MF' ? ['Pulso ' + c.pulseMs + ' ms, pausa ' + c.pauseMs + ' ms, ' + K.fx(E.freqFromPulsePause(c.pulseMs, c.pauseMs), 0) + ' Hz.'] : []));
         }
+        $('ddmec').innerHTML = DiadConceptos.MECANISMO.map(function (t) { return '<p>' + t + '</p>'; }).join('');
         U.seg(seg, function (v) { cur = v; draw(); });
         U.seg($('ddph'), function (v) { phase = +v; draw(); });
         draw();
@@ -66,7 +67,7 @@
         sug(); ses();
       } },
       { title: 'Seguridad', html: U.safeHtml('dd'), init: function (root) {
-        U.fill(root.getElementById('ddind'), D.CURRENTS.map(function (c) { return c.id + ': ' + c.indicacion; }));
+        U.fill(root.getElementById('ddind'), DiadConceptos.INDICACIONES.map(function (i) { return i.tit + ': ' + i.det; }));
         U.checker(root, 'ddchk', D.CONDITIONS);
       } },
       { title: 'Caso clínico', html: U.caseHtml('dd'), init: function (root) {

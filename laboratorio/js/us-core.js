@@ -15,6 +15,10 @@ var USCore = (function () {
   function cavitationIndex(intensityWcm2, dutyCycle, freqMHz) {
     return intensityWcm2 * dutyCycle * (freqMHz == 1 ? 1 : 0.35);
   }
-  return { remaining: remaining, halfValueLayerCm: halfValueLayerCm, phaseLabel: phaseLabel, cavitationIndex: cavitationIndex };
+  /* Rangos de intensidad por fase (clase), en W/cm²; los mismos de phaseLabel. */
+  var PHASES = [{ id: 'aguda', nombre: 'Aguda', wcm2: [0.3, 0.8] }, { id: 'subaguda', nombre: 'Subaguda', wcm2: [0.8, 1.2] }, { id: 'cronica', nombre: 'Crónica', wcm2: [1.2, 3] }];
+  /* Caso clínico de la clase (lesión muscular aguda). */
+  var CASE_DOSE = { duty: 0.2, mhz: 1, wcm2: 0.5, headCm2: 5, minutes: 5 };
+  return { PHASES: PHASES, CASE_DOSE: CASE_DOSE, remaining: remaining, halfValueLayerCm: halfValueLayerCm, phaseLabel: phaseLabel, cavitationIndex: cavitationIndex };
 })();
 if (typeof module !== 'undefined') module.exports = USCore;

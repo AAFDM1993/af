@@ -217,8 +217,9 @@
         U.slider(root, 'mgf2', function (v) { return v + ' Hz'; }, upd); U.slider(root, 'mgg2', function (v) { return v + ' G'; }, upd); U.slider(root, 'mgt2', function (v) { return v + ' min'; }, upd);
         upd();
       } },
-      { title: 'Seguridad', html: U.safeHtml('mg'), init: function (root) {
-        U.fill(root.getElementById('mgind'), ['Procesos reumáticos, trastornos de la osificación, traumatología y medicina deportiva', 'Patología vascular periférica, cirugía, neurología, quemados y asma']);
+      { title: 'Seguridad', html: U.safeHtml('mg') + '<div class="card" style="grid-column:1/-1"><h2>Cómo actúa</h2><div id="mgmec"></div></div>', init: function (root) {
+        root.getElementById('mgmec').innerHTML = MagnetoConceptos.MECANISMO.map(function (t) { return '<p>' + t + '</p>'; }).join('');
+        U.fill(root.getElementById('mgind'), MagnetoConceptos.INDICACIONES.map(function (x) { return x.tit + '. ' + x.det; }));
         U.checker(root, 'mgchk', M.CONDITIONS);
       } },
       { title: 'Caso clínico', html: U.caseHtml('mg'), init: function (root) {

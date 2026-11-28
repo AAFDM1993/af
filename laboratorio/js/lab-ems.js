@@ -58,7 +58,7 @@
         upd();
       } },
       { title: 'Seguridad', html: U.safeHtml('em'), init: function (root) {
-        U.fill(root.getElementById('emind'), ['Prevención de la hipotrofia por desuso', 'Fortalecimiento muscular', 'Favorece la circulación sanguínea', 'Electrostretching', 'Estimulación muscular en parálisis centrales', 'Dolor crónico']);
+        U.fill(root.getElementById('emind'), EmsConceptos.INDICACIONES.map(function (i) { return i.det ? i.tit + ': ' + i.det : i.tit; }));
         U.checker(root, 'emchk', M.CONDITIONS);
       } },
       { title: 'Caso clínico', html: U.caseHtml('em'), init: function (root) {

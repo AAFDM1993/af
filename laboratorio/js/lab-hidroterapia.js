@@ -59,7 +59,8 @@
   var T3 =
     '<div class="card"><h2>¿Qué modalidad corresponde?</h2><div class="row"><label>Indicación</label><select id="hdind"></select></div>' +
     '<div class="row"><label>Modalidad</label><select id="hdmod2"></select></div><div id="hdev"></div><div class="res" id="hdevm"></div></div>' +
-    '<div class="card"><h2>¿Se puede aplicar?</h2><div id="hdchk"></div></div>';
+    '<div class="card"><h2>¿Se puede aplicar?</h2><div id="hdchk"></div></div>' +
+    '<div class="card" style="grid-column:1/-1"><h2>Indicaciones</h2><ul class="l" id="hdindl"></ul></div>';
 
   var T4 = '<div class="card" style="grid-column:1/-1"><h2>Caso clínico</h2><div id="hdcases"></div></div>';
 
@@ -106,6 +107,7 @@
         }
         si.addEventListener('change', upd); sm.addEventListener('change', upd); upd();
         U.checker(root, 'hdchk', H.CONDITIONS);
+        U.fill(root.getElementById('hdindl'), HidroterapiaConceptos.INDICACIONES.map(function (i) { return i.tit + ': ' + i.det; }));
       } },
       { title: 'Caso clínico', html: T4, init: function (root) {
         U.cases(root, 'hdcases', H.CASES, {
