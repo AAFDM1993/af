@@ -64,7 +64,7 @@ var LabKit = (function () {
     '.res.bad{background:#FBE3E0;border-color:var(--bad);color:var(--ink)}.res.ok{background:#E3F2E8;border-color:var(--ok);color:var(--ink)}.res.warn{background:#FFF1D6;border-color:var(--warn);color:var(--ink)}' +
     'ul.l{margin:6px 0;padding-left:22px}ul.l li{margin:4px 0;line-height:1.35}' +
     '.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.flow span{background:#F2F4FA;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:18px}.flow i{font-style:normal;color:var(--accent);font-weight:bold}' +
-    'svg{max-width:100%;height:auto;display:block}' +
+    'svg{max-width:100%;height:auto;max-height:var(--alto,none);display:block;margin-left:auto;margin-right:auto}' +
     '[hidden]{display:none!important}' +
     '@media(max-width:820px){section.tab.on{grid-template-columns:1fr}.mh,nav.tabs,main{padding-left:12px;padding-right:12px}}';
 

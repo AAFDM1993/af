@@ -401,7 +401,7 @@
 
   var def = U.build({
     id: 'analgesia', title: '¿Cómo quita el dolor la corriente?', subtitle: 'Compuerta medular y endorfinas · esquema dinámico para proyección', accent: '#27408B',
-    css: '.scene{max-width:1100px;margin:0 auto}.scene svg{display:block;width:100%;height:auto;max-height:68vh;margin:0 auto}',
+    css: '.scene{max-width:1100px;margin:0 auto}.scene svg{display:block;width:100%;height:auto;max-height:var(--alto,68vh);margin:0 auto}',
     tabs: [
       { title: 'Recorrido', html: T1, init: function (root) {
         var $ = function (id) { return root.getElementById(id); };

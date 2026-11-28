@@ -63,6 +63,8 @@
   /* Dentro de la app principal (?embed=1): sin cabecera propia y avisando la altura al marco. */
   if (/[?&]embed=1(&|$)/.test(location.search)) {
     document.body.classList.add('embed');
+    var alto = /[?&]alto=(\d+)/.exec(location.search);
+    if (alto) document.documentElement.style.setProperty('--alto', Math.max(360, +alto[1] - 440) + 'px');
     document.documentElement.style.overflow = document.body.style.overflow = 'hidden'; /* el desplazamiento lo hace la app */
     var aviso = function () { parent.postMessage({ labHeight: document.body.offsetHeight }, '*'); };
     if (window.ResizeObserver) new ResizeObserver(aviso).observe(document.body);

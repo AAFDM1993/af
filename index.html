@@ -237,13 +237,13 @@ body::before {
 
   .main {
     margin-left: var(--sidebar-w);
-    max-width: 960px;
+    max-width: none;
     width: calc(100% - var(--sidebar-w));
-    padding: 38px 52px 60px;
+    padding: 28px 28px 40px;
   }
 }
 @media (min-width: 1200px) {
-  .main { padding: 42px 80px 60px; }
+  .main { padding: 28px 36px 40px; }
 }
 
 /* ─── FLUJOGRAMA ──────────────────────────────────────────────── */
@@ -848,6 +848,9 @@ body::before {
 .bottom-nav .nav-item.active::before { display: none; }
 .sidebar-logo, .header-icon { background: rgba(255,255,255,0.16); box-shadow: none; }
 .tissue-esquema { margin-bottom: 18px; min-width: 0; }
+.ag-ampliar { display: inline-block; margin: 0 0 10px; padding: 9px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
+.ag-ampliar:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+@media (min-width: 769px) { .tissue-esquema svg { max-height: max(360px, calc(100vh - 250px)); } }
 </style>
 </head>
 <body>
@@ -1016,7 +1019,7 @@ body::before {
 <script src="js/farmacologia.js?v=2"></script>
 <script src="js/dolor.js?v=2"></script>
 <script src="js/pruebas.js?v=2"></script>
-<script src="js/agentes.js?v=4"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/agentes.js?v=6"></script>
+<script src="js/app.js?v=9"></script>
 </body>
 </html>

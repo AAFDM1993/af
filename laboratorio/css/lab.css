@@ -20,3 +20,5 @@ header.top span{font-size:18px;opacity:.9}
 /* Dentro de la app principal */
 body.embed{min-height:0;margin:0}
 body.embed header.top{display:none}
+/* Los esquemas no superan el alto de la pantalla (los módulos heredan esta variable) */
+:root{--alto:max(360px,calc(100vh - 230px))}

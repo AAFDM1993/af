@@ -859,7 +859,7 @@ function showPage(id, el) {
 function esquemaDolor(visible) {
   const caja = document.getElementById('dolor-esquema');
   if (!visible) { caja.innerHTML = ''; return; }
-  if (!caja.firstChild) caja.appendChild(marcoLab('analgesia', '¿Cómo quita el dolor la corriente? Esquema de fibras y señales'));
+  if (!caja.firstChild) caja.append(enlaceAmpliar('analgesia'), marcoLab('analgesia', '¿Cómo quita el dolor la corriente? Esquema de fibras y señales'));
 }
 
 function buildDolor() {

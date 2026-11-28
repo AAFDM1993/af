@@ -47,8 +47,15 @@ function porId(lista, id) { return lista.filter(x => x.id === id)[0] || null; }
 /* ===== MARCO DEL LABORATORIO (lo usan Agentes y Dolor) ===== */
 function marcoLab(labId, titulo) {
   const f = document.createElement('iframe');
-  f.className = 'ag-marco'; f.title = titulo; f.src = 'laboratorio/index.html?embed=1#' + labId;
+  f.className = 'ag-marco'; f.title = titulo; f.src = 'laboratorio/index.html?embed=1&alto=' + window.innerHeight + '#' + labId; /* alto: para que cada esquema quepa en la pantalla */
   return f;
+}
+/* Abre el mismo módulo solo, ocupando toda la ventana (para proyectar; F11 quita las barras del navegador). */
+function enlaceAmpliar(labId) {
+  const a = document.createElement('a');
+  a.className = 'ag-ampliar'; a.href = 'laboratorio/index.html#' + labId; a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = '⛶ Abrir a pantalla completa';
+  return a;
 }
 /* El laboratorio avisa su altura para que el marco no tenga barra propia. */
 if (typeof window !== 'undefined') window.addEventListener('message', function (e) {
@@ -112,6 +119,7 @@ function buildAgentes() {
       caja.innerHTML = '';
       [...barra.children].forEach(b => b.classList.toggle('active', b.dataset.vista === v));
       if (v === 'ficha') { ficha(a, caja); return; }
+      caja.appendChild(enlaceAmpliar(a.lab));
       caja.appendChild(marcoLab(a.lab, 'Laboratorio: ' + a.nombre));
     }
     vistas.forEach(([v, t]) => { const b = el('button', 'ag-vista', t); b.type = 'button'; b.dataset.vista = v; b.onclick = () => ver(v); barra.appendChild(b); });
