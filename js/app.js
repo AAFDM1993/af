@@ -197,7 +197,7 @@ function buildRefPanel(a) {
     hdr.innerHTML = `<div class="agent-icon ${a.color}" style="background:var(--${a.color.split('-')[1]}-bg);border:1px solid var(--${a.color.split('-')[1]}-border);font-size:18px;">${a.icon}</div>
       <div><div class="ref-agent-name">${a.name}</div><div class="ref-agent-sub">${a.sub}</div>
       <div class="ref-agent-tags">${a.tags.map(t=>`<span class="tag ${t.c}" style="background:var(--${t.c.split('-')[1]}-bg);border-color:var(--${t.c.split('-')[1]}-border);color:var(--${t.c.split('-')[1]})">${t.l}</span>`).join('')}</div></div>`;
-    p.appendChild(hdr);
+    hdr.dataset.tema = 'resumen'; p.appendChild(hdr);
 
     // Mecanismo de acción
     if (a.mecanismo) {
@@ -206,7 +206,7 @@ function buildRefPanel(a) {
       mechDiv.innerHTML = `
         <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;">⚗ Mecanismo de acción</div>
         <div class="mech-body" style="background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px 16px;">${a.mecanismo}</div>`;
-      p.appendChild(mechDiv);
+      mechDiv.dataset.tema = 'resumen'; p.appendChild(mechDiv);
     }
 
     // Indicaciones clínicas
@@ -225,7 +225,7 @@ function buildRefPanel(a) {
       indDiv.innerHTML = `
         <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;">🎯 Indicaciones clínicas</div>
         <div style="background:var(--surface);border:1px solid var(--border2);border-radius:12px;overflow:hidden;">${indHTML}</div>`;
-      p.appendChild(indDiv);
+      indDiv.dataset.tema = 'indicaciones'; p.appendChild(indDiv);
     }
 
     // Tabla de parámetros
@@ -310,13 +310,13 @@ function buildRefPanel(a) {
       evDiv.innerHTML = `
         <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;">📖 Evidencia científica clave</div>
         <div class="note-box" style="border-left-color:var(--accent);font-size:11.5px;">${a.evidencia}</div>`;
-      p.appendChild(evDiv);
+      evDiv.dataset.tema = 'resumen'; p.appendChild(evDiv);
     }
 
     // Contraindicaciones
     const cb = document.createElement('div'); cb.className='contra-box';
     cb.innerHTML = `<div class="contra-title">⚠ Contraindicaciones principales</div>${a.contra}`;
-    p.appendChild(cb);
+    cb.dataset.tema = 'seguridad'; p.appendChild(cb);
     return p;
 }
 

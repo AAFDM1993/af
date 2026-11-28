@@ -66,41 +66,78 @@ if (typeof window !== 'undefined') window.addEventListener('message', function (
   });
 });
 
+/* Convierte el texto de contraindicaciones («<strong>Título:</strong> a; b. <strong>…») en bloques con listas.
+   Solo separa por «;» fuera de paréntesis, para no partir ninguna condición. */
+function bloquesSeguridad(html) {
+  const bloques = [], re = /<strong>([\s\S]*?)<\/strong>/g, marcas = [];
+  let m;
+  while ((m = re.exec(html))) marcas.push({ titulo: m[1], ini: m.index, fin: re.lastIndex });
+  const tramos = [];
+  if (!marcas.length || html.slice(0, marcas[0].ini).replace(/<br>|\s/g, '')) tramos.push({ titulo: 'Contraindicaciones', texto: html.slice(0, marcas.length ? marcas[0].ini : html.length) });
+  marcas.forEach((x, i) => tramos.push({ titulo: x.titulo, texto: html.slice(x.fin, i + 1 < marcas.length ? marcas[i + 1].ini : html.length) }));
+  tramos.forEach(t => {
+    const texto = t.texto.replace(/<br\s*\/?>/g, ' ').trim().replace(/\.$/, '');
+    const items = []; let actual = '', nivel = 0;
+    for (const c of texto) {
+      if (c === '(') nivel++; if (c === ')') nivel--;
+      if (c === ';' && nivel <= 0) { items.push(actual); actual = ''; } else actual += c;
+    }
+    items.push(actual);
+    const limpios = items.map(x => x.trim()).filter(Boolean).map(x => x.charAt(0).toUpperCase() + x.slice(1));
+    const titulo = t.titulo.replace(/:\s*$/, '').trim();
+    if (limpios.length || titulo) bloques.push({ titulo, items: limpios, precaucion: /precauci/i.test(titulo) });
+  });
+  return bloques;
+}
+
 /* ===== CENTRO POR AGENTE — CAPA DOM ===== */
 function buildAgentes() {
   const cont = document.getElementById('agentes-content');
 
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
+  /* Columnas del tablero: cada una agrupa los índices de AGENTES_GRUPOS. */
+  const COLUMNAS = [[0, 2], [1, 3, 5], [4]];
   function lista() {
     cont.innerHTML = '';
-    const COLORES = ['teal']; /* todos los grupos en azul noche */
-    AGENTES_GRUPOS.forEach((g, i) => {
-      const color = 'var(--' + COLORES[i % COLORES.length] + ')';
-      const titulo = el('div', 'ag-grupo', g.titulo); titulo.style.setProperty('--ag-color', color); cont.appendChild(titulo);
-      const rej = el('div', 'ag-rejilla'); rej.style.setProperty('--ag-color', color);
-      g.agentes.forEach(a => {
-        const b = el('button', 'ag-card'); b.type = 'button'; b.dataset.agente = a.id;
-        b.appendChild(el('span', 'ag-nombre', a.nombre));
-        b.appendChild(el('span', 'ag-que', a.fichas.length && a.lab ? 'Ficha y laboratorio' : (a.lab ? 'Solo laboratorio' : 'Solo ficha')));
-        b.onclick = () => detalle(a);
-        rej.appendChild(b);
+    const tablero = el('div', 'ag-tablero');
+    COLUMNAS.forEach(indices => {
+      const col = el('div', 'ag-columna' + (indices.includes(4) ? ' ancha' : ''));
+      indices.forEach(i => {
+        const g = AGENTES_GRUPOS[i], caja = el('section', 'ag-bloque'), rej = el('div', 'ag-rejilla');
+        caja.appendChild(el('h2', 'ag-grupo', g.titulo));
+        g.agentes.forEach(a => {
+          const b = el('button', 'ag-card', a.nombre); b.type = 'button'; b.dataset.agente = a.id;
+          b.onclick = () => detalle(a);
+          rej.appendChild(b);
+        });
+        caja.appendChild(rej); col.appendChild(caja);
       });
-      cont.appendChild(rej);
+      tablero.appendChild(col);
     });
+    cont.appendChild(tablero);
   }
 
-  function ficha(a, caja) {
-    if (a.nota) caja.appendChild(el('div', 'note-box ag-nota', a.nota));
+  /* Muestra de las fichas solo los bloques del tema elegido. */
+  function ficha(a, caja, tema) {
+    if (a.nota && tema === 'resumen') caja.appendChild(el('div', 'note-box ag-nota', a.nota));
     a.fichas.forEach(id => {
-      const panel = buildRefPanel(porId(REF_AGENTS, id));
+      const datos = porId(REF_AGENTS, id), panel = buildRefPanel(datos);
       panel.classList.add('active');
+      [...panel.children].forEach(h => { if ((h.dataset.tema || 'parametros') !== tema) h.remove(); });
+      const contra = panel.querySelector('.contra-box');
+      if (contra) {
+        const rejilla = el('div', 'ag-seguridad'); rejilla.dataset.tema = 'seguridad';
+        bloquesSeguridad(datos.contra).forEach(b => {
+          const caja = el('section', 'ag-seg' + (b.precaucion ? ' prec' : '')), ul = el('ul');
+          caja.appendChild(el('h4', '', (b.precaucion ? '⚠ ' : '⛔ ') + b.titulo));
+          b.items.forEach(t => { const li = el('li'); li.innerHTML = t; ul.appendChild(li); });
+          caja.appendChild(ul); rejilla.appendChild(caja);
+        });
+        contra.replaceWith(rejilla);
+      }
+      if (a.fichas.length > 1 && tema !== 'resumen') panel.prepend(el('h3', 'ag-subficha', datos.name));
       caja.appendChild(panel);
-    });
-    a.mecs.forEach(n => {
-      const m = MECHS.find(x => x.num === n), card = el('div', 'mech-card'), hdr = el('div', 'mech-header'), body = el('div', 'mech-body');
-      hdr.appendChild(el('div', 'mech-name', m.name)); body.innerHTML = m.body;
-      card.appendChild(hdr); card.appendChild(body); caja.appendChild(card);
     });
   }
 
@@ -109,14 +146,13 @@ function buildAgentes() {
     const volver = el('button', 'ag-volver', '← Todos los agentes'); volver.type = 'button'; volver.onclick = lista; cont.appendChild(volver);
     cont.appendChild(el('div', 'ag-titulo', a.nombre));
 
-    const vistas = [];
-    if (a.fichas.length) vistas.push(['ficha', 'Ficha']);
+    const vistas = a.fichas.length ? [['resumen', 'Resumen'], ['parametros', 'Parámetros'], ['indicaciones', 'Indicaciones'], ['seguridad', 'Seguridad']] : [];
     if (a.lab) vistas.push(['lab', 'Laboratorio']);
     const barra = el('div', 'ag-vistas'), caja = el('div', 'ag-caja');
     function ver(v) {
-      caja.innerHTML = '';
-      [...barra.children].forEach(b => b.classList.toggle('active', b.dataset.vista === v));
-      if (v === 'ficha') { ficha(a, caja); return; }
+      caja.innerHTML = ''; caja.dataset.tema = v;
+      [...barra.children].forEach(b => { const on = b.dataset.vista === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+      if (v !== 'lab') { ficha(a, caja, v); return; }
       caja.appendChild(enlaceAmpliar(a.lab));
       caja.appendChild(marcoLab(a.lab, 'Laboratorio: ' + a.nombre));
     }
@@ -129,4 +165,4 @@ function buildAgentes() {
   lista();
 }
 
-if (typeof module !== 'undefined') module.exports = { AGENTES_GRUPOS, buscarAgente, porId };
+if (typeof module !== 'undefined') module.exports = { AGENTES_GRUPOS, buscarAgente, porId, bloquesSeguridad };

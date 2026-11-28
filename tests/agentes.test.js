@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { AGENTES_GRUPOS, buscarAgente, porId } = require('../js/agentes.js');
+const { AGENTES_GRUPOS, buscarAgente, porId, bloquesSeguridad } = require('../js/agentes.js');
 const LabCore = require('../laboratorio/js/lab-core.js');
 
 const carga = (f, nombre) => vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8') + ';' + nombre);
@@ -72,4 +72,12 @@ test('TENS unificado: la ficha y el laboratorio salen de la misma fuente', () =>
   TC.CONDICIONES.forEach(c => assert.ok(f.contra.toLowerCase().includes(c.label.toLowerCase()), c.id));
   ['marcapasos', 'neoplasia', 'tromboflebitis', 'embarazo', 'seno-carotideo'].forEach(id => assert.equal(TC.CONDICIONES.find(c => c.id === id).nivel, 'contra'));
   assert.equal(buscarAgente('tens').unificado, true);
+});
+
+test('bloquesSeguridad separa en listas sin perder ninguna condición', () => {
+  const b = bloquesSeguridad('<strong>Contraindicado:</strong> marcapasos; tumor (activo; o sospechado); embarazo. <strong>Precaución:</strong> implantes.');
+  assert.deepEqual(b, [
+    { titulo: 'Contraindicado', items: ['Marcapasos', 'Tumor (activo; o sospechado)', 'Embarazo'], precaucion: false },
+    { titulo: 'Precaución', items: ['Implantes'], precaucion: true }]);
+  assert.deepEqual(bloquesSeguridad('Fiebre; infección<br><br>'), [{ titulo: 'Contraindicaciones', items: ['Fiebre', 'Infección'], precaucion: false }]);
 });
