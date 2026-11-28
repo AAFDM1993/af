@@ -160,7 +160,7 @@ function buildUSDosageCalc(panel) {
 
   // Fórmula explicativa
   card.innerHTML = `
-    <div style="background:rgba(79,158,247,0.07);border:1px solid rgba(79,158,247,0.2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;font-size:12px;color:var(--text2);line-height:1.8;">
+    <div style="background:rgba(29,95,184,0.07);border:1px solid rgba(29,95,184,0.2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;font-size:12px;color:var(--text2);line-height:1.8;">
       <strong style="color:var(--accent2);">Fórmula:</strong>
       T (min) = <strong style="color:var(--text);">Dosis (J/cm²) × Área (cm²)</strong> ÷ [I (W/cm²) × Ciclo × ERA (cm²) × 60]
       <br><span style="font-size:11px;color:var(--text3);">
@@ -208,7 +208,7 @@ function buildUSDosageCalc(panel) {
     </div>
 
     <!-- Resultado -->
-    <div id="${uid}-res" style="background:rgba(0,194,178,0.07);border:1px solid rgba(0,194,178,0.22);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:16px;">
+    <div id="${uid}-res" style="background:rgba(27,42,87,0.07);border:1px solid rgba(27,42,87,0.22);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:16px;">
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;">
         <div style="text-align:center;">
           <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:3px;">Tiempo sesión</div>
@@ -231,7 +231,7 @@ function buildUSDosageCalc(panel) {
           <div style="font-size:10px;color:var(--text3);">pasadas</div>
         </div>
       </div>
-      <div id="${uid}-interp" style="font-size:11.5px;color:var(--text2);border-top:1px solid rgba(0,194,178,0.15);padding-top:10px;line-height:1.65;"></div>
+      <div id="${uid}-interp" style="font-size:11.5px;color:var(--text2);border-top:1px solid rgba(27,42,87,0.15);padding-top:10px;line-height:1.65;"></div>
     </div>
 
     <!-- Tabla de referencia -->

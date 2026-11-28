@@ -60,9 +60,11 @@ function buildAgentes() {
 
   function lista() {
     marco = null; cont.innerHTML = '';
-    AGENTES_GRUPOS.forEach(g => {
-      cont.appendChild(el('div', 'ag-grupo', g.titulo));
-      const rej = el('div', 'ag-rejilla');
+    const COLORES = ['teal']; /* todos los grupos en azul noche */
+    AGENTES_GRUPOS.forEach((g, i) => {
+      const color = 'var(--' + COLORES[i % COLORES.length] + ')';
+      const titulo = el('div', 'ag-grupo', g.titulo); titulo.style.setProperty('--ag-color', color); cont.appendChild(titulo);
+      const rej = el('div', 'ag-rejilla'); rej.style.setProperty('--ag-color', color);
       g.agentes.forEach(a => {
         const b = el('button', 'ag-card'); b.type = 'button'; b.dataset.agente = a.id;
         b.appendChild(el('span', 'ag-nombre', a.nombre));
