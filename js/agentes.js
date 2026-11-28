@@ -54,9 +54,22 @@ function marcoLab(labId, titulo) {
 /* Abre el mismo módulo solo, ocupando toda la ventana (para proyectar; F11 quita las barras del navegador). */
 function enlaceAmpliar(labId) {
   const a = document.createElement('a');
-  a.className = 'ag-ampliar'; a.href = 'laboratorio/index.html#' + labId; a.target = '_blank'; a.rel = 'noopener';
+  a.className = 'ag-ampliar'; a.href = 'laboratorio/index.html?solo=1#' + labId; a.target = '_blank'; a.rel = 'noopener';
   a.textContent = '⛶ Abrir a pantalla completa';
   return a;
+}
+/* Pide al laboratorio la teoría del módulo (en un marco oculto) y la entrega a «alRecibir» una sola vez. */
+function pedirTeoria(labId, alRecibir) {
+  const f = document.createElement('iframe');
+  f.title = 'Cargando teoría'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+  f.style.cssText = 'position:absolute;left:-10000px;top:0;width:1000px;height:600px;border:0;visibility:hidden';
+  f.src = 'laboratorio/index.html?embed=1#' + labId;
+  function oir(e) {
+    if (e.source !== f.contentWindow || !e.data || !e.data.labTeoria) return;
+    window.removeEventListener('message', oir); f.remove(); alRecibir(e.data.labTeoria);
+  }
+  window.addEventListener('message', oir);
+  document.body.appendChild(f);
 }
 /* El laboratorio avisa su altura para que el marco no tenga barra propia. */
 if (typeof window !== 'undefined') window.addEventListener('message', function (e) {
@@ -146,19 +159,39 @@ function buildAgentes() {
     const volver = el('button', 'ag-volver', '← Todos los agentes'); volver.type = 'button'; volver.onclick = lista; cont.appendChild(volver);
     cont.appendChild(el('div', 'ag-titulo', a.nombre));
 
-    const vistas = a.fichas.length ? [['resumen', 'Resumen'], ['parametros', 'Parámetros'], ['indicaciones', 'Indicaciones'], ['seguridad', 'Seguridad']] : [];
+    const vistas = a.fichas.length ? [['resumen', 'Resumen'], ['parametros', 'Parámetros'], ['indicaciones', 'Indicaciones'], ['seguridad', 'Seguridad']] : [['resumen', 'Resumen']];
+    let teoria = null; /* cuadros de texto del laboratorio */
+    function pintarTeoria(destino) {
+      /* sin ficha, el Resumen muestra también indicaciones y mecanismo */
+      const utiles = (teoria || []).filter(t => !(t.repetido && a.fichas.length));
+      if (!utiles.length) return;
+      const rej = el('div', 'ag-teoria');
+      utiles.forEach(t => {
+        const s = el('section', 'ag-teo'), cuerpo = el('div'); cuerpo.innerHTML = t.html;
+        s.appendChild(el('h3', '', t.titulo)); s.appendChild(cuerpo); rej.appendChild(s);
+      });
+      destino.appendChild(rej);
+    }
     if (a.lab) vistas.push(['lab', 'Laboratorio']);
     const barra = el('div', 'ag-vistas'), caja = el('div', 'ag-caja');
     function ver(v) {
       caja.innerHTML = ''; caja.dataset.tema = v;
       [...barra.children].forEach(b => { const on = b.dataset.vista === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
-      if (v !== 'lab') { ficha(a, caja, v); return; }
+      if (v !== 'lab') {
+        ficha(a, caja, v);
+        if (v === 'resumen') pintarTeoria(caja);
+        return;
+      }
       caja.appendChild(enlaceAmpliar(a.lab));
       caja.appendChild(marcoLab(a.lab, 'Laboratorio: ' + a.nombre));
     }
     vistas.forEach(([v, t]) => { const b = el('button', 'ag-vista', t); b.type = 'button'; b.dataset.vista = v; b.onclick = () => ver(v); barra.appendChild(b); });
     cont.appendChild(barra); cont.appendChild(caja);
     ver(vistas[0][0]);
+    if (a.lab) pedirTeoria(a.lab, bloques => {
+      teoria = bloques;
+      if (barra.isConnected && caja.dataset.tema === 'resumen') ver('resumen');
+    });
     window.scrollTo(0, 0);
   }
 

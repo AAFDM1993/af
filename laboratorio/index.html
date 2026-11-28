@@ -14,6 +14,7 @@
 </main>
 <script src="js/lab-core.js"></script>
 <script src="js/lab-kit.js"></script>
+<script src="js/lab-teoria.js"></script>
 <script src="js/electro-core.js"></script>
 <script src="js/lab-wave.js"></script>
 <script src="js/analgesia-core.js"></script>
@@ -113,6 +114,11 @@
     modulo.appendChild(host);
     var h = LabCore.mountInShadow(host, def);
     document.title = def.title + ' · Laboratorio de Agentes Físicos';
+    /* desde la guía: solo lo interactivo; la teoría se entrega a la pestaña Resumen */
+    if (/[?&](embed|solo)=1(&|$)/.test(location.search)) {
+      var bloques = LabTeoria.separar(host.shadowRoot, id);
+      parent.postMessage({ labTeoria: bloques, modulo: id }, '*');
+    }
     return { destroy: function () { h.destroy(); if (host.parentNode) host.parentNode.removeChild(host); } };
   });
 
