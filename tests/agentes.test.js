@@ -57,3 +57,19 @@ test('el esquema «cómo quita el dolor» está en la sección Dolor y no en Age
   const app = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
   assert.ok(/marcoLab\('analgesia'/.test(app));
 });
+
+test('TENS unificado: la ficha y el laboratorio salen de la misma fuente', () => {
+  const TC = require('../laboratorio/js/tens-conceptos.js');
+  const TensCore = require('../laboratorio/js/tens-core.js');
+  const fichas = carga('referencia.js', 'REF_AGENTS'), mechs = carga('mecanismos.js', 'MECHS');
+  TC.aplicarAGuia(fichas, mechs);
+  const f = porId(fichas, 'tens');
+  assert.equal(TensCore.CONDITIONS, TC.CONDICIONES);
+  assert.equal(f.indicaciones, TC.INDICACIONES);
+  assert.equal(f.params.length, TensCore.MODES.length);
+  assert.equal(f.params[0].freq, '80–120 Hz');
+  assert.equal(f.params[1].freq, '1–20 Hz');
+  TC.CONDICIONES.forEach(c => assert.ok(f.contra.toLowerCase().includes(c.label.toLowerCase()), c.id));
+  ['marcapasos', 'neoplasia', 'tromboflebitis', 'embarazo', 'seno-carotideo'].forEach(id => assert.equal(TC.CONDICIONES.find(c => c.id === id).nivel, 'contra'));
+  assert.equal(buscarAgente('tens').unificado, true);
+});

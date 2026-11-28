@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const T = require('../js/tens-core.js');
+require('../js/tens-conceptos.js');
 const H = require('./helpers.js');
 
 test('MODES: los cuatro modos de la clase', () => {
@@ -53,6 +54,6 @@ test('TYPES, PLACEMENTS, CONDITIONS y CASES', () => {
   assert.equal(T.TYPES.length, 3);
   assert.equal(T.PLACEMENTS.length, 4);
   assert.ok(T.OTHER_REFS.length >= 3);
-  H.assertConditions(T.CONDITIONS, { contra: 12 });
+  H.assertConditions(T.CONDITIONS, { contra: 14 });
   H.assertCases(T.CASES, 3);
 });

@@ -3,6 +3,7 @@
    fichas = ids de REF_AGENTS · mecs = num de MECHS · lab = id del módulo (o null). */
 const AGENTES_GRUPOS = (function () {
   function A(id, nombre, fichas, mecs, lab, nota) { return { id: id, nombre: nombre, fichas: fichas, mecs: mecs, lab: lab, nota: nota || '' }; }
+  function U(a) { a.unificado = true; return a; } /* ficha y laboratorio comparten fuente */
   const TERMO = 'La ficha es compartida: termoterapia (calor, frío y parafina) en un solo texto.';
   const RUSAS = 'La ficha es compartida: «Corrientes rusas (EMS)» cubre Kotz, EMS y VMS.';
   return [
@@ -19,7 +20,7 @@ const AGENTES_GRUPOS = (function () {
     { titulo: 'Magnetoterapia', agentes: [
       A('magneto', 'Magnetoterapia', ['mag'], ['6'], 'magneto')] },
     { titulo: 'Electroterapia', agentes: [
-      A('tens', 'TENS', ['tens'], ['1'], 'tens'),
+      U(A('tens', 'TENS', ['tens'], ['1'], 'tens')),
       A('interferencial', 'Interferencial', ['inter'], ['2'], 'interferencial'),
       A('galvanica', 'Galvánica y Trabert', ['galv', 'trabert'], ['8', '12'], 'galvanica'),
       A('diadinamicas', 'Diadinámicas', ['diad'], ['9'], 'diadinamicas'),
@@ -107,7 +108,8 @@ function buildAgentes() {
     cont.innerHTML = '';
     const volver = el('button', 'ag-volver', '← Todos los agentes'); volver.type = 'button'; volver.onclick = lista; cont.appendChild(volver);
     cont.appendChild(el('div', 'ag-titulo', a.nombre));
-    if (a.fichas.length && a.lab)
+    if (a.unificado) { /* sin aviso: misma información en las dos vistas */ }
+    else if (a.fichas.length && a.lab)
       cont.appendChild(el('div', 'ag-aviso', '⚠ La ficha y el laboratorio difieren en algunos valores; pendiente de revisión.'));
     else cont.appendChild(el('div', 'ag-falta', a.lab ? 'Este agente todavía no tiene ficha en la guía.' : 'Este agente todavía no tiene módulo en el laboratorio.'));
 

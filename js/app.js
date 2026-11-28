@@ -1033,6 +1033,7 @@ function buildDolor() {
 
 /* ===== INIT ===== */
 renderFlow('start');
+TensConceptos.aplicarAGuia(REF_AGENTS, MECHS); /* conceptos unificados */
 buildAgentes();
 buildMech();
 buildDolor();

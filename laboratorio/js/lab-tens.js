@@ -92,7 +92,7 @@
         upd();
       } },
       { title: 'Seguridad', html: U.safeHtml('tn'), init: function (root) {
-        U.fill(root.getElementById('tnind'), ['Algias vertebrales', 'Neuralgias', 'Hombro doloroso', 'Dolor tumoral', 'Síndrome de dolor regional complejo', 'Cicatrices dolorosas', 'Miembro fantasma y muñón doloroso', 'Dolores traumáticos: esguinces, tendinitis, contracturas', 'Pseudoartrosis y retardo de consolidación']);
+        U.fill(root.getElementById('tnind'), TensConceptos.INDICACIONES.map(function (i) { return i.tit + ': ' + i.det; }));
         U.checker(root, 'tnchk', T.CONDITIONS);
       } },
       { title: 'Caso clínico', html: U.caseHtml('tn'), init: function (root) {

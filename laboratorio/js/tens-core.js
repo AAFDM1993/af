@@ -62,7 +62,8 @@ var TensCore = (function () {
     'Diapositiva 21 (alta frecuencia): más de 100 Hz, 30 µs o más, 100 mA, 10 min.'
   ];
 
-  var CONDITIONS = E.GENERAL_CONDITIONS;
+  /* Seguridad unificada con la guía: ver tens-conceptos.js */
+  var CONDITIONS = null;
 
   var CASES = [
     { id: 'agudo', titulo: 'Dolor agudo cervical',
@@ -76,10 +77,11 @@ var TensCore = (function () {
     { id: 'marcapasos', titulo: 'Dolor de hombro con marcapasos',
       texto: 'Hombre de 72 años con hombro doloroso, portador de marcapasos. Se plantea TENS convencional. ¿Es apto?',
       spec: { apto: { any: ['no'] } },
-      respuesta: 'No. El marcapasos es una contraindicación (relativa según la zona): se debe evitar o consultar antes.' }
+      respuesta: 'No. El marcapasos es contraindicación: no se aplica.' }
   ];
 
-  return { MODES: MODES, modeForObjective: modeForObjective, evaluateTens: evaluateTens, conductionTimeMs: conductionTimeMs, FIBERS: FIBERS, TYPES: TYPES,
+  var api = { MODES: MODES, modeForObjective: modeForObjective, evaluateTens: evaluateTens, conductionTimeMs: conductionTimeMs, FIBERS: FIBERS, TYPES: TYPES,
     PLACEMENTS: PLACEMENTS, TECHNIQUES: TECHNIQUES, OTHER_REFS: OTHER_REFS, CONDITIONS: CONDITIONS, CASES: CASES };
+  return api;
 })();
 if (typeof module !== 'undefined') module.exports = TensCore;
