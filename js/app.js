@@ -356,29 +356,7 @@ function buildUSDosageCalc(panel) {
 }
 
 /* ===== REFERENCIA ===== */
-function buildRef() {
-  const tabs = document.getElementById('ref-tabs');
-  const cont = document.getElementById('ref-content');
-  REF_AGENTS.forEach((a,i) => {
-    const t = document.createElement('button');
-    t.className = 'ref-tab' + (i===0?' active':'');
-    t.textContent = a.icon + ' ' + a.name;
-    t.onclick = () => {
-      document.querySelectorAll('.ref-tab').forEach(x=>x.classList.remove('active'));
-      document.querySelectorAll('.ref-panel').forEach(x=>x.classList.remove('active'));
-      t.classList.add('active');
-      document.getElementById('ref-panel-'+a.id).classList.add('active');
-    };
-    tabs.appendChild(t);
-
-    const p = buildRefPanel(a);
-    p.className = 'ref-panel' + (i===0?' active':'');
-    p.id = 'ref-panel-'+a.id;
-    cont.appendChild(p);
-  });
-}
-
-/* Panel completo de un agente (lo usan Referencia y la sección Agentes). */
+/* Panel completo de un agente (la ficha de referencia rápida dentro de la sección Agentes). */
 function buildRefPanel(a) {
     const p = document.createElement('div');
     p.className = 'ref-panel';
@@ -1044,7 +1022,6 @@ function buildDolor() {
 /* ===== INIT ===== */
 renderFlow('start');
 buildAgentes();
-buildRef();
 buildMech();
 buildDolor();
 buildTime();
