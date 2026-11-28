@@ -25,19 +25,19 @@
       var xa = x0 + z[0] * px, xb = x0 + z[1] * px, xc = (xa + xb) / 2, on = z[3] === cur;
       if (z[0]) s += '<line x1="' + xa + '" y1="' + bT + '" x2="' + xa + '" y2="' + bB + '" stroke="#fff" stroke-width="3"/>';
       if (on) s += '<rect x="' + (xa + 2) + '" y="' + (bT + 2) + '" width="' + (xb - xa - 4) + '" height="' + (bB - bT - 4) + '" rx="6" fill="none" stroke="#1F3F6B" stroke-width="3"/>';
-      s += '<text x="' + xc + '" y="' + (bT + 42) + '" text-anchor="middle" font-size="16" font-weight="bold" fill="#2B1B10" stroke="#fff" stroke-width="3" paint-order="stroke">' + z[2] + '</text>';
+      s += '<text x="' + xc + '" y="' + (bT + 42) + '" text-anchor="middle" font-size="16" font-weight="bold" fill="#141B33" stroke="#fff" stroke-width="3" paint-order="stroke">' + z[2] + '</text>';
       s += vessel(xc, 84, z[4], on);
-      s += '<text x="' + xc + '" y="134" text-anchor="middle" font-size="15"' + (on ? ' font-weight="bold"' : '') + ' fill="' + (on ? '#1F3F6B' : '#6b5848') + '">' + z[5] + '</text>';
+      s += '<text x="' + xc + '" y="134" text-anchor="middle" font-size="15"' + (on ? ' font-weight="bold"' : '') + ' fill="' + (on ? '#1F3F6B' : '#4A5578') + '">' + z[5] + '</text>';
     });
     [0, 5, 8, 15, 20].forEach(function (t) {
       var x = x0 + t * px;
-      s += '<line x1="' + x + '" y1="' + bB + '" x2="' + x + '" y2="' + (bB + 10) + '" stroke="#2B1B10" stroke-width="2"/><text x="' + Math.min(612, Math.max(30, x)) + '" y="' + (bB + 30) + '" text-anchor="middle" font-size="16" fill="#2B1B10">' + t + ' min</text>';
+      s += '<line x1="' + x + '" y1="' + bB + '" x2="' + x + '" y2="' + (bB + 10) + '" stroke="#141B33" stroke-width="2"/><text x="' + Math.min(612, Math.max(30, x)) + '" y="' + (bB + 30) + '" text-anchor="middle" font-size="16" fill="#141B33">' + t + ' min</text>';
     });
     var mx = x0 + Math.min(20, min) * px;
     s += '<line x1="' + mx + '" y1="' + (bT - 8) + '" x2="' + mx + '" y2="' + (bT + 22) + '" stroke="#1F3F6B" stroke-width="4"/><line x1="' + mx + '" y1="' + (bB - 18) + '" x2="' + mx + '" y2="' + (bB + 6) + '" stroke="#1F3F6B" stroke-width="4"/><polygon points="' + (mx - 9) + ',' + (bT - 14) + ' ' + (mx + 9) + ',' + (bT - 14) + ' ' + mx + ',' + bT + '" fill="#1F3F6B"/>';
     s += '<text x="320" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F3F6B">' + min + ' min de aplicación' + (min > 20 ? ' (fuera de escala)' : '') + '</text>';
-    s += '<text x="320" y="' + (bB + 62) + '" text-anchor="middle" font-size="15" fill="#2B1B10">Vaso en corte: luz roja más pequeña = vasoconstricción; más grande = vasodilatación.</text>';
-    s += '<text x="320" y="' + (bB + 84) + '" text-anchor="middle" font-size="14" font-style="italic" fill="#6b5848">Esquema didáctico con los tiempos de la clase; el tamaño del vaso es cualitativo.</text>';
+    s += '<text x="320" y="' + (bB + 62) + '" text-anchor="middle" font-size="15" fill="#141B33">Vaso en corte: luz roja más pequeña = vasoconstricción; más grande = vasodilatación.</text>';
+    s += '<text x="320" y="' + (bB + 84) + '" text-anchor="middle" font-size="14" font-style="italic" fill="#4A5578">Esquema didáctico con los tiempos de la clase; el tamaño del vaso es cualitativo.</text>';
     return s + '</svg>';
   }
 

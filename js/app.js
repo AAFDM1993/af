@@ -842,6 +842,7 @@ function showPage(id, el) {
   document.getElementById('page-'+id).classList.add('active');
   el.classList.add('active');
   window.scrollTo(0,0);
+  esquemaDolor(id === 'dolor');
   // cerrar sidebar en mobile al navegar
   if (window.innerWidth < 769) {
     document.querySelector('.bottom-nav').classList.remove('open');
@@ -850,6 +851,13 @@ function showPage(id, el) {
 }
 
 /* ===== VÍAS DEL DOLOR ===== */
+/* El esquema de fibras y señales se carga al entrar y se quita al salir (detiene sus animaciones). */
+function esquemaDolor(visible) {
+  const caja = document.getElementById('dolor-esquema');
+  if (!visible) { caja.innerHTML = ''; return; }
+  if (!caja.firstChild) caja.appendChild(marcoLab('analgesia', '¿Cómo quita el dolor la corriente? Esquema de fibras y señales'));
+}
+
 function buildDolor() {
   const c = document.getElementById('dolor-content');
 

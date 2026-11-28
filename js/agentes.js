@@ -28,8 +28,7 @@ const AGENTES_GRUPOS = (function () {
       A('exponenciales', 'Exponenciales', [], [], 'exponenciales'),
       A('kotz', 'Kotz (corrientes rusas)', ['rusa'], ['5'], 'kotz', RUSAS),
       A('ems', 'EMS', ['rusa'], ['5'], 'ems', RUSAS),
-      A('vms', 'VMS', ['rusa'], ['5'], 'vms', RUSAS),
-      A('analgesia', '¿Cómo quita el dolor la corriente?', [], [], 'analgesia')] },
+      A('vms', 'VMS', ['rusa'], ['5'], 'vms', RUSAS)] },
     { titulo: 'Otros', agentes: [
       A('ondah', 'Onda H', ['ondah'], ['10'], null),
       A('oc', 'Ondas de choque', ['oc'], ['7'], null),
@@ -45,21 +44,28 @@ function buscarAgente(id) {
 /* filter salta los huecos de la lista (find no): REF_AGENTS tiene uno. */
 function porId(lista, id) { return lista.filter(x => x.id === id)[0] || null; }
 
+/* ===== MARCO DEL LABORATORIO (lo usan Agentes y Dolor) ===== */
+function marcoLab(labId, titulo) {
+  const f = document.createElement('iframe');
+  f.className = 'ag-marco'; f.title = titulo; f.src = 'laboratorio/index.html?embed=1#' + labId;
+  return f;
+}
+/* El laboratorio avisa su altura para que el marco no tenga barra propia. */
+if (typeof window !== 'undefined') window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.labHeight !== 'number') return;
+  document.querySelectorAll('iframe.ag-marco').forEach(f => {
+    if (e.source === f.contentWindow) f.style.height = Math.max(400, Math.ceil(e.data.labHeight)) + 'px';
+  });
+});
+
 /* ===== CENTRO POR AGENTE — CAPA DOM ===== */
 function buildAgentes() {
   const cont = document.getElementById('agentes-content');
-  let marco = null;
 
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
-  /* El laboratorio avisa su altura para que el marco no tenga barra propia. */
-  window.addEventListener('message', function (e) {
-    if (marco && e.source === marco.contentWindow && e.data && typeof e.data.labHeight === 'number')
-      marco.style.height = Math.max(400, Math.ceil(e.data.labHeight)) + 'px';
-  });
-
   function lista() {
-    marco = null; cont.innerHTML = '';
+    cont.innerHTML = '';
     const COLORES = ['teal']; /* todos los grupos en azul noche */
     AGENTES_GRUPOS.forEach((g, i) => {
       const color = 'var(--' + COLORES[i % COLORES.length] + ')';
@@ -91,7 +97,7 @@ function buildAgentes() {
   }
 
   function detalle(a) {
-    marco = null; cont.innerHTML = '';
+    cont.innerHTML = '';
     const volver = el('button', 'ag-volver', '← Todos los agentes'); volver.type = 'button'; volver.onclick = lista; cont.appendChild(volver);
     cont.appendChild(el('div', 'ag-titulo', a.nombre));
     if (a.fichas.length && a.lab)
@@ -103,12 +109,10 @@ function buildAgentes() {
     if (a.lab) vistas.push(['lab', 'Laboratorio']);
     const barra = el('div', 'ag-vistas'), caja = el('div', 'ag-caja');
     function ver(v) {
-      marco = null; caja.innerHTML = '';
+      caja.innerHTML = '';
       [...barra.children].forEach(b => b.classList.toggle('active', b.dataset.vista === v));
       if (v === 'ficha') { ficha(a, caja); return; }
-      marco = el('iframe', 'ag-marco'); marco.title = 'Laboratorio: ' + a.nombre;
-      marco.src = 'laboratorio/index.html?embed=1#' + a.lab;
-      caja.appendChild(marco);
+      caja.appendChild(marcoLab(a.lab, 'Laboratorio: ' + a.nombre));
     }
     vistas.forEach(([v, t]) => { const b = el('button', 'ag-vista', t); b.type = 'button'; b.dataset.vista = v; b.onclick = () => ver(v); barra.appendChild(b); });
     cont.appendChild(barra); cont.appendChild(caja);

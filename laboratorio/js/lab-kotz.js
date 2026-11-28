@@ -17,7 +17,7 @@
     '<div class="card"><h2>Comparación</h2><ul class="l"><li>Portadora: 2 500 Hz (periodo 0,4 ms).</li><li>Ráfagas de 20 Hz: fibras tónicas (contracción lenta, resistentes a la fatiga).</li><li>Ráfagas de 100 Hz: fibras fásicas (contracción rápida).</li><li>Es una corriente de mediana frecuencia: menor resistencia de la piel y mayor profundidad que las de baja frecuencia.</li></ul></div>';
 
   var def = U.build({
-    id: 'kotz', title: 'Corriente de Kotz', subtitle: 'Mediana frecuencia de 2 500 Hz en ráfagas · modelo didáctico para proyección', accent: '#9A4D2E',
+    id: 'kotz', title: 'Corriente de Kotz', subtitle: 'Mediana frecuencia de 2 500 Hz en ráfagas · modelo didáctico para proyección', accent: '#20427A',
     tabs: [
       { title: 'Forma de onda y efectos', html: T1, init: function (root) {
         var $ = function (id) { return root.getElementById(id); }, fib = 'tonica';

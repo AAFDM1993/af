@@ -16,7 +16,7 @@
     '<p class="note">La clase da la duración de los picos y la amplitud en milisegundos y la intensidad como "500 V = 2 A"; esos datos no son coherentes (los picos duran microsegundos y la corriente depende de la resistencia), por eso el módulo no los rotula.</p></div>';
 
   var def = U.build({
-    id: 'alto-voltaje', title: 'Alto voltaje (CPAV)', subtitle: 'Corriente pulsada de alto voltaje · modelo didáctico para proyección', accent: '#C2570C',
+    id: 'alto-voltaje', title: 'Alto voltaje (CPAV)', subtitle: 'Corriente pulsada de alto voltaje · modelo didáctico para proyección', accent: '#1F4E8C',
     tabs: [
       { title: 'Forma de onda y efectos', html: T1, init: function (root) {
         var $ = function (id) { return root.getElementById(id); };

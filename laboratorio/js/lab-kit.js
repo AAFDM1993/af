@@ -35,7 +35,7 @@ var LabKit = (function () {
 
   /* ---------- pantalla (solo navegador) ---------- */
   var BASE_CSS =
-    ':host{--ink:#2B1B10;--cream:#FBF6F0;--line:#D9C7B6;--ok:#2E7D4F;--warn:#C77700;--bad:#B3261E;--muted:#6b5848;display:block;color:var(--ink);font-family:Cambria,Georgia,serif;font-size:20px}' +
+    ':host{--ink:#141B33;--cream:#F7F9FD;--line:#CDD3E3;--ok:#2E7D4F;--warn:#C77700;--bad:#B3261E;--muted:#4A5578;display:block;color:var(--ink);font-family:Cambria,Georgia,serif;font-size:20px}' +
     '.lab{background:var(--cream);min-height:60vh}' +
     '.mh{background:var(--accent);color:#fff;padding:12px 24px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}' +
     '.mh h1{margin:0;font-size:28px}.mh span{font-size:18px;opacity:.92}' +
@@ -60,10 +60,10 @@ var LabKit = (function () {
     '.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}' +
     '.note{font-size:16px;color:var(--muted)}' +
     '.chk{display:block;margin:4px 0;font-size:19px}.chk input{margin-right:8px;transform:scale(1.2)}' +
-    '.res{margin-top:10px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:#FBF1EA}' +
+    '.res{margin-top:10px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:#F2F4FA}' +
     '.res.bad{background:#FBE3E0;border-color:var(--bad);color:var(--ink)}.res.ok{background:#E3F2E8;border-color:var(--ok);color:var(--ink)}.res.warn{background:#FFF1D6;border-color:var(--warn);color:var(--ink)}' +
     'ul.l{margin:6px 0;padding-left:22px}ul.l li{margin:4px 0;line-height:1.35}' +
-    '.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.flow span{background:#FBF1EA;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:18px}.flow i{font-style:normal;color:var(--accent);font-weight:bold}' +
+    '.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.flow span{background:#F2F4FA;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:18px}.flow i{font-style:normal;color:var(--accent);font-weight:bold}' +
     'svg{max-width:100%;height:auto;display:block}' +
     '[hidden]{display:none!important}' +
     '@media(max-width:820px){section.tab.on{grid-template-columns:1fr}.mh,nav.tabs,main{padding-left:12px;padding-right:12px}}';

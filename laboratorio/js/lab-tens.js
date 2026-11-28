@@ -7,31 +7,31 @@
   function fibersSvg(distM) {
     var names = [['Abeta', 'Aβ', '50–70 m/s', 60, 'cierra la compuerta'], ['Adelta', 'Aδ', '20–25 m/s', 22.5, 'señal dolorosa'], ['C', 'C', '1–2 m/s', 1.5, 'señal dolorosa']], tmax = T.conductionTimeMs(distM, 1.5);
     var X1 = 176, GX = 548, BMAX = 250, s = '<svg viewBox="0 0 640 352" role="img" aria-label="Compuerta medular y tiempo de llegada por tipo de fibra"><rect width="640" height="352" fill="#fff"/>';
-    s += '<text x="320" y="26" text-anchor="middle" font-size="19" font-weight="bold" fill="#2B1B10">Llegada de la señal a ' + K.fx(distM, 1) + ' m (velocidad media)</text>';
-    s += '<text x="' + X1 + '" y="52" font-size="14" fill="#6b5848">Estímulo en la piel →</text><text x="' + (GX + 40) + '" y="52" text-anchor="middle" font-size="14" fill="#6b5848">Médula</text>';
+    s += '<text x="320" y="26" text-anchor="middle" font-size="19" font-weight="bold" fill="#141B33">Llegada de la señal a ' + K.fx(distM, 1) + ' m (velocidad media)</text>';
+    s += '<text x="' + X1 + '" y="52" font-size="14" fill="#4A5578">Estímulo en la piel →</text><text x="' + (GX + 40) + '" y="52" text-anchor="middle" font-size="14" fill="#4A5578">Médula</text>';
     /* médula con la compuerta */
     s += '<rect x="' + GX + '" y="60" width="80" height="252" rx="14" style="fill:var(--accent,#1F3F6B)" fill-opacity="0.12" stroke="#9fb3c2" stroke-width="2"/>';
     s += '<text x="' + (GX + 46) + '" y="186" text-anchor="middle" font-size="16" font-weight="bold" style="fill:var(--accent,#1F3F6B)" transform="rotate(-90 ' + (GX + 46) + ' 186)">Compuerta medular</text>';
     names.forEach(function (n, i) {
       var t = T.conductionTimeMs(distM, n[3]), w = Math.max(4, BMAX * t / tmax), y = 66 + i * 82, fy = y + 18;
-      s += '<text x="14" y="' + (y + 22) + '" font-size="20" font-weight="bold" fill="#2B1B10">Fibras ' + n[1] + '</text>';
-      s += '<text x="14" y="' + (y + 43) + '" font-size="15" fill="#2B1B10">' + n[2] + '</text><text x="14" y="' + (y + 62) + '" font-size="14" fill="#6b5848">' + n[4] + '</text>';
+      s += '<text x="14" y="' + (y + 22) + '" font-size="20" font-weight="bold" fill="#141B33">Fibras ' + n[1] + '</text>';
+      s += '<text x="14" y="' + (y + 43) + '" font-size="15" fill="#141B33">' + n[2] + '</text><text x="14" y="' + (y + 62) + '" font-size="14" fill="#4A5578">' + n[4] + '</text>';
       /* la fibra: axón con vainas (Aβ gruesas, Aδ finas) o fibra fina sin vainas (C) */
       var axW = n[0] === 'Abeta' ? 4 : (n[0] === 'Adelta' ? 3 : 2);
-      s += '<line x1="' + X1 + '" y1="' + fy + '" x2="' + GX + '" y2="' + fy + '" stroke="#5a4636" stroke-width="' + axW + '"/>';
+      s += '<line x1="' + X1 + '" y1="' + fy + '" x2="' + GX + '" y2="' + fy + '" stroke="#333D5E" stroke-width="' + axW + '"/>';
       if (n[0] !== 'C') {
         var bw = n[0] === 'Abeta' ? 30 : 22, bh = n[0] === 'Abeta' ? 16 : 10;
         for (var bx = X1 + 6; bx + bw < GX - 4; bx += bw + 8) s += '<rect x="' + bx + '" y="' + (fy - bh / 2) + '" width="' + bw + '" height="' + bh + '" rx="' + (bh / 2) + '" fill="#F1E3C8" stroke="#B89B6A" stroke-width="1.2"/>';
       }
       /* barra del tiempo de llegada */
       s += '<rect x="' + X1 + '" y="' + (y + 34) + '" width="' + w.toFixed(1) + '" height="22" rx="5" style="fill:var(--accent,#1F3F6B)"/>';
-      s += '<text x="' + (X1 + w + 8).toFixed(1) + '" y="' + (y + 51) + '" font-size="17" font-weight="bold" fill="#2B1B10">' + K.fx(t, t < 100 ? 1 : 0) + ' ms</text>';
-      s += '<text x="' + (GX - 8) + '" y="' + (y + 51) + '" text-anchor="end" font-size="14" font-weight="bold" fill="#6b5848">' + (i + 1) + '.º</text>';
+      s += '<text x="' + (X1 + w + 8).toFixed(1) + '" y="' + (y + 51) + '" font-size="17" font-weight="bold" fill="#141B33">' + K.fx(t, t < 100 ? 1 : 0) + ' ms</text>';
+      s += '<text x="' + (GX - 8) + '" y="' + (y + 51) + '" text-anchor="end" font-size="14" font-weight="bold" fill="#4A5578">' + (i + 1) + '.º</text>';
       /* entrada a la médula: Aβ cierra; Aδ y C encuentran la compuerta cerrada */
       if (i === 0) s += '<polygon points="' + (GX + 14) + ',' + fy + ' ' + (GX + 2) + ',' + (fy - 7) + ' ' + (GX + 2) + ',' + (fy + 7) + '" fill="#2E7D4F"/>';
       else s += '<rect x="' + (GX - 2) + '" y="' + (fy - 14) + '" width="7" height="28" rx="2" fill="#B3261E"/>';
     });
-    s += '<text x="320" y="338" text-anchor="middle" font-size="15" fill="#2B1B10">Aβ llega primero y cierra la compuerta: la señal dolorosa de Aδ y C pasa menos.</text>';
+    s += '<text x="320" y="338" text-anchor="middle" font-size="15" fill="#141B33">Aβ llega primero y cierra la compuerta: la señal dolorosa de Aδ y C pasa menos.</text>';
     return s + '</svg>';
   }
 

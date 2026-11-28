@@ -14,7 +14,6 @@ var LabCore = (function () {
     { id: 'magnetoterapia', title: 'Magnetoterapia', agents: [
       { id: 'magneto', title: 'Magnetoterapia' }] },
     { id: 'electroterapia', title: 'Electroterapia', agents: [
-      { id: 'analgesia', title: '¿Cómo quita el dolor?' },
       { id: 'galvanica', title: 'Galvánica y Trabert' },
       { id: 'diadinamicas', title: 'Diadinámicas' },
       { id: 'alto-voltaje', title: 'Alto voltaje (CPAV)' },

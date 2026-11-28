@@ -19,7 +19,7 @@
     '<p class="note">Corriente estimulante, de pulso en milisegundos y pausa mayor entre los estímulos. Necesita más intensidad para estimular el nervio que la fibra muscular.</p></div>';
 
   var def = U.build({
-    id: 'exponenciales', title: 'Corrientes exponenciales', subtitle: 'Estimulación selectiva · modelo didáctico para proyección', accent: '#8C5A14',
+    id: 'exponenciales', title: 'Corrientes exponenciales', subtitle: 'Estimulación selectiva · modelo didáctico para proyección', accent: '#2B4C7E',
     tabs: [
       { title: 'Forma de onda y efectos', html: T1, init: function (root) {
         var $ = function (id) { return root.getElementById(id); };

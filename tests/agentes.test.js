@@ -51,3 +51,9 @@ test('porId encuentra fichas aunque la lista de Referencia tenga huecos', () => 
   assert.equal(porId([{ id: 'a' }, , { id: 'b' }], 'b').id, 'b');
   assert.equal(porId(REF, 'zzz'), null);
 });
+
+test('el esquema «cómo quita el dolor» está en la sección Dolor y no en Agentes', () => {
+  assert.equal(buscarAgente('analgesia'), null);
+  const app = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(/marcoLab\('analgesia'/.test(app));
+});

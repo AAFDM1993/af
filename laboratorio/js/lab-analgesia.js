@@ -12,7 +12,7 @@
     BD: 'M628 290 C660 292 690 300 722 312 L760 296 L760 128 L736 104',
     axon: 'M722 312 L760 296 L760 128 L736 104'
   };
-  var COLORS = { C: '#B5532A', Adelta: '#C98A12', Abeta: '#2F6FB0', dolor: '#E8590C', corriente: '#1F6FEB', endo: '#2E9E5B', sp: '#F2C200' };
+  var COLORS = { C: '#B5532A', Adelta: '#C98A12', Abeta: '#2F6FB0', dolor: '#D32F2F', corriente: '#1F6FEB', endo: '#2E9E5B', sp: '#F2C200' };
   var BRAIN_D = 'M592 80 C577 50 602 18 642 20 C657 6 697 6 714 18 C747 12 777 35 770 62 C784 82 762 108 734 104 C717 116 682 114 668 104 C642 112 607 104 592 80 Z';
   var RCP = { Adelta: [619, 280], C: [619, 322] };
   var BOUTON = { Adelta: [628, 290], C: [628, 332] };
@@ -54,7 +54,7 @@
   /* § se reemplaza por un sufijo único: hay dos escenas en el mismo documento y los id de patrones no deben chocar. */
   var SVG =
     '<svg viewBox="0 0 800 500" role="img" aria-label="Esquema didáctico de la compuerta medular: cómo la corriente disminuye el dolor">' +
-    '<style>.t{font-family:Cambria,Georgia,serif;fill:#2B1B10;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.sm{font-size:15px}.md{font-size:17px}.lg{font-size:19px;font-weight:bold}.b{font-weight:bold}' +
+    '<style>.t{font-family:Cambria,Georgia,serif;fill:#141B33;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.sm{font-size:15px}.md{font-size:17px}.lg{font-size:19px;font-weight:bold}.b{font-weight:bold}' +
     '.fib{fill:none;stroke-linecap:round}.sheath{fill:none;stroke:#F6E9C2;stroke-linecap:butt;stroke-dasharray:20 4}.sheath2{fill:none;stroke:#B89B52;stroke-linecap:butt;stroke-dasharray:20 4}' +
     '.under{fill:none;stroke:#1F6FEB;stroke-opacity:.3;stroke-linecap:round;opacity:0;transition:opacity .5s}g.on>.under{opacity:1}' +
     '.field{opacity:0;transition:opacity .6s}g.cur>.field{opacity:1}.fieldarc{fill:none;stroke:#1F6FEB;stroke-width:3;stroke-dasharray:8 7;stroke-linecap:round}' +
@@ -62,8 +62,8 @@
     '.inh{opacity:.25;transition:opacity .5s}g.inhon>.inh{opacity:1}' +
     '.rcp{fill:none;stroke:#8a8a8a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}g.endo>.rcp{stroke:#2E9E5B;stroke-width:3.5}' +
     '.spx{fill:none;stroke:#D32F2F;stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .5s}g.endo>.spx{opacity:1}g.endo~g .inh{opacity:0}' +
-    '.lamp{fill:#555;opacity:.22;transition:opacity .4s,fill .4s}.mseg{opacity:.45;transition:opacity .4s}.mseg.cur{opacity:1}.segbox{fill:none;stroke:#2B1B10;stroke-width:3;opacity:0;transition:opacity .4s}.mseg.cur+.segbox{opacity:1}' +
-    '.ind,.face{transition:transform .5s ease}.facec{transition:fill .5s}.ray{stroke:#E8590C;stroke-width:4;stroke-linecap:round}' +
+    '.lamp{fill:#555;opacity:.22;transition:opacity .4s,fill .4s}.mseg{opacity:.45;transition:opacity .4s}.mseg.cur{opacity:1}.segbox{fill:none;stroke:#141B33;stroke-width:3;opacity:0;transition:opacity .4s}.mseg.cur+.segbox{opacity:1}' +
+    '.ind,.face{transition:transform .5s ease}.facec{transition:fill .5s}.ray{stroke:#D32F2F;stroke-width:4;stroke-linecap:round}' +
     '@media (prefers-reduced-motion: reduce){.under,.field,.leaf,.lock,.inh,.rcp,.spx,.lamp,.mseg,.segbox,.ind,.face,.facec{transition:none}}</style>' +
     '<defs>' +
     '<pattern id="epi§" width="9" height="7" patternUnits="userSpaceOnUse"><rect x=".5" y=".5" width="8" height="6" rx="2" fill="none" stroke="#B9785A" stroke-width="1"/></pattern>' +
@@ -139,12 +139,12 @@
     '<text class="t lg" x="680" y="69" text-anchor="middle">Cerebro</text></g>' +
     /* medidor de dolor */
     '<text class="t md b" x="318" y="30">Dolor percibido</text><text class="t sm" x="318" y="48" style="fill:#555">(modelo didáctico)</text>' +
-    '<g class="face" data-r="face" style="transform:translate(346px,95px)"><circle class="facec" data-r="faceC" r="25" fill="#7CC48B" stroke="#2B1B10" stroke-width="2"/>' +
-    '<circle cx="-8" cy="-6" r="3" fill="#2B1B10"/><circle cx="8" cy="-6" r="3" fill="#2B1B10"/><path data-r="mouth" d="' + MOUTH.bajo + '" fill="none" stroke="#2B1B10" stroke-width="3" stroke-linecap="round"/></g>' +
+    '<g class="face" data-r="face" style="transform:translate(346px,95px)"><circle class="facec" data-r="faceC" r="25" fill="#7CC48B" stroke="#141B33" stroke-width="2"/>' +
+    '<circle cx="-8" cy="-6" r="3" fill="#141B33"/><circle cx="8" cy="-6" r="3" fill="#141B33"/><path data-r="mouth" d="' + MOUTH.bajo + '" fill="none" stroke="#141B33" stroke-width="3" stroke-linecap="round"/></g>' +
     '<rect class="mseg" data-r="mbajo" x="392" y="80" width="48" height="22" rx="4" fill="#7CC48B"/><rect class="segbox" x="392" y="80" width="48" height="22" rx="4"/>' +
     '<rect class="mseg" data-r="mmedio" x="442" y="80" width="48" height="22" rx="4" fill="#F4C542"/><rect class="segbox" x="442" y="80" width="48" height="22" rx="4"/>' +
     '<rect class="mseg" data-r="malto" x="492" y="80" width="48" height="22" rx="4" fill="#E8665A"/><rect class="segbox" x="492" y="80" width="48" height="22" rx="4"/>' +
-    '<path class="ind" data-r="ind" d="M-9 -12 L9 -12 L0 -2 Z" fill="#2B1B10" style="transform:translate(416px,78px)"/>' +
+    '<path class="ind" data-r="ind" d="M-9 -12 L9 -12 L0 -2 Z" fill="#141B33" style="transform:translate(416px,78px)"/>' +
     '<text class="t sm" x="416" y="122" text-anchor="middle">Bajo</text><text class="t sm" x="466" y="122" text-anchor="middle">Medio</text><text class="t sm" x="516" y="122" text-anchor="middle">Alto</text>' +
     /* leyenda */
     '<g transform="translate(14 30)"><text class="t md b" x="0" y="0">Fibras y señales</text>' +
@@ -218,7 +218,7 @@
       r('rcp').classList.toggle('endo', !!S.endorfinas);
       var info = GATE_INFO[S.endorfinas ? 'endo' : S.compuerta];
       r('gateTxt').textContent = info[0]; r('gateTxt2').textContent = info[1];
-      r('gateTxt2').style.fill = S.endorfinas ? '#2E7D32' : '#2B1B10';
+      r('gateTxt2').style.fill = S.endorfinas ? '#2E7D32' : '#141B33';
       ['r', 'a', 'g'].forEach(function (k) { var l = r('l' + k), on = info[2] === k; l.style.fill = on ? LAMP[k] : '#555'; l.style.opacity = on ? 1 : 0.22; });
       r('legEndo').style.opacity = S.endorfinas ? 1 : 0.4;
       /* medidor */
@@ -400,7 +400,7 @@
     '<div class="card"><h2>Qué pasa</h2><ul class="l"><li><b>Fibras activadas por la corriente:</b> <span id="ptfib"></span></li><li><b>Compuerta:</b> <span id="ptgate"></span></li><li><b>Endorfinas:</b> <span id="ptendo"></span></li><li><b>Dolor percibido:</b> <span id="ptpain"></span></li><li><b>Efecto:</b> <span id="pteff"></span></li></ul><div class="res warn" id="ptwarn" hidden></div></div>';
 
   var def = U.build({
-    id: 'analgesia', title: '¿Cómo quita el dolor la corriente?', subtitle: 'Compuerta medular y endorfinas · esquema dinámico para proyección', accent: '#B5532A',
+    id: 'analgesia', title: '¿Cómo quita el dolor la corriente?', subtitle: 'Compuerta medular y endorfinas · esquema dinámico para proyección', accent: '#27408B',
     css: '.scene{max-width:1100px;margin:0 auto}.scene svg{display:block;width:100%;height:auto;max-height:68vh;margin:0 auto}',
     tabs: [
       { title: 'Recorrido', html: T1, init: function (root) {

@@ -50,28 +50,28 @@
     /* líquido por encima de la muñeca */
     s += '<rect x="42" y="' + lvl + '" width="316" height="' + (400 - lvl) + '" rx="2" fill="url(#' + id + 'l)"/>';
     s += '<path d="M42 ' + lvl + ' q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t36 0" fill="none" stroke="#C9A43E" stroke-width="2.5"/>';
-    s += '<line x1="150" y1="118" x2="250" y2="118" stroke="#6b5848" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    s += '<line x1="150" y1="118" x2="250" y2="118" stroke="#4A5578" stroke-width="1.5" stroke-dasharray="5 4"/>';
     s += '<text x="200" y="392" text-anchor="middle" font-size="17" font-weight="bold" fill="#5a4320" stroke="#FFF3CC" stroke-width="4" paint-order="stroke">Baño de parafina líquida (42–52 °C)</text>';
     /* rótulos con líneas guía */
     function tag(x1, y1, x2, y2, lines, bold, col) {
-      var t = '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#6b5848" stroke-width="1.5"/><circle cx="' + x1 + '" cy="' + y1 + '" r="3" fill="#6b5848"/>';
-      lines.forEach(function (l, i) { t += '<text x="' + (x2 + 6) + '" y="' + (y2 + 5 + i * 19) + '" font-size="16"' + (bold ? ' font-weight="bold"' : '') + ' fill="' + (col || '#2B1B10') + '">' + l + '</text>'; });
+      var t = '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#4A5578" stroke-width="1.5"/><circle cx="' + x1 + '" cy="' + y1 + '" r="3" fill="#4A5578"/>';
+      lines.forEach(function (l, i) { t += '<text x="' + (x2 + 6) + '" y="' + (y2 + 5 + i * 19) + '" font-size="16"' + (bold ? ' font-weight="bold"' : '') + ' fill="' + (col || '#141B33') + '">' + l + '</text>'; });
       return t;
     }
     s += '<text x="488" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#3b2a18">' + (layers ? layers + (layers === 1 ? ' capa' : ' capas') : 'Mano sin parafina') + '</text>';
-    s += tag(340, lvl, 378, 72, ['Nivel del baño:', 'sobre la muñeca'], true, '#7A5A10');
+    s += tag(340, lvl, 378, 72, ['Nivel del baño:', 'sobre la muñeca'], true, '#1B4A99');
     s += tag(250, 118, 378, 124, ['Muñeca'], false);
     s += tag(222, 300, 378, 176, ['Dedos separados', 'y relajados'], false);
     /* corte ampliado de las capas */
-    s += '<rect x="384" y="228" width="208" height="176" rx="10" fill="#FBF6F0" stroke="#D9C7B6" stroke-width="2"/>';
-    s += '<text x="488" y="250" text-anchor="middle" font-size="15" font-weight="bold" fill="#2B1B10">Corte ampliado</text>';
-    s += '<rect x="398" y="370" width="100" height="24" fill="#EBBBA5" stroke="#C48A74"/><text x="506" y="388" font-size="15" fill="#2B1B10">Piel</text>';
+    s += '<rect x="384" y="228" width="208" height="176" rx="10" fill="#F7F9FD" stroke="#CDD3E3" stroke-width="2"/>';
+    s += '<text x="488" y="250" text-anchor="middle" font-size="15" font-weight="bold" fill="#141B33">Corte ampliado</text>';
+    s += '<rect x="398" y="370" width="100" height="24" fill="#EBBBA5" stroke="#C48A74"/><text x="506" y="388" font-size="15" fill="#141B33">Piel</text>';
     for (var j = 0; j < layers; j++) s += '<rect x="398" y="' + (361 - j * 9) + '" width="100" height="9" fill="' + (j % 2 ? '#DCCBA6' : '#FFFDF7') + '" stroke="#9C8558" stroke-width="0.8"/>';
     if (layers) {
       var mid = 370 - layers * 4.5;
-      s += '<text x="506" y="' + (mid + 5) + '" font-size="15" font-weight="bold" fill="#7A5A10">' + layers + (layers === 1 ? ' capa' : ' capas') + '</text>';
-      s += '<text x="488" y="270" text-anchor="middle" font-size="14" fill="#6b5848">calor → piel por conducción</text>';
-    } else s += '<text x="448" y="330" text-anchor="middle" font-size="15" fill="#6b5848">sin capas</text>';
+      s += '<text x="506" y="' + (mid + 5) + '" font-size="15" font-weight="bold" fill="#1B4A99">' + layers + (layers === 1 ? ' capa' : ' capas') + '</text>';
+      s += '<text x="488" y="270" text-anchor="middle" font-size="14" fill="#4A5578">calor → piel por conducción</text>';
+    } else s += '<text x="448" y="330" text-anchor="middle" font-size="15" fill="#4A5578">sin capas</text>';
     return s + '</svg>';
   }
 
@@ -100,7 +100,7 @@
   var T4 = '<div class="card" style="grid-column:1/-1"><h2>Caso clínico</h2><div id="pfcases"></div></div>';
 
   var def = U.build({
-    id: 'parafina', title: 'Parafina', subtitle: 'Termoterapia superficial por conducción · modelo didáctico para proyección', accent: '#8A5A00',
+    id: 'parafina', title: 'Parafina', subtitle: 'Termoterapia superficial por conducción · modelo didáctico para proyección', accent: '#34508C',
     tabs: [
       { title: 'Qué pasa en el tejido', html: T1, init: function (root) {
         var box = root.getElementById('pfsvg'); box.innerHTML = hand(0);

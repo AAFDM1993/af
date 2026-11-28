@@ -6,7 +6,7 @@
    peaks  · o.annotate = {pairText, period, periodText}.
    envelope · o.carriers = true dibuja además el acercamiento a las dos corrientes y la cota del periodo del batido. */
 var LabWave = (function () {
-  var W = 640, L = 64, R = 22, INK = '#2B1B10', MUTED = '#6b5848', GRID = '#EEE5DA', AXIS = '#7a6656', FRAME = '#E4D6C8';
+  var W = 640, L = 64, R = 22, INK = '#141B33', MUTED = '#4A5578', GRID = '#EEE5DA', AXIS = '#7a6656', FRAME = '#E4D6C8';
   var ACC = 'var(--accent,#1F3F6B)', uid = 0;
 
   /* ---------- utilidades ---------- */
@@ -153,7 +153,7 @@ var LabWave = (function () {
   }
 
   /* ---------- bands: tramos (diadinámicas, ráfagas) con el tren de pulsos dentro ---------- */
-  var COLORS = { MF: '#C4521F', DF: '#1F6E7C', 'MF+DF': '#7A4DB3', pausa: '#76675A', on: null, off: '#76675A' };
+  var COLORS = { MF: '#1D5FB8', DF: '#1F6E7C', 'MF+DF': '#7A4DB3', pausa: '#76675A', on: null, off: '#76675A' };
   var NAMES = { MF: 'MF', DF: 'DF', 'MF+DF': 'MF+DF', pausa: 'pausa' };
 
   function humps(x1, x2, base, top, period, pulseFrac, ampFn) {
@@ -305,7 +305,7 @@ var LabWave = (function () {
     if (carriers) { aTop = 74; aBot = 168; bTitle = 266; bTop = 300; h = 530; }
     else { bTitle = 0; bTop = 78; h = 300; }
     yB = h - 52;
-    var s = open(o.title, h), col2 = '#A9480A';
+    var s = open(o.title, h), col2 = '#1D5FB8';
     if (carriers) {
       /* A · acercamiento a las dos corrientes de mediana frecuencia */
       var zMs = 1.25, zA = (aBot - aTop) / 2 - 4, zMid = (aTop + aBot) / 2, yA = aBot + 8;

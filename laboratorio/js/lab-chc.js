@@ -17,7 +17,7 @@
       '<pattern id="' + id + 'm" width="40" height="9" patternUnits="userSpaceOnUse"><rect width="40" height="9" fill="#A9533F"/><path d="M0 4.5 H40" stroke="#93432F" stroke-width="2"/><path d="M14 0 V9" stroke="#93432F" stroke-width="1"/></pattern>' +
       '<linearGradient id="' + id + 'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0391B"/><stop offset="0.6" stop-color="#F08A2C"/><stop offset="1" stop-color="#F6B84A" stop-opacity="0.15"/></linearGradient>' +
       '</defs><rect width="600" height="410" fill="#fff"/>' +
-      '<text x="' + ((X0 + X1) / 2) + '" y="24" text-anchor="middle" font-size="19" font-weight="bold" fill="#2B1B10">Corte del tejido bajo la compresa</text>';
+      '<text x="' + ((X0 + X1) / 2) + '" y="24" text-anchor="middle" font-size="19" font-weight="bold" fill="#141B33">Corte del tejido bajo la compresa</text>';
     /* compresa y toallas */
     s += '<rect x="' + X0 + '" y="' + yCmp + '" width="' + (X1 - X0) + '" height="52" rx="10" fill="url(#' + id + 'c)" stroke="#8a6a46" stroke-width="2"/>';
     s += '<text x="' + ((X0 + X1) / 2) + '" y="' + (yCmp + 33) + '" text-anchor="middle" font-size="18" font-weight="bold" fill="#3b2a18" stroke="#F3E3CF" stroke-width="4" paint-order="stroke">Compresa húmedo-caliente (≈ 1 cm)</text>';
@@ -39,12 +39,12 @@
     }
     s += '<text x="' + (X1 - 10) + '" y="' + (SKIN + 178) + '" text-anchor="end" font-size="17" font-weight="bold" fill="#fff" stroke="#7A3424" stroke-width="3" paint-order="stroke">↑ temperatura, vasodilatación</text>';
     /* indicador de profundidad */
-    s += '<line x1="22" y1="' + (SKIN + 4) + '" x2="22" y2="' + (SKIN + 186) + '" stroke="#6b5848" stroke-width="2"/><polygon points="16,' + (SKIN + 180) + ' 28,' + (SKIN + 180) + ' 22,' + (SKIN + 194) + '" fill="#6b5848"/>';
-    s += '<text x="15" y="' + (SKIN + 95) + '" text-anchor="middle" font-size="15" fill="#6b5848" transform="rotate(-90 15 ' + (SKIN + 95) + ')">Profundidad</text>';
+    s += '<line x1="22" y1="' + (SKIN + 4) + '" x2="22" y2="' + (SKIN + 186) + '" stroke="#4A5578" stroke-width="2"/><polygon points="16,' + (SKIN + 180) + ' 28,' + (SKIN + 180) + ' 22,' + (SKIN + 194) + '" fill="#4A5578"/>';
+    s += '<text x="15" y="' + (SKIN + 95) + '" text-anchor="middle" font-size="15" fill="#4A5578" transform="rotate(-90 15 ' + (SKIN + 95) + ')">Profundidad</text>';
     /* rótulos con líneas guía */
     function tag(y, yl, t, col, bold) {
-      return '<line x1="' + (X1 - 6) + '" y1="' + yl + '" x2="' + (LX - 4) + '" y2="' + y + '" stroke="#6b5848" stroke-width="1.5"/><circle cx="' + (X1 - 6) + '" cy="' + yl + '" r="3" fill="#6b5848"/>' +
-        '<text x="' + LX + '" y="' + (y + 5) + '" font-size="16"' + (bold ? ' font-weight="bold"' : '') + ' fill="' + (col || '#2B1B10') + '">' + t + '</text>';
+      return '<line x1="' + (X1 - 6) + '" y1="' + yl + '" x2="' + (LX - 4) + '" y2="' + y + '" stroke="#4A5578" stroke-width="1.5"/><circle cx="' + (X1 - 6) + '" cy="' + yl + '" r="3" fill="#4A5578"/>' +
+        '<text x="' + LX + '" y="' + (y + 5) + '" font-size="16"' + (bold ? ' font-weight="bold"' : '') + ' fill="' + (col || '#141B33') + '">' + t + '</text>';
     }
     s += tag(yCmp + 14, yCmp + 26, 'Compresa', '#6b4a22', true);
     if (n) s += tag(Math.max(yTow + n * TH / 2, yCmp + 40), yTow + n * TH / 2, n + (n === 1 ? ' toalla' : ' toallas'), '#3b5a7a', true);
@@ -56,7 +56,7 @@
     var msg = n < 2 ? 'Riesgo de quemadura: envuelva con 2 toallas' : (n === 2 ? 'Protección adecuada (2 toallas)' : 'Más capas: llega menos calor (modelo didáctico)');
     var col = n < 2 ? '#B3261E' : (n === 2 ? '#2E7D4F' : '#A35F00');
     s += '<text x="300" y="' + (SKIN + 232) + '" text-anchor="middle" font-size="20" font-weight="bold" fill="' + col + '">' + msg + '</text>';
-    s += '<text x="300" y="' + (SKIN + 254) + '" text-anchor="middle" font-size="14" font-style="italic" fill="#6b5848">Esquema didáctico: grosor de las flechas y del vaso cualitativo</text>';
+    s += '<text x="300" y="' + (SKIN + 254) + '" text-anchor="middle" font-size="14" font-style="italic" fill="#4A5578">Esquema didáctico: grosor de las flechas y del vaso cualitativo</text>';
     return s + '</svg>';
   }
 
@@ -86,7 +86,7 @@
   var T4 = '<div class="card" style="grid-column:1/-1"><h2>Caso clínico</h2><div id="chccases"></div></div>';
 
   var def = U.build({
-    id: 'chc', title: 'Compresas húmedo-calientes (CHC)', subtitle: 'Termoterapia superficial · modelo didáctico para proyección', accent: '#A8431E',
+    id: 'chc', title: 'Compresas húmedo-calientes (CHC)', subtitle: 'Termoterapia superficial · modelo didáctico para proyección', accent: '#1D3F72',
     tabs: [
       { title: 'Qué pasa en el tejido', html: T1, init: function (root) {
         var box = root.getElementById('chcsvg'); box.innerHTML = svg(2);

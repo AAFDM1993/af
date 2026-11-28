@@ -4,7 +4,7 @@
 var MagnetoAnim = (function () {
   'use strict';
   var K = LabKit, U = K.ui, M = MagnetoCore, NS = 'http://www.w3.org/2000/svg';
-  var VIO = '#5B3A8C', NAR = '#C77700', NAR_D = '#8A4F00', INK = '#2B1B10', MUTED = '#4a3a2e', LINE = '#6b5848';
+  var VIO = '#5B3A8C', NAR = '#2F6FD0', NAR_D = '#1B4A99', INK = '#141B33', MUTED = '#333D5E', LINE = '#4A5578';
   var COL = { piel: '#E8B58F', grasa: '#F6E3A1', musculo: '#D98A7E', hueso: '#EDE6D6' };
   var SPEEDS = [0.25, 0.5, 1, 2];
   var SHAPES = ['sinusoidal', 'rectangular', 'tres-cuartos'];
@@ -227,7 +227,7 @@ var MagnetoAnim = (function () {
         }
       }
       s += '<line x1="' + X1 + '" y1="' + (Y0 + BONE * PX) + '" x2="' + (MX - 60) + '" y2="' + (Y0 + BONE * PX) + '" stroke="' + NAR + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
-      s += '<rect x="' + (X0 + 2) + '" y="' + (YB + 66) + '" width="' + (MX + MW - X0 + 40) + '" height="34" rx="8" fill="#FFF1D6" stroke="' + NAR + '" stroke-width="2.5"/>';
+      s += '<rect x="' + (X0 + 2) + '" y="' + (YB + 66) + '" width="' + (MX + MW - X0 + 40) + '" height="34" rx="8" fill="#E6EDFB" stroke="' + NAR + '" stroke-width="2.5"/>';
       s += T((X0 + MX + MW + 42) / 2, YB + 89, '', { a: 'middle', fs: 17, b: true, r: 'sign' });
       /* sonda: línea a la profundidad elegida, asa a la derecha y lectura */
       s += '<g class="mga-probe" data-r="probe" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="' + DMAX + '" aria-label="Sonda: profundidad en el corte">';
@@ -406,7 +406,7 @@ var MagnetoAnim = (function () {
       s += '<ellipse cx="124" cy="86" rx="64" ry="54" fill="#FFE8D9" stroke="' + VIO + '" stroke-width="8"/><ellipse cx="124" cy="86" rx="64" ry="54" fill="none" stroke="#fff" stroke-width="1.5"/>';
       s += ion(118, 70, 'K⁺', '#2E7D4F') + ion(148, 108, 'Ca²⁺', '#1F5F99');
       s += '<path d="M92 92 L44 112" stroke="' + INK + '" stroke-width="3" marker-end="url(#' + m + ')"/><path d="M96 60 L44 40" stroke="' + INK + '" stroke-width="3" marker-end="url(#' + m + ')"/>';
-      s += ion(26, 34, 'Na⁺', '#C77700') + ion(26, 118, 'Na⁺', '#C77700');
+      s += ion(26, 34, 'Na⁺', '#2F6FD0') + ion(26, 118, 'Na⁺', '#2F6FD0');
       [[206, 30], [210, 74], [206, 118]].forEach(function (d) { s += drop(d[0], d[1]); });
       return s + tag(111, 160, 'sale Na⁺: menos edema', 176);
     },
@@ -480,7 +480,7 @@ var MagnetoAnim = (function () {
       var arr = grp(g, '<path d="M92 92 L44 112" stroke="' + INK + '" stroke-width="3" marker-end="url(#' + m + ')"/><path d="M96 60 L44 40" stroke="' + INK + '" stroke-width="3" marker-end="url(#' + m + ')"/>');
       var kk = grp(g, ion(0, 0, 'K⁺', '#2E7D4F')), ca = grp(g, ion(0, 0, 'Ca²⁺', '#1F5F99'));
       var NA = [[[160, 66], [26, 34]], [[100, 104], [26, 118]]];
-      var na = NA.map(function () { return grp(g, ion(0, 0, 'Na⁺', '#C77700')); });
+      var na = NA.map(function () { return grp(g, ion(0, 0, 'Na⁺', '#2F6FD0')); });
       var DR = [[206, 30], [210, 74], [206, 118]];
       var dr = DR.map(function () { return grp(g, drop(0, 0)); });
       grp(g, tag(111, 160, 'sale Na⁺: menos edema', 176));
@@ -705,9 +705,9 @@ var MagnetoAnim = (function () {
     var p = makePiece(el, { tick: tick, render: render });
     function build() {
       var s = '<svg viewBox="0 0 600 268" role="img" data-r="svg">';
-      s += '<rect x="' + PX0 + '" y="' + (MID - A - 12) + '" width="' + (PX1 - PX0) + '" height="' + (2 * A + 24) + '" rx="8" fill="#FBF6F0" stroke="#D9C7B6" stroke-width="1.5"/>';
-      s += '<line x1="' + PX0 + '" y1="' + (MID - A) + '" x2="' + PX1 + '" y2="' + (MID - A) + '" stroke="#D9C7B6" stroke-width="1.5" stroke-dasharray="6 5"/>';
-      s += '<line x1="' + PX0 + '" y1="' + (MID + A) + '" x2="' + PX1 + '" y2="' + (MID + A) + '" stroke="#D9C7B6" stroke-width="1.5" stroke-dasharray="6 5"/>';
+      s += '<rect x="' + PX0 + '" y="' + (MID - A - 12) + '" width="' + (PX1 - PX0) + '" height="' + (2 * A + 24) + '" rx="8" fill="#F7F9FD" stroke="#CDD3E3" stroke-width="1.5"/>';
+      s += '<line x1="' + PX0 + '" y1="' + (MID - A) + '" x2="' + PX1 + '" y2="' + (MID - A) + '" stroke="#CDD3E3" stroke-width="1.5" stroke-dasharray="6 5"/>';
+      s += '<line x1="' + PX0 + '" y1="' + (MID + A) + '" x2="' + PX1 + '" y2="' + (MID + A) + '" stroke="#CDD3E3" stroke-width="1.5" stroke-dasharray="6 5"/>';
       s += '<line x1="' + PX0 + '" y1="' + MID + '" x2="' + PX1 + '" y2="' + MID + '" stroke="' + LINE + '" stroke-width="2"/>';
       s += T(PX0 - 10, MID - A + 7, '+', { a: 'end', fs: 22, b: true }) + T(PX0 - 10, MID + 6, '0', { a: 'end', fs: 18, b: true }) + T(PX0 - 10, MID + A + 7, '−', { a: 'end', fs: 22, b: true });
       s += T(PX1, MID + A + 32, 'tiempo →', { a: 'end', fs: 16, c: MUTED });
@@ -806,7 +806,7 @@ var MagnetoAnim = (function () {
       s += '<g data-r="ring">' + coil(122, 54, 0, mkr) + '</g>';
       s += labels(0, -1, 'pos');
       /* panel fijo (estático) */
-      s += '<rect x="2" y="' + OYB + '" width="686" height="212" rx="12" fill="#FBF6F0" stroke="' + LINE + '" stroke-width="2"/>';
+      s += '<rect x="2" y="' + OYB + '" width="686" height="212" rx="12" fill="#F7F9FD" stroke="' + LINE + '" stroke-width="2"/>';
       s += T(16, OYB + 26, 'Fijo (patología local): el solenoide se queda en una zona', { fs: 18, b: true, c: INK });
       s += body(OYB - 12);
       s += '<g transform="translate(' + XS[1] + ' 0)">' + coil(80, 38, OYB - 12, mkr) + '</g>';

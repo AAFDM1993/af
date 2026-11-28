@@ -62,14 +62,14 @@
 
   var def = U.build({
     id: 'magneto', title: 'Magnetoterapia', subtitle: 'Campo magnético de baja frecuencia · solenoide y plano · modelo didáctico para proyección', accent: '#5B3A8C',
-    css: 'table{border-collapse:collapse;width:100%;font-size:17px}th,td{border:1px solid var(--line);padding:4px 8px;text-align:left}th{background:#EFE7F7}tr.on td{background:#FFF1D6;font-weight:bold}' +
+    css: 'table{border-collapse:collapse;width:100%;font-size:17px}th,td{border:1px solid var(--line);padding:4px 8px;text-align:left}th{background:#EFE7F7}tr.on td{background:#E6EDFB;font-weight:bold}' +
       'h3.tt{margin:0 0 8px;font-size:24px;color:var(--accent)}' +
-      'td.pcol,th.pcol{background:#FFF1D6;font-weight:bold}' +
+      'td.pcol,th.pcol{background:#E6EDFB;font-weight:bold}' +
       '@media(max-width:820px){section.tab.on{grid-template-columns:minmax(0,1fr)}.card{min-width:0}.row{flex-wrap:wrap}.row input[type=range]{min-width:0;flex:1 1 140px}#mgtinfo,#mgtscene{flex:1 1 100% !important;min-width:0 !important}}' +
       'h4{margin:12px 0 4px;font-size:19px;color:var(--accent)}' +
-      'tr.on td{background:#FFF1D6;font-weight:bold}' +
+      'tr.on td{background:#E6EDFB;font-weight:bold}' +
       'ol.steps{list-style:none;margin:6px 0 10px;padding:0;counter-reset:p}' +
-      'ol.steps li{counter-increment:p;position:relative;margin:0 0 22px;padding:8px 12px 8px 50px;background:#FBF1EA;border:2px solid var(--line);border-radius:10px;font-size:19px;line-height:1.3}' +
+      'ol.steps li{counter-increment:p;position:relative;margin:0 0 22px;padding:8px 12px 8px 50px;background:#F2F4FA;border:2px solid var(--line);border-radius:10px;font-size:19px;line-height:1.3}' +
       'ol.steps li::before{content:counter(p);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:bold;text-align:center;line-height:30px;font-size:18px}' +
       'ol.steps li:not(:last-child)::after{content:"\\2193";position:absolute;left:50%;bottom:-23px;color:var(--accent);font-weight:bold;font-size:20px;line-height:20px}' +
       'ol.steps li:first-child{background:#EFE7F7;border-color:var(--accent);font-weight:bold}',

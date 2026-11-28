@@ -26,7 +26,7 @@
     /* grupos */
     function group(a, b, t) {
       var x1 = xOf(a) + 2, x2 = xOf(b) - 2;
-      return '<path d="M' + x1 + ' 62 V54 H' + x2 + ' V62" fill="none" stroke="#6b5848" stroke-width="1.5"/><text x="' + ((x1 + x2) / 2) + '" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#2B1B10">' + t + '</text>';
+      return '<path d="M' + x1 + ' 62 V54 H' + x2 + ' V62" fill="none" stroke="#4A5578" stroke-width="1.5"/><text x="' + ((x1 + x2) / 2) + '" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#141B33">' + t + '</text>';
     }
     s += group(100, 400, 'Ultravioleta') + group(760, 15000, 'Infrarrojo');
     var bandNow = bandOf(nm), labs = '';
@@ -35,21 +35,21 @@
       var x1 = xOf(g[0]), x2 = xOf(g[1]), xc = (x1 + x2) / 2, up = g[3], on = bandNow === g[2];
       if (g[0] > 100) s += '<line x1="' + x1 + '" y1="' + bT + '" x2="' + x1 + '" y2="' + bB + '" stroke="#fff" stroke-width="2"/>';
       var ly = up ? bT - 8 : bB + 20;
-      if (x2 - x1 < 40) s += '<line x1="' + xc + '" y1="' + (up ? bT : bB) + '" x2="' + xc + '" y2="' + (up ? bT - 4 : bB + 5) + '" stroke="#2B1B10" stroke-width="1.5"/>';
-      labs += '<text x="' + xc + '" y="' + ly + '" text-anchor="middle" font-size="15" font-weight="bold" stroke="#fff" stroke-width="4" paint-order="stroke" fill="' + (on ? '#B3261E' : '#2B1B10') + '"' + (on ? ' text-decoration="underline"' : '') + '>' + g[2] + '</text>';
+      if (x2 - x1 < 40) s += '<line x1="' + xc + '" y1="' + (up ? bT : bB) + '" x2="' + xc + '" y2="' + (up ? bT - 4 : bB + 5) + '" stroke="#141B33" stroke-width="1.5"/>';
+      labs += '<text x="' + xc + '" y="' + ly + '" text-anchor="middle" font-size="15" font-weight="bold" stroke="#fff" stroke-width="4" paint-order="stroke" fill="' + (on ? '#B3261E' : '#141B33') + '"' + (on ? ' text-decoration="underline"' : '') + '>' + g[2] + '</text>';
     });
     [100, 280, 400, 760, 1500, 3000, 15000].forEach(function (t) {
       var xt = xOf(t);
-      s += '<line x1="' + xt + '" y1="' + (bB + 26) + '" x2="' + xt + '" y2="' + (bB + 32) + '" stroke="#6b5848" stroke-width="1.5"/><text x="' + Math.min(578, Math.max(18, xt)) + '" y="' + (bB + 48) + '" text-anchor="middle" font-size="14" fill="#6b5848">' + nmTxt(t) + '</text>';
+      s += '<line x1="' + xt + '" y1="' + (bB + 26) + '" x2="' + xt + '" y2="' + (bB + 32) + '" stroke="#4A5578" stroke-width="1.5"/><text x="' + Math.min(578, Math.max(18, xt)) + '" y="' + (bB + 48) + '" text-anchor="middle" font-size="14" fill="#4A5578">' + nmTxt(t) + '</text>';
     });
     /* marca de la longitud de onda actual */
     var mx = xOf(nm), lab = nmTxt(nm) + ' nm', lw = lab.length * 10 + 16, lx = Math.min(600 - 6 - lw / 2, Math.max(6 + lw / 2, mx));
-    s += '<rect x="' + (lx - lw / 2) + '" y="6" width="' + lw + '" height="28" rx="6" fill="#2B1B10"/><text x="' + lx + '" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">' + lab + '</text>';
-    s += '<line x1="' + mx + '" y1="34" x2="' + mx + '" y2="' + (bB + 4) + '" stroke="#2B1B10" stroke-width="3"/><circle cx="' + mx + '" cy="' + ((bT + bB) / 2) + '" r="7" fill="#fff" stroke="#2B1B10" stroke-width="3"/>' + labs;
+    s += '<rect x="' + (lx - lw / 2) + '" y="6" width="' + lw + '" height="28" rx="6" fill="#141B33"/><text x="' + lx + '" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">' + lab + '</text>';
+    s += '<line x1="' + mx + '" y1="34" x2="' + mx + '" y2="' + (bB + 4) + '" stroke="#141B33" stroke-width="3"/><circle cx="' + mx + '" cy="' + ((bT + bB) / 2) + '" r="7" fill="#fff" stroke="#141B33" stroke-width="3"/>' + labs;
     /* sentido de la energía */
-    s += '<line x1="' + (X0 + 10) + '" y1="226" x2="' + (X0 + W - 10) + '" y2="226" stroke="#6b5848" stroke-width="2"/><polygon points="' + X0 + ',226 ' + (X0 + 12) + ',220 ' + (X0 + 12) + ',232" fill="#6b5848"/><polygon points="' + (X0 + W) + ',226 ' + (X0 + W - 12) + ',220 ' + (X0 + W - 12) + ',232" fill="#6b5848"/>';
-    s += '<text x="' + (X0 + 18) + '" y="218" font-size="14" fill="#2B1B10">mayor frecuencia y energía</text><text x="' + (X0 + W - 18) + '" y="218" text-anchor="end" font-size="14" fill="#2B1B10">mayor longitud de onda</text>';
-    s += '<text x="300" y="256" text-anchor="middle" font-size="14" font-style="italic" fill="#6b5848">Longitud de onda en nm, escala logarítmica.</text>';
+    s += '<line x1="' + (X0 + 10) + '" y1="226" x2="' + (X0 + W - 10) + '" y2="226" stroke="#4A5578" stroke-width="2"/><polygon points="' + X0 + ',226 ' + (X0 + 12) + ',220 ' + (X0 + 12) + ',232" fill="#4A5578"/><polygon points="' + (X0 + W) + ',226 ' + (X0 + W - 12) + ',220 ' + (X0 + W - 12) + ',232" fill="#4A5578"/>';
+    s += '<text x="' + (X0 + 18) + '" y="218" font-size="14" fill="#141B33">mayor frecuencia y energía</text><text x="' + (X0 + W - 18) + '" y="218" text-anchor="end" font-size="14" fill="#141B33">mayor longitud de onda</text>';
+    s += '<text x="300" y="256" text-anchor="middle" font-size="14" font-style="italic" fill="#4A5578">Longitud de onda en nm, escala logarítmica.</text>';
     return s + '</svg>';
   }
 
@@ -58,16 +58,16 @@
     var tints = ['#F6D3C6', '#F0B3A2', '#E58E7A', '#D4614F'];
     var s = '<svg viewBox="0 0 560 226" role="img" aria-label="Tira del test de Rollier">';
     s += '<rect width="560" height="226" fill="#fff"/>';
-    s += '<rect x="6" y="44" width="548" height="108" rx="40" fill="#EDC7AE" stroke="#C99A80" stroke-width="2"/><text x="20" y="38" font-size="15" fill="#6b5848">Antebrazo (zona poco sensible)</text>';
+    s += '<rect x="6" y="44" width="548" height="108" rx="40" fill="#EDC7AE" stroke="#C99A80" stroke-width="2"/><text x="20" y="38" font-size="15" fill="#4A5578">Antebrazo (zona poco sensible)</text>';
     s += '<rect x="34" y="58" width="492" height="80" rx="6" fill="#EFE3CE" stroke="#8a6a46" stroke-width="2"/>';
     F.ROLLIER.forEach(function (t, i) {
       var x = 54 + i * 120;
       s += '<rect x="' + x + '" y="66" width="92" height="38" rx="4" fill="' + tints[i] + '" stroke="#8a6a46" stroke-width="1.5"/>';
       s += '<text x="' + (x + 46) + '" y="127" text-anchor="middle" font-size="17" font-weight="bold" fill="#3b2a18">' + (t < 60 ? t + ' s' : (t / 60) + ' min') + '</text>';
     });
-    s += '<path d="M148 164 L132 96" stroke="#2B1B10" stroke-width="1.5" fill="none"/><circle cx="132" cy="94" r="3" fill="#2B1B10"/>';
-    s += '<text x="152" y="174" font-size="16" fill="#2B1B10"><tspan font-weight="bold">Lectura a las 8 h:</tspan> la hendidura con</text><text x="152" y="194" font-size="16" fill="#2B1B10">eritema rosa pálido marca 1 MED</text>';
-    s += '<text x="280" y="218" text-anchor="middle" font-size="14" font-style="italic" fill="#6b5848">Esquema didáctico: el tono de cada hendidura es un ejemplo.</text>';
+    s += '<path d="M148 164 L132 96" stroke="#141B33" stroke-width="1.5" fill="none"/><circle cx="132" cy="94" r="3" fill="#141B33"/>';
+    s += '<text x="152" y="174" font-size="16" fill="#141B33"><tspan font-weight="bold">Lectura a las 8 h:</tspan> la hendidura con</text><text x="152" y="194" font-size="16" fill="#141B33">eritema rosa pálido marca 1 MED</text>';
+    s += '<text x="280" y="218" text-anchor="middle" font-size="14" font-style="italic" fill="#4A5578">Esquema didáctico: el tono de cada hendidura es un ejemplo.</text>';
     return s + '</svg>';
   }
 
@@ -111,7 +111,7 @@
   var T5 = '<div class="card" style="grid-column:1/-1"><h2>Caso clínico</h2><div id="ftcases"></div></div>';
 
   var def = U.build({
-    id: 'fototerapia', title: 'Fototerapia', subtitle: 'Infrarrojo y ultravioleta · modelo didáctico para proyección', accent: '#9A6A00',
+    id: 'fototerapia', title: 'Fototerapia', subtitle: 'Infrarrojo y ultravioleta · modelo didáctico para proyección', accent: '#24508F',
     tabs: [
       { title: 'Espectro', html: T1, init: function (root) {
         function upd(v) {

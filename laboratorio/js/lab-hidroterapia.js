@@ -21,25 +21,25 @@
     s += '<circle cx="' + bx + '" cy="' + yT + '" r="14" fill="#2F7FC1"/>';
     for (var t = T0; t <= T1X; t++) {
       var major = t % 5 === 0;
-      s += '<line x1="' + x(t) + '" y1="' + (yT + 13) + '" x2="' + x(t) + '" y2="' + (yT + (major ? 24 : 18)) + '" stroke="#6b5848" stroke-width="' + (major ? 2 : 1) + '"/>';
-      if (major) s += '<text x="' + x(t) + '" y="' + (yT + 42) + '" text-anchor="middle" font-size="15" fill="#6b5848">' + t + '</text>';
+      s += '<line x1="' + x(t) + '" y1="' + (yT + 13) + '" x2="' + x(t) + '" y2="' + (yT + (major ? 24 : 18)) + '" stroke="#4A5578" stroke-width="' + (major ? 2 : 1) + '"/>';
+      if (major) s += '<text x="' + x(t) + '" y="' + (yT + 42) + '" text-anchor="middle" font-size="15" fill="#4A5578">' + t + '</text>';
     }
     s += '<text x="' + Math.min(640 - 46, Math.max(X0, mx)) + '" y="' + (yT - 22) + '" text-anchor="middle" font-size="19" font-weight="bold" fill="#B3261E">' + LabKit.fx(temp, temp % 1 ? 1 : 0) + ' °C</text>';
-    s += '<text x="20" y="' + (yT + 6) + '" font-size="15" font-weight="bold" fill="#2B1B10">Agua o aire</text>';
+    s += '<text x="20" y="' + (yT + 6) + '" font-size="15" font-weight="bold" fill="#141B33">Agua o aire</text>';
     /* rangos por modalidad */
     s += '<line x1="' + mx + '" y1="' + (yT + 6) + '" x2="' + mx + '" y2="' + (y0 + WITH_TEMP.length * rowH) + '" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="6 4"/>';
     WITH_TEMP.forEach(function (m, i) {
       var y = y0 + i * rowH, on = m.id === sel, inR = temp >= m.tempMinC && temp <= m.tempMaxC;
       var xa = x(m.tempMinC), xb = x(m.tempMaxC), lab = m.tempMinC + '–' + m.tempMaxC + ' °C';
       if (on) s += '<rect x="8" y="' + (y + 1) + '" width="624" height="' + (rowH - 4) + '" rx="8" fill="#E4F1F4"/>';
-      s += '<text x="' + (X0 - 12) + '" y="' + (y + 24) + '" text-anchor="end" font-size="16" font-weight="' + (on ? 'bold' : 'normal') + '" fill="#2B1B10">' + m.nombre.split(' (')[0] + '</text>';
+      s += '<text x="' + (X0 - 12) + '" y="' + (y + 24) + '" text-anchor="end" font-size="16" font-weight="' + (on ? 'bold' : 'normal') + '" fill="#141B33">' + m.nombre.split(' (')[0] + '</text>';
       s += '<rect x="' + X0 + '" y="' + (y + 9) + '" width="' + W + '" height="20" rx="10" fill="#EEF3F7"/>';
       s += '<rect x="' + xa + '" y="' + (y + 7) + '" width="' + (xb - xa) + '" height="24" rx="6" fill="' + (on ? '#1F7A8C' : '#8EBFCB') + '"/>';
       if (xb - xa > 74) s += '<text x="' + ((xa + xb) / 2) + '" y="' + (y + 25) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">' + lab + '</text>';
       else s += '<text x="' + (xb + 8) + '" y="' + (y + 25) + '" font-size="15" font-weight="bold" fill="' + (on ? '#145866' : '#4F7480') + '">' + lab + '</text>';
       if (on && inR) s += '<circle cx="' + mx + '" cy="' + (y + 19) + '" r="7" fill="#2E7D4F" stroke="#fff" stroke-width="2"/>';
     });
-    s += '<text x="' + (X0 + W / 2) + '" y="' + (h - 12) + '" text-anchor="middle" font-size="15" fill="#6b5848">Temperatura del agua o del aire (°C) · rangos de la clase</text>';
+    s += '<text x="' + (X0 + W / 2) + '" y="' + (h - 12) + '" text-anchor="middle" font-size="15" fill="#4A5578">Temperatura del agua o del aire (°C) · rangos de la clase</text>';
     return s + '</svg>';
   }
 
