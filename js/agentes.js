@@ -103,6 +103,24 @@ function bloquesSeguridad(html) {
   return bloques;
 }
 
+/* Deja una sola vez cada frase; devuelve los índices de los textos que ya habían aparecido. */
+function indicesRepetidos(textos) {
+  const vistos = new Set(), sobran = [];
+  textos.forEach((t, i) => {
+    const clave = String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '');
+    if (clave.length < 20) return; /* rótulos cortos pueden repetirse */
+    if (vistos.has(clave)) sobran.push(i); else vistos.add(clave);
+  });
+  return sobran;
+}
+function quitarRepetidos(raiz) {
+  const nodos = [...raiz.querySelectorAll('li, p, tr')];
+  indicesRepetidos(nodos.map(n => n.textContent)).forEach(i => nodos[i].remove());
+  /* listas, bloques y títulos que quedaron vacíos */
+  raiz.querySelectorAll('ul, ol').forEach(l => { if (!l.children.length) l.remove(); });
+  [...raiz.querySelectorAll(':scope > h3')].forEach(h => { const c = h.nextElementSibling; if (c && c.tagName === 'DIV' && !c.textContent.trim()) { c.remove(); h.remove(); } });
+}
+
 /* ===== CENTRO POR AGENTE — CAPA DOM ===== */
 function buildAgentes() {
   const cont = document.getElementById('agentes-content');
@@ -161,27 +179,32 @@ function buildAgentes() {
 
     const vistas = a.fichas.length ? [['resumen', 'Resumen'], ['parametros', 'Parámetros'], ['indicaciones', 'Indicaciones'], ['seguridad', 'Seguridad']] : [['resumen', 'Resumen']];
     let teoria = null; /* cuadros de texto del laboratorio */
-    function pintarTeoria(destino) {
-      /* sin ficha, el Resumen muestra también indicaciones y mecanismo */
-      const utiles = (teoria || []).filter(t => !(t.repetido && a.fichas.length));
-      if (!utiles.length) return;
-      const rej = el('div', 'ag-teoria');
-      utiles.forEach(t => {
-        const s = el('section', 'ag-teo'), cuerpo = el('div'); cuerpo.innerHTML = t.html;
-        s.appendChild(el('h3', '', t.titulo)); s.appendChild(cuerpo); rej.appendChild(s);
+    /* El Resumen es un solo texto: cómo actúa, lo explicado en el laboratorio y la evidencia, sin frases repetidas. */
+    function resumen(destino) {
+      const texto = el('article', 'ag-texto');
+      function parte(titulo, html) {
+        if (!html) return;
+        texto.appendChild(el('h3', '', titulo));
+        const cuerpo = el('div'); cuerpo.innerHTML = html; texto.appendChild(cuerpo);
+      }
+      const datos = a.fichas.map(id => porId(REF_AGENTS, id));
+      if (a.nota) texto.appendChild(el('p', 'ag-entrada', a.nota));
+      datos.forEach(d => {
+        texto.appendChild(el('p', 'ag-entrada', (datos.length > 1 ? d.name + ': ' : '') + d.sub + '.'));
+        parte(datos.length > 1 ? 'Cómo actúa: ' + d.name : 'Cómo actúa', d.mecanismo);
       });
-      destino.appendChild(rej);
+      /* sin ficha, el texto incluye también indicaciones y mecanismo del laboratorio */
+      (teoria || []).filter(t => !(t.repetido && datos.length)).forEach(t => parte(t.titulo, t.html));
+      datos.forEach(d => parte(datos.length > 1 ? 'Evidencia: ' + d.name : 'Evidencia', d.evidencia));
+      quitarRepetidos(texto);
+      destino.appendChild(texto);
     }
-    if (a.lab) vistas.push(['lab', 'Laboratorio']);
     const barra = el('div', 'ag-vistas'), caja = el('div', 'ag-caja');
     function ver(v) {
       caja.innerHTML = ''; caja.dataset.tema = v;
       [...barra.children].forEach(b => { const on = b.dataset.vista === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
-      if (v !== 'lab') {
-        ficha(a, caja, v);
-        if (v === 'resumen') pintarTeoria(caja);
-        return;
-      }
+      if (v === 'resumen') { resumen(caja); return; }
+      if (v !== 'lab') { ficha(a, caja, v); return; }
       caja.appendChild(enlaceAmpliar(a.lab));
       caja.appendChild(marcoLab(a.lab, 'Laboratorio: ' + a.nombre));
     }
@@ -198,4 +221,4 @@ function buildAgentes() {
   lista();
 }
 
-if (typeof module !== 'undefined') module.exports = { AGENTES_GRUPOS, buscarAgente, porId, bloquesSeguridad };
+if (typeof module !== 'undefined') module.exports = { AGENTES_GRUPOS, buscarAgente, porId, bloquesSeguridad, indicesRepetidos };

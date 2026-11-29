@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { AGENTES_GRUPOS, buscarAgente, porId, bloquesSeguridad } = require('../js/agentes.js');
+const { AGENTES_GRUPOS, buscarAgente, porId, bloquesSeguridad, indicesRepetidos } = require('../js/agentes.js');
 const LabCore = require('../laboratorio/js/lab-core.js');
 
 const carga = (f, nombre) => vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8') + ';' + nombre);
@@ -80,4 +80,8 @@ test('bloquesSeguridad separa en listas sin perder ninguna condición', () => {
     { titulo: 'Contraindicado', items: ['Marcapasos', 'Tumor (activo; o sospechado)', 'Embarazo'], precaucion: false },
     { titulo: 'Precaución', items: ['Implantes'], precaucion: true }]);
   assert.deepEqual(bloquesSeguridad('Fiebre; infección<br><br>'), [{ titulo: 'Contraindicaciones', items: ['Fiebre', 'Infección'], precaucion: false }]);
+});
+
+test('el Resumen no repite frases, ignorando mayúsculas, tildes y puntuación', () => {
+  assert.deepEqual(indicesRepetidos(['La corriente reduce el dolor agudo.', 'Otra frase distinta y bien larga', 'la corriente REDUCE el dolor agudo', 'Efectos', 'Efectos']), [2]);
 });
