@@ -199,6 +199,7 @@ function buildAgentes() {
       quitarRepetidos(texto);
       destino.appendChild(texto);
     }
+    if (a.lab) vistas.push(['lab', 'Laboratorio']);
     const barra = el('div', 'ag-vistas'), caja = el('div', 'ag-caja');
     function ver(v) {
       caja.innerHTML = ''; caja.dataset.tema = v;
