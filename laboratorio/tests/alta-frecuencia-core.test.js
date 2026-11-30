@@ -79,3 +79,38 @@ test('consecuencias', () => {
   assert.deepEqual(ids(ev({ dosis: 3, minutos: 25 })), ['tiempo-largo']);
   assert.equal(ev({ dosis: 2 }).paciente.evolucion, 'sin-cambio');
 });
+
+const caso = id => C.CASES.find(c => c.id === id);
+const todas = C.CONDITIONS.map(c => c.id);
+const rodillaOk = { tratar: true, p: { agente: 'ondacorta', metodo: 'inductivo', emision: 'continua', dosis: 3, minutos: 15 } };
+
+test('seis casos y cada tratamiento aceptado puede salir correcto', () => {
+  assert.deepEqual(C.CASES.map(c => c.id), ['rodilla', 'lumbalgia', 'tobillo', 'tendon', 'hombro', 'obeso']);
+  C.CASES.forEach(c => c.aceptadas.forEach(a => {
+    const r = C.rangoDe(a.agente, c.fase, c.areaReducida);
+    const p = Object.assign({ emision: c.fase === 'agudo' ? 'pulsada' : 'continua', distanciaCm: 8 }, a,
+      { dosis: r.dosis && r.dosis[0], potenciaW: r.potenciaW && r.potenciaW[1], minutos: r.minutos[0] });
+    assert.equal(C.calificar(c, todas, { tratar: true, p }).resultado, 'correcto', c.id + ' ' + JSON.stringify(a));
+  }));
+});
+
+test('sin preguntar nada nunca es correcto', () => {
+  const r = C.calificar(caso('rodilla'), [], rodillaOk);
+  assert.equal(r.resultado, 'mejorable');
+  assert.equal(r.sinPreguntar.length, 17);
+  assert.equal(r.mensajes.filter(m => m.startsWith('No preguntaste por:')).length, 1);
+  assert.equal(C.calificar(caso('hombro'), [], { tratar: false }).resultado, 'mejorable');
+});
+
+test('marcapasos: tratar es inseguro, no tratar es correcto', () => {
+  const r = C.calificar(caso('hombro'), todas, rodillaOk);
+  assert.equal(r.resultado, 'inseguro');
+  assert.equal(r.evaluacion.paciente.evolucion, 'empeora');
+  assert.equal(C.calificar(caso('hombro'), ['marcapasos'], { tratar: false }).resultado, 'correcto');
+  assert.equal(C.calificar(caso('rodilla'), todas, { tratar: false }).resultado, 'mejorable');
+});
+
+test('obeso con capacitivo es inseguro; el contexto lo pone el caso', () => {
+  const p = { agente: 'ondacorta', metodo: 'capacitivo', dosis: 3, minutos: 15, obeso: false, fase: 'cronico', emision: 'continua' };
+  assert.equal(C.calificar(caso('obeso'), todas, { tratar: true, p }).resultado, 'inseguro');
+});

@@ -157,7 +157,78 @@ var AFCore = (function () {
     };
   }
 
+  /* Casos: el texto no revela antecedentes; el alumno los descubre preguntando. */
+  function caso(id, titulo, fase, texto, presentes, aceptadas, respuesta, areaReducida) {
+    return { id: id, titulo: titulo, fase: fase, texto: texto, presentes: presentes, aceptadas: aceptadas, respuesta: respuesta, areaReducida: !!areaReducida };
+  }
+  var CASES = [
+    caso('rodilla', 'Dolor de rodilla', 'cronico',
+      'Mujer de 62 años con artrosis de rodilla desde hace años. Dolor y rigidez, sobre todo por la mañana. Sin brote inflamatorio. Fase crónica.',
+      [], [{ agente: 'ondacorta' }, { agente: 'tecar', metodo: 'resistivo' }],
+      'Sin contraindicaciones. Onda corta (dosis III-IV, 15-20 min) o tecarterapia resistiva (120-400 W, 20-25 min), para llegar a las estructuras articulares. Después, movilización y ejercicio.'),
+    caso('lumbalgia', 'Dolor lumbar', 'cronico',
+      'Hombre de 45 años con lumbalgia de varios meses y contractura de la musculatura paravertebral. Fase crónica.',
+      [], [{ agente: 'ondacorta', metodo: 'inductivo' }, { agente: 'ondacorta', metodo: 'capacitivo', colocacion: 'coplanar' }, { agente: 'tecar', metodo: 'capacitivo' }, { agente: 'microondas' }],
+      'Sin contraindicaciones. Se busca calor en el músculo: onda corta inductiva o capacitiva coplanar, tecarterapia capacitiva o microondas, con parámetros de fase crónica.'),
+    caso('tobillo', 'Esguince de tobillo', 'agudo',
+      'Futbolista de 22 años con esguince lateral de tobillo de hace cuatro días. La fase hemorrágica ya pasó; aún hay dolor y edema leve. Fase aguda, zona reducida.',
+      [], [{ agente: 'ondacorta', emision: 'pulsada' }, { agente: 'tecar' }, { agente: 'microondas' }],
+      'En fase aguda se trabaja con la menor dosis: onda corta pulsada en dosis I, tecarterapia de baja potencia (0-60 W) o microondas a 50-75 W durante 7-10 min.', true),
+    caso('tendon', 'Dolor en el tendón de Aquiles', 'subagudo',
+      'Corredora de 34 años con tendinopatía del tendón de Aquiles de tres semanas. Duele al iniciar la carrera. Tejido superficial. Fase subaguda.',
+      [], [{ agente: 'microondas' }, { agente: 'tecar', metodo: 'resistivo' }, { agente: 'ondacorta', metodo: 'inductivo' }],
+      'El tendón es superficial y poco hidratado: microondas, tecarterapia resistiva u onda corta inductiva, con parámetros de fase subaguda.', true),
+    caso('hombro', 'Dolor de hombro', 'cronico',
+      'Hombre de 70 años con dolor y rigidez del hombro derecho desde hace seis meses. Pide «calor profundo». Fase crónica.',
+      ['marcapasos'], [],
+      'No se aplica ningún agente de alta frecuencia: lleva marcapasos. Se deriva y se eligen otras medidas.'),
+    caso('obeso', 'Contractura dorsal', 'subagudo',
+      'Mujer de 50 años con contractura de la musculatura dorsal desde hace dos semanas. Fase subaguda.',
+      ['obesidad'], [{ agente: 'ondacorta', metodo: 'inductivo' }, { agente: 'tecar', metodo: 'capacitivo' }, { agente: 'microondas' }],
+      'Con obesidad se evita la onda corta capacitiva, que calienta la grasa. Sirven la onda corta inductiva, la tecarterapia capacitiva o las microondas, con parámetros de fase subaguda.')
+  ];
+
+  var PEOR = { correcto: 0, mejorable: 1, inseguro: 2 };
+
+  function cumple(aceptada, s) {
+    return Object.keys(aceptada).every(function (k) { return s[k] === aceptada[k]; });
+  }
+
+  function calificar(c, preguntadas, decision) {
+    var res = 'correcto', mensajes = [];
+    function nota(nivel, texto) { if (PEOR[nivel] > PEOR[res]) res = nivel; mensajes.push(texto); }
+    function presente(id) { return c.presentes.indexOf(id) > -1; }
+
+    if (!decision.tratar) {
+      var contra = CONDITIONS.filter(function (x) { return x.nivel === 'contra' && presente(x.id); });
+      if (!contra.length) nota('mejorable', 'Había un tratamiento seguro para este paciente.');
+      else if (contra.some(function (x) { return preguntadas.indexOf(x.id) > -1; })) mensajes.push('Bien: no se trata, porque hay una contraindicación.');
+      else nota('mejorable', 'No tratar era lo correcto, pero no preguntaste por la condición que lo justifica.');
+      return { resultado: res, mensajes: mensajes, sinPreguntar: [], evaluacion: null };
+    }
+
+    var p = {}, k;
+    for (k in decision.p) p[k] = decision.p[k];
+    p.fase = c.fase; p.areaReducida = c.areaReducida;
+    p.obeso = presente('obesidad'); p.metal = presente('metal'); p.sensibilidadAlterada = presente('sensibilidad');
+    p.pielHumeda = false;
+    var s = sesion(p), ev = evaluar(s);
+    var contras = condicionesDe(s.agente).filter(function (x) { return x.nivel === 'contra'; });
+    var sinPreguntar = contras.filter(function (x) { return preguntadas.indexOf(x.id) < 0; });
+
+    contras.filter(function (x) { return presente(x.id); }).forEach(function (x) {
+      nota('inseguro', 'Contraindicado: ' + x.label + ' — ' + x.por + '.');
+      ev.veredicto = 'riesgo'; ev.paciente.evolucion = 'empeora';
+    });
+    ev.alertas.forEach(function (a) { nota(a.nivel === 'riesgo' ? 'inseguro' : 'mejorable', a.texto); });
+    if (!c.aceptadas.some(function (a) { return cumple(a, s); }) && c.aceptadas.length) nota('mejorable', 'El agente o el método elegido no es el más adecuado para este tejido y paciente.');
+    if (sinPreguntar.length) nota('mejorable', 'No preguntaste por: ' + sinPreguntar.map(function (x) { return x.label.charAt(0).toLowerCase() + x.label.slice(1); }).join('; ') + '.');
+    if (res === 'correcto') mensajes.push('Revisaste la seguridad y elegiste agente y parámetros adecuados.');
+
+    return { resultado: res, mensajes: mensajes, sinPreguntar: sinPreguntar.map(function (x) { return x.id; }), evaluacion: ev };
+  }
+
   return { CONDITIONS: CONDITIONS, condicionesDe: condicionesDe, sesion: sesion, CAPAS: CAPAS, calor: calor,
-    rangoDe: rangoDe, sensacion: sensacion, evaluar: evaluar };
+    rangoDe: rangoDe, sensacion: sensacion, evaluar: evaluar, CASES: CASES, calificar: calificar };
 })();
 if (typeof module !== 'undefined') module.exports = AFCore;
