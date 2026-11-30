@@ -121,3 +121,13 @@ test('sin potencia no hay sesión correcta, aunque el rango empiece en 0', () =>
   assert.deepEqual(ids(r), ['dosis-baja']);
   assert.equal(r.paciente.evolucion, 'sin-cambio');
 });
+
+test('un caso que acepta microondas no describe líquido que la lista contraindica', () => {
+  C.CASES.filter(c => c.aceptadas.some(a => a.agente === 'microondas') && !c.presentes.includes('liquido'))
+    .forEach(c => assert.doesNotMatch(c.texto, /edema|derrame|bursitis|absceso/i, c.id));
+});
+
+test('el tendón se justifica por su profundidad, no en contra de los agentes que recomienda', () => {
+  assert.doesNotMatch(caso('tendon').respuesta, /poco hidratado/i);
+  assert.match(caso('tendon').respuesta, /superficial/i);
+});
