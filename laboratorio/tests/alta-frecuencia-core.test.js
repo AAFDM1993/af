@@ -37,3 +37,45 @@ test('sesion: ignora lo que no corresponde al agente', () => {
   assert.equal(C.sesion({ agente: 'microondas', metodo: 'resistivo' }).metodo, null);
   assert.equal(C.sesion({ agente: 'ondacorta', metodo: 'inductivo', colocacion: 'coplanar' }).colocacion, null);
 });
+
+const ev = o => C.evaluar(Object.assign({}, base, o));
+const ids = r => r.alertas.map(a => a.id);
+
+test('rangos de la clase', () => {
+  assert.deepEqual(C.rangoDe('microondas', 'agudo').potenciaW, [50, 75]);
+  assert.deepEqual(C.rangoDe('tecar', 'cronico').potenciaW, [120, 400]);
+  assert.deepEqual(C.rangoDe('ondacorta', 'subagudo').dosis, [2, 3]);
+  assert.deepEqual(C.rangoDe('tecar', 'agudo', true).minutos, [5, 19]);
+});
+
+test('los límites del rango son correctos', () => {
+  [50, 75].forEach(w => [7, 10].forEach(m =>
+    assert.equal(ev({ agente: 'microondas', fase: 'agudo', potenciaW: w, minutos: m, distanciaCm: 5 }).veredicto, 'ok')));
+  [60, 120].forEach(w => assert.equal(ev({ agente: 'tecar', fase: 'subagudo', potenciaW: w, minutos: 20 }).veredicto, 'ok'));
+});
+
+test('sesión correcta: mejora', () => {
+  const r = ev({ dosis: 3 });
+  assert.equal(r.veredicto, 'ok');
+  assert.equal(r.paciente.evolucion, 'mejora');
+  assert.equal(r.paciente.piel, 'eritema leve');
+});
+
+test('consecuencias', () => {
+  ['metal', 'pielHumeda'].forEach(k => assert.equal(ev({ [k]: true }).paciente.piel, 'quemadura', k));
+  assert.ok(ids(ev({ obeso: true })).includes('grasa-obeso'));
+  assert.ok(!ids(ev({ obeso: true, metodo: 'inductivo' })).includes('grasa-obeso'));
+  assert.ok(ids(ev({ sensibilidadAlterada: true })).includes('sensibilidad'));
+  const ag = ev({ fase: 'agudo' });
+  assert.ok(ids(ag).includes('dosis-aguda') && ids(ag).includes('emision-aguda'));
+  assert.equal(ag.paciente.evolucion, 'empeora');
+  assert.equal(ev({ fase: 'agudo', emision: 'pulsada', dosis: 1 }).veredicto, 'ok');
+  const mo = o => ev(Object.assign({ agente: 'microondas', potenciaW: 180, minutos: 15, distanciaCm: 8 }, o));
+  assert.equal(mo({}).sensacion, 'moderado');
+  assert.ok(ids(mo({ distanciaCm: 4 })).includes('distancia'));
+  assert.ok(ids(mo({ distanciaCm: 11 })).includes('distancia-lejos'));
+  assert.ok(ids(mo({ potenciaW: 260 })).includes('sensacion-quema'));
+  assert.deepEqual(ids(ev({ dosis: 3, minutos: 10 })), ['tiempo-corto']);
+  assert.deepEqual(ids(ev({ dosis: 3, minutos: 25 })), ['tiempo-largo']);
+  assert.equal(ev({ dosis: 2 }).paciente.evolucion, 'sin-cambio');
+});

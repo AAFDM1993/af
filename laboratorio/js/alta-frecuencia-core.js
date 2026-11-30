@@ -82,6 +82,82 @@ var AFCore = (function () {
     return out;
   }
 
-  return { CONDITIONS: CONDITIONS, condicionesDe: condicionesDe, sesion: sesion, CAPAS: CAPAS, calor: calor };
+  /* Rangos correctos por fase (diapositivas 16, 36, 44 y 45; dosis de onda corta: Capote). */
+  var RANGOS = {
+    ondacorta: { agudo: { dosis: [1, 1], minutos: [15, 20] }, subagudo: { dosis: [2, 3], minutos: [15, 20] }, cronico: { dosis: [3, 4], minutos: [15, 20] } },
+    microondas: { agudo: { potenciaW: [50, 75], minutos: [7, 10] }, subagudo: { potenciaW: [75, 120], minutos: [10, 15] }, cronico: { potenciaW: [120, 240], minutos: [15, 20] } },
+    tecar: { agudo: { potenciaW: [0, 60], sensacion05: [0, 1], minutos: [20, 25] }, subagudo: { potenciaW: [60, 120], sensacion05: [2, 3], minutos: [20, 25] }, cronico: { potenciaW: [120, 400], sensacion05: [3, 5], minutos: [20, 25] } }
+  };
+
+  function rangoDe(agente, fase, areaReducida) {
+    var base = RANGOS[agente][fase], r = {}, k;
+    for (k in base) r[k] = base[k].slice();
+    if (agente === 'tecar' && areaReducida) r.minutos = [5, 19];
+    return r;
+  }
+
+  var SENSACIONES = ['nada', 'suave', 'moderado', 'intenso', 'quema'];
+
+  function sensacion(p) {
+    var s = sesion(p), w = s.potenciaW || 0;
+    if (s.agente === 'ondacorta') {
+      var n = (s.dosis || 1) - 1 - (s.emision === 'pulsada' ? 1 : 0);
+      return SENSACIONES[Math.max(0, Math.min(3, n))];
+    }
+    if (s.agente === 'microondas') return w < 50 ? 'nada' : (w <= 120 ? 'suave' : (w <= 240 ? 'moderado' : 'quema'));
+    return w <= 60 ? 'nada' : (w <= 120 ? 'suave' : (w <= 300 ? 'moderado' : (w <= 400 ? 'intenso' : 'quema')));
+  }
+
+  var FRASES = {
+    nada: 'No siento calor.',
+    suave: 'Siento un calor suave y agradable.',
+    moderado: 'Siento un calor claro, pero cómodo.',
+    intenso: 'Siento mucho calor, aunque lo tolero.',
+    quema: '¡Me quema!'
+  };
+
+  function evaluar(p) {
+    var s = sesion(p), sen = sensacion(s), nivel = SENSACIONES.indexOf(sen);
+    var r = rangoDe(s.agente, s.fase, s.areaReducida);
+    var alertas = [], quema = false;
+    function alerta(id, niv, texto, quemaPiel) { alertas.push({ id: id, nivel: niv, texto: texto }); if (quemaPiel) quema = true; }
+
+    if (s.metal) alerta('metal', 'riesgo', 'Hay metal en la zona: concentra la energía y quema el tejido que lo rodea.', true);
+    if (s.pielHumeda) alerta('piel-humeda', 'riesgo', 'La piel está húmeda: el agua se calienta primero y escalda. Seque la piel.', true);
+    if (s.sensibilidadAlterada && nivel >= 2) alerta('sensibilidad', 'riesgo', 'La sensibilidad térmica está alterada: el paciente no avisa a tiempo.', true);
+    if (s.agente === 'microondas' && s.distanciaCm !== undefined) {
+      if (s.distanciaCm < 5) alerta('distancia', 'riesgo', 'El aplicador está demasiado cerca (menos de 5 cm): el calor se concentra.', true);
+      else if (s.distanciaCm > 10) alerta('distancia-lejos', 'ajustar', 'El aplicador está a más de 10 cm: llega poca energía.');
+    }
+    if (s.obeso && s.agente === 'ondacorta' && s.metodo === 'capacitivo') alerta('grasa-obeso', 'riesgo', 'El método capacitivo calienta sobre todo la grasa, que se enfría mal: riesgo de quemadura en un paciente obeso.', true);
+    if (sen === 'quema') alerta('sensacion-quema', 'riesgo', 'El paciente siente que se quema: la potencia es excesiva. Baje y suspenda.', true);
+    if (s.agente === 'ondacorta' && s.fase === 'agudo' && s.emision === 'continua') alerta('emision-aguda', 'riesgo', 'En fase aguda la emisión continua aumenta la inflamación: use pulsada.');
+
+    var esOC = s.agente === 'ondacorta';
+    var valor = (esOC ? s.dosis : s.potenciaW) || 0;
+    var rango = esOC ? r.dosis : r.potenciaW;
+    var que = esOC ? 'La dosis' : 'La potencia';
+    if (valor > rango[1]) {
+      if (s.fase === 'agudo') alerta('dosis-aguda', 'riesgo', que + ' supera la de la fase aguda: aumenta el dolor, el edema y la inflamación.');
+      else alerta('dosis-alta', 'ajustar', que + ' supera el rango de esta fase.');
+    } else if (valor < rango[0]) alerta('dosis-baja', 'ajustar', que + ' está por debajo del rango de esta fase: el estímulo no basta.');
+
+    var min = s.minutos || 0;
+    if (min < r.minutos[0]) alerta('tiempo-corto', 'ajustar', 'Tiempo menor que ' + r.minutos[0] + ' min: sin efecto suficiente.');
+    if (min > r.minutos[1]) alerta('tiempo-largo', 'ajustar', 'Tiempo mayor que ' + r.minutos[1] + ' min: sin beneficio y mayor riesgo.');
+
+    var veredicto = alertas.some(function (a) { return a.nivel === 'riesgo'; }) ? 'riesgo' : (alertas.length ? 'ajustar' : 'ok');
+    return {
+      veredicto: veredicto, alertas: alertas, calor: calor(s), sensacion: sen,
+      paciente: {
+        dice: quema ? FRASES.quema : FRASES[sen],
+        piel: quema ? 'quemadura' : ((sen === 'moderado' || sen === 'intenso') ? 'eritema leve' : 'normal'),
+        evolucion: veredicto === 'riesgo' ? 'empeora' : (veredicto === 'ajustar' ? 'sin-cambio' : 'mejora')
+      }
+    };
+  }
+
+  return { CONDITIONS: CONDITIONS, condicionesDe: condicionesDe, sesion: sesion, CAPAS: CAPAS, calor: calor,
+    rangoDe: rangoDe, sensacion: sensacion, evaluar: evaluar };
 })();
 if (typeof module !== 'undefined') module.exports = AFCore;
