@@ -108,6 +108,9 @@ var AFCore = (function () {
     return w <= 60 ? 'nada' : (w <= 120 ? 'suave' : (w <= 300 ? 'moderado' : (w <= 400 ? 'intenso' : 'quema')));
   }
 
+  /* Onda corta se dosifica por niveles (siempre emite); los otros dos, por potencia. */
+  function emite(s) { return s.agente === 'ondacorta' || s.potenciaW > 0; }
+
   var FRASES = {
     nada: 'No siento calor.',
     suave: 'Siento un calor suave y agradable.',
@@ -119,8 +122,9 @@ var AFCore = (function () {
   function evaluar(p) {
     var s = sesion(p), sen = sensacion(s), nivel = SENSACIONES.indexOf(sen);
     var r = rangoDe(s.agente, s.fase, s.areaReducida);
-    var alertas = [], quema = false;
-    function alerta(id, niv, texto, quemaPiel) { alertas.push({ id: id, nivel: niv, texto: texto }); if (quemaPiel) quema = true; }
+    var alertas = [], quema = false, hayEmision = emite(s);
+    /* sin emisión el montaje puede ser peligroso, pero no quema ni empeora al paciente */
+    function alerta(id, niv, texto, quemaPiel) { alertas.push({ id: id, nivel: niv, texto: texto }); if (quemaPiel && hayEmision) quema = true; }
 
     if (s.metal) alerta('metal', 'riesgo', 'Hay metal en la zona: concentra la energía y quema el tejido que lo rodea.', true);
     if (s.pielHumeda) alerta('piel-humeda', 'riesgo', 'La piel está húmeda: el agua se calienta primero y escalda. Seque la piel.', true);
@@ -152,7 +156,7 @@ var AFCore = (function () {
       paciente: {
         dice: quema ? FRASES.quema : FRASES[sen],
         piel: quema ? 'quemadura' : ((sen === 'moderado' || sen === 'intenso') ? 'eritema leve' : 'normal'),
-        evolucion: veredicto === 'riesgo' ? 'empeora' : (veredicto === 'ajustar' ? 'sin-cambio' : 'mejora')
+        evolucion: !hayEmision ? 'sin-cambio' : (veredicto === 'riesgo' ? 'empeora' : (veredicto === 'ajustar' ? 'sin-cambio' : 'mejora'))
       }
     };
   }
@@ -231,7 +235,9 @@ var AFCore = (function () {
 
     contras.filter(function (x) { return presente(x.id); }).forEach(function (x) {
       nota('inseguro', 'Contraindicado: ' + x.label + ' — ' + x.por + '.');
-      ev.veredicto = 'riesgo'; ev.paciente.evolucion = 'empeora';
+      ev.veredicto = 'riesgo';
+      if (!emite(s)) return;
+      ev.paciente.evolucion = 'empeora';
       ev.paciente.dice = 'Algo va mal, me siento peor.';
     });
     ev.alertas.forEach(function (a) { nota(a.nivel === 'riesgo' ? 'inseguro' : 'mejorable', a.texto); });

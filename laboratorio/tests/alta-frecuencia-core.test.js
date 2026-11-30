@@ -154,3 +154,24 @@ test('cada caso fija la frecuencia de los agentes de frecuencia variable que ace
     tobillo: { tecar: 'intermedio', microondas: 2450 }, tendon: { tecar: 'intermedio', microondas: 2450 },
     hombro: {}, obeso: { tecar: 'profundo', microondas: 915 } });
 });
+
+test('a 0 W no hay quemadura ni empeoramiento, aunque el montaje sea peligroso', () => {
+  const casos = [
+    { agente: 'tecar', metal: true }, { agente: 'tecar', pielHumeda: true },
+    { agente: 'microondas', metal: true, distanciaCm: 8 }, { agente: 'microondas', distanciaCm: 2 }];
+  casos.forEach(o => {
+    const r = ev(Object.assign({ potenciaW: 0, minutos: 20 }, o));
+    const que = JSON.stringify(o);
+    assert.equal(r.veredicto, 'riesgo', que);
+    assert.equal(r.paciente.piel, 'normal', que);
+    assert.equal(r.paciente.dice, 'No siento calor.', que);
+    assert.equal(r.paciente.evolucion, 'sin-cambio', que);
+  });
+});
+
+test('contraindicación con 0 W: sigue siendo inseguro, pero el paciente no empeora', () => {
+  const r = C.calificar(caso('hombro'), todas, { tratar: true, p: { agente: 'tecar', potenciaW: 0, minutos: 20 } });
+  assert.equal(r.resultado, 'inseguro');
+  assert.equal(r.evaluacion.paciente.evolucion, 'sin-cambio');
+  assert.equal(r.evaluacion.paciente.dice, 'No siento calor.');
+});

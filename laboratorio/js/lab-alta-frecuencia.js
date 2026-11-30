@@ -2,30 +2,10 @@
 (function () {
   var K = LabKit, U = K.ui, C = AFCore, CT = AltaFrecuenciaConceptos;
 
-  var NOMBRE = { ondacorta: 'Onda corta', microondas: 'Microondas', tecar: 'Tecarterapia' };
-  var CAPA = { piel: ['Piel', '#EBBBA5', 34], grasa: ['Grasa', '#F7E6B2', 54], musculo: ['Músculo', '#C77B68', 78], tendon: ['Tendón y cápsula', '#E4E1D8', 40], hueso: ['Hueso', '#D9C9A8', 52] };
-
-  function palabra(v) { return v <= 0 ? 'nada' : (v < 1 ? 'poco' : (v < 2 ? 'medio' : 'mucho')); }
-
-  /* Corte del tejido: el rojo y la palabra indican cuánto se calienta cada capa. */
-  function svg(p, ev) {
-    var s = C.sesion(p), X = 20, W = 440, y = 52;
-    var titulo = NOMBRE[s.agente] + (s.metodo ? ' · ' + s.metodo : '') + (s.colocacion ? ' · ' + s.colocacion : '') +
-      (s.agente === 'ondacorta' ? ' · ' + s.emision : '') + (s.agente === 'microondas' ? ' · ' + (+s.mhz === 915 ? 915 : 2450) + ' MHz' : '');
-    var o = '<svg viewBox="0 0 480 340" role="img" aria-label="Calor por capa: ' + C.CAPAS.map(function (c) { return CAPA[c][0] + ' ' + palabra(ev.calor[c]); }).join(', ') + '">';
-    o += '<rect width="480" height="340" fill="#fff"/><text x="240" y="22" text-anchor="middle" font-size="17" font-weight="bold" fill="#141B33">' + titulo + '</text>';
-    o += '<rect x="150" y="32" width="180" height="16" rx="6" fill="#4A5578"/><text x="240" y="44" text-anchor="middle" font-size="12" fill="#fff">aplicador</text>';
-    C.CAPAS.forEach(function (c) {
-      var d = CAPA[c], v = ev.calor[c];
-      o += '<rect x="' + X + '" y="' + y + '" width="' + W + '" height="' + d[2] + '" fill="' + d[1] + '"/>';
-      o += '<rect x="' + X + '" y="' + y + '" width="' + W + '" height="' + d[2] + '" fill="#D7261E" fill-opacity="' + (v / 3 * 0.82).toFixed(2) + '" stroke="#7A5A48" stroke-width="1"/>';
-      o += '<text x="' + (X + 12) + '" y="' + (y + d[2] / 2 + 6) + '" font-size="18" font-weight="bold" fill="#141B33" stroke="#fff" stroke-width="4" paint-order="stroke">' + d[0] + ': ' + palabra(v) + '</text>';
-      y += d[2];
-    });
-    if (s.metal) o += '<rect x="330" y="242" width="86" height="22" rx="4" fill="#9AA3AD" stroke="#333" stroke-width="2"/><text x="373" y="258" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">metal</text>';
-    if (ev.paciente.piel === 'quemadura') o += '<rect x="' + (X + 2) + '" y="54" width="' + (W - 4) + '" height="30" fill="none" stroke="#7A0000" stroke-width="4" stroke-dasharray="9 5"/><text x="448" y="74" text-anchor="end" font-size="17" font-weight="bold" fill="#7A0000" stroke="#fff" stroke-width="4" paint-order="stroke">QUEMADURA</text>';
-    o += '<text x="240" y="330" text-anchor="middle" font-size="13" font-style="italic" fill="#4A5578">Modelo didáctico: muestra tendencias, no temperaturas</text>';
-    return o + '</svg>';
+  /* El dibujo vive en lab-alta-frecuencia-esquemas.js (AFEsquemas): solo se repinta si cambia, para no reiniciar la animación. */
+  function pintar(box, p, ev, pre) {
+    var nuevo = AFEsquemas.svg(p, ev, pre);
+    if (box.afeUltimo !== nuevo) { box.innerHTML = nuevo; box.afeUltimo = nuevo; }
   }
 
   var EVOLUCION = { mejora: 'Mejora: menos dolor y rigidez', 'sin-cambio': 'Sin cambios apreciables', empeora: 'Empeora' };
@@ -133,7 +113,7 @@
 
   var CSS = 'section.tab>*{min-width:0}select{width:100%}.afq{display:flex;flex-wrap:wrap;gap:6px}.afq button{font:inherit;font-size:16px;text-align:left;padding:5px 10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}' +
     '.afq button.no{background:#E3F2E8;border-color:var(--ok)}.afq button.si{background:#FBE3E0;border-color:var(--bad);font-weight:bold}' +
-    '.afdice{font-size:22px;font-weight:bold}#afPdecide button:disabled,.afq button:disabled{opacity:.55;cursor:default}';
+    '.afdice{font-size:22px;font-weight:bold}#afPdecide button:disabled,.afq button:disabled{opacity:.55;cursor:default}' + AFEsquemas.CSS;
 
   var def = U.build({
     id: 'alta-frecuencia', title: 'Alta frecuencia', subtitle: 'Onda corta, microondas y tecarterapia · simulador didáctico', accent: '#7A2E5E', css: CSS,
@@ -144,7 +124,7 @@
           var p = ctl.get(); p.fase = fase;
           CONTEXTO.forEach(function (x) { p[x[0]] = root.getElementById('afL' + x[0]).checked; });
           var ev = C.evaluar(p);
-          root.getElementById('afLsvg').innerHTML = svg(p, ev);
+          pintar(root.getElementById('afLsvg'), p, ev, 'afL');
           var box = root.getElementById('afLres'); box.innerHTML = '';
           var b = U.el('div');
           U.badge(b, ev.veredicto === 'ok' ? 'ok' : (ev.veredicto === 'ajustar' ? 'warn' : 'bad'),
@@ -165,7 +145,7 @@
         function actual() { return C.CASES[+sel.value]; }
         /* Tras decidir se ve la respuesta: todo queda bloqueado hasta reintentar o cambiar de paciente. */
         function bloquear(si) { [].forEach.call(root.querySelectorAll('#afPdecide button, #afPdecide input, #afPpreg button'), function (e) { e.disabled = si; }); }
-        function ocultar() { $('panel').hidden = true; $('res').innerHTML = ''; $('svg').innerHTML = ''; bloquear(false); }
+        function ocultar() { $('panel').hidden = true; $('res').innerHTML = ''; $('svg').innerHTML = ''; $('svg').afeUltimo = ''; bloquear(false); }
         function preguntas() {
           var box = $('preg'); box.innerHTML = '';
           C.CONDITIONS.forEach(function (cond) {
@@ -190,7 +170,8 @@
           if (r.evaluacion) {
             respuestaPaciente(box, r.evaluacion);
             p.metal = actual().presentes.indexOf('metal') > -1;
-            $('svg').innerHTML = svg(p, r.evaluacion);
+            p.obeso = actual().presentes.indexOf('obesidad') > -1;
+            pintar($('svg'), p, r.evaluacion, 'afP');
           }
           listado(box, r.mensajes);
           box.appendChild(U.el('p', 'res', actual().respuesta));
