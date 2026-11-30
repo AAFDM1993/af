@@ -879,7 +879,8 @@ renderFlow('start');
   LaserConceptos,
   MagnetoConceptos,
   OndasChoqueConceptos,
-  TerapiaCombinadaConceptos]
+  TerapiaCombinadaConceptos,
+  AltaFrecuenciaConceptos]
   .forEach(c => c.aplicarAGuia(REF_AGENTS, MECHS));
 buildAgentes();
 buildMech();

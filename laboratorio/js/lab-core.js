@@ -23,7 +23,9 @@ var LabCore = (function () {
       { id: 'tens', title: 'TENS' },
       { id: 'ems', title: 'EMS' },
       { id: 'interferencial', title: 'Interferencial' },
-      { id: 'kotz', title: 'Kotz' }] }
+      { id: 'kotz', title: 'Kotz' }] },
+    { id: 'alta-frecuencia', title: 'Alta frecuencia', agents: [
+      { id: 'alta-frecuencia', title: 'Onda corta, microondas y tecar' }] }
   ];
 
   var defs = {}, order = [];

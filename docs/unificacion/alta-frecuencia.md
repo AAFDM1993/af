@@ -50,5 +50,12 @@ Sin efecto electrolítico ni excitomotor (d2); conducción, desplazamiento e ind
 - Electrodos circuplode y minode (d14) y potencia máxima de 400 W (d16): no aparecen en la búsqueda.
 - Separación de 2-3 cm (d11): compatible con C p217 (2-10 cm).
 
+## Decisiones aprobadas por el docente (2026-11-30)
+1. Distancia en microondas: 5-10 cm.
+2. La tecarterapia usa la lista común de contraindicaciones.
+3. Se unen las listas de onda corta continua y pulsada; metal y sensibilidad alterada quedan como contraindicación.
+
+En fase aguda se acepta microondas a 50-75 W (d36), aunque Cameron p219 desaconseja la diatermia térmica en una lesión aguda.
+
 ## 5. No revisado
 Las imágenes de las diapositivas (salvo d12 y d25), así que puede haber texto dentro de ellas. Las variables por piel, edad y sexo (d33) y la pauta de sesiones (d34) no se contrastaron a fondo; MC p395 da ciclos de 10-20 sesiones.

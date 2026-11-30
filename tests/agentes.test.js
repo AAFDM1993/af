@@ -9,6 +9,8 @@ const LabCore = require('../laboratorio/js/lab-core.js');
 const carga = (f, nombre) => vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8') + ';' + nombre);
 const REF = carga('referencia.js', 'REF_AGENTS');
 const MECHS = carga('mecanismos.js', 'MECHS');
+/* como en la app: la ficha de alta frecuencia la agrega su archivo de conceptos */
+require('../laboratorio/js/alta-frecuencia-conceptos.js').aplicarAGuia(REF);
 const todos = AGENTES_GRUPOS.flatMap(g => g.agentes);
 
 test('ids únicos y cada agente tiene ficha o laboratorio', () => {

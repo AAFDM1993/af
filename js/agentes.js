@@ -33,7 +33,9 @@ const AGENTES_GRUPOS = (function () {
     { titulo: 'Otros', agentes: [
       A('ondah', 'Onda H', ['ondah'], ['10'], null),
       U(A('oc', 'Ondas de choque', ['oc'], ['7'], null)),
-      U(A('tc', 'Terapia combinada', ['tc'], [], null))] }
+      U(A('tc', 'Terapia combinada', ['tc'], [], null))] },
+    { titulo: 'Alta frecuencia', agentes: [
+      U(A('alta-frecuencia', 'Onda corta, microondas y tecarterapia', ['altaf'], [], 'alta-frecuencia'))] }
   ];
 })();
 
@@ -128,7 +130,7 @@ function buildAgentes() {
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
   /* Columnas del tablero: cada una agrupa los índices de AGENTES_GRUPOS. */
-  const COLUMNAS = [[0, 2], [1, 3, 5], [4]];
+  const COLUMNAS = [[0, 2, 6], [1, 3, 5], [4]];
   function lista() {
     cont.innerHTML = '';
     const tablero = el('div', 'ag-tablero');
