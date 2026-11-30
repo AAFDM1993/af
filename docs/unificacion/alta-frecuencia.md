@@ -57,5 +57,7 @@ Sin efecto electrolítico ni excitomotor (d2); conducción, desplazamiento e ind
 
 En fase aguda se acepta microondas a 50-75 W (d36), aunque Cameron p219 desaconseja la diatermia térmica en una lesión aguda.
 
+En los casos se califica la frecuencia: tecarterapia según d44 (músculo y articulación 300-500 kHz; tendón y ligamento 600-900 kHz). En microondas, 915 MHz para músculo y 2450 MHz para tejidos superficiales; esta elección por caso es un criterio didáctico (C p209, MC p379), no una cifra de clase.
+
 ## 5. No revisado
 Las imágenes de las diapositivas (salvo d12 y d25), así que puede haber texto dentro de ellas. Las variables por piel, edad y sexo (d33) y la pauta de sesiones (d34) no se contrastaron a fondo; MC p395 da ciclos de 10-20 sesiones.

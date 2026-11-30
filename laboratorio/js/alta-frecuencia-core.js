@@ -159,25 +159,38 @@ var AFCore = (function () {
 
   /* Casos: el texto no revela antecedentes; el alumno los descubre preguntando. */
   function caso(id, titulo, fase, texto, presentes, aceptadas, respuesta, areaReducida) {
-    return { id: id, titulo: titulo, fase: fase, texto: texto, presentes: presentes, aceptadas: aceptadas, respuesta: respuesta, areaReducida: !!areaReducida };
+    return { id: id, frecuencia: FRECUENCIAS[id], titulo: titulo, fase: fase, texto: texto, presentes: presentes, aceptadas: aceptadas, respuesta: respuesta, areaReducida: !!areaReducida };
   }
+  /* Frecuencia que corresponde a la profundidad de cada caso (tecarterapia: diapositiva 44). */
+  var FRECUENCIAS = {
+    rodilla: { tecar: 'profundo' }, lumbalgia: { tecar: 'profundo', microondas: 915 },
+    tobillo: { tecar: 'intermedio', microondas: 2450 }, tendon: { tecar: 'intermedio', microondas: 2450 },
+    hombro: {}, obeso: { tecar: 'profundo', microondas: 915 }
+  };
+  var TXT_FRECUENCIA = {
+    profundo: '300–500 kHz (tejidos profundos: músculos y articulaciones)',
+    intermedio: '600–900 kHz (estructuras intermedias: fascias y tendones)',
+    915: '915 MHz (llega más hondo, hasta el músculo)',
+    2450: '2450 MHz (tejidos próximos a la piel)'
+  };
+
   var CASES = [
     caso('rodilla', 'Dolor de rodilla', 'cronico',
       'Mujer de 62 años con artrosis de rodilla desde hace años. Dolor y rigidez, sobre todo por la mañana. Sin brote inflamatorio. Fase crónica.',
       [], [{ agente: 'ondacorta' }, { agente: 'tecar', metodo: 'resistivo' }],
-      'Sin contraindicaciones. Onda corta (dosis III-IV, 15-20 min) o tecarterapia resistiva (120-400 W, 20-25 min), para llegar a las estructuras articulares. Después, movilización y ejercicio.'),
+      'Sin contraindicaciones. Onda corta (dosis III-IV, 15-20 min) o tecarterapia resistiva a 300-500 kHz (120-400 W, 20-25 min), para llegar a las estructuras articulares. Después, movilización y ejercicio.'),
     caso('lumbalgia', 'Dolor lumbar', 'cronico',
       'Hombre de 45 años con lumbalgia de varios meses y contractura de la musculatura paravertebral. Fase crónica.',
       [], [{ agente: 'ondacorta', metodo: 'inductivo' }, { agente: 'ondacorta', metodo: 'capacitivo', colocacion: 'coplanar' }, { agente: 'tecar', metodo: 'capacitivo' }, { agente: 'microondas' }],
-      'Sin contraindicaciones. Se busca calor en el músculo: onda corta inductiva o capacitiva coplanar, tecarterapia capacitiva o microondas, con parámetros de fase crónica.'),
+      'Sin contraindicaciones. Se busca calor en el músculo: onda corta inductiva o capacitiva coplanar, tecarterapia capacitiva a 300-500 kHz o microondas a 915 MHz, con parámetros de fase crónica.'),
     caso('tobillo', 'Esguince de tobillo', 'agudo',
       'Futbolista de 22 años con esguince lateral de tobillo de hace cuatro días. La fase hemorrágica ya pasó; aún hay dolor e inflamación leve. Fase aguda, zona reducida.',
       [], [{ agente: 'ondacorta', emision: 'pulsada' }, { agente: 'tecar' }, { agente: 'microondas' }],
-      'En fase aguda se trabaja con la menor dosis: onda corta pulsada en dosis I, tecarterapia de baja potencia (0-60 W) o microondas a 50-75 W durante 7-10 min.', true),
+      'En fase aguda se trabaja con la menor dosis: onda corta pulsada en dosis I, tecarterapia de baja potencia (0-60 W, 600-900 kHz) o microondas a 2450 MHz y 50-75 W durante 7-10 min.', true),
     caso('tendon', 'Dolor en el tendón de Aquiles', 'subagudo',
       'Corredora de 34 años con tendinopatía del tendón de Aquiles de tres semanas. Duele al iniciar la carrera. Tejido superficial. Fase subaguda, zona reducida.',
       [], [{ agente: 'microondas' }, { agente: 'tecar', metodo: 'resistivo' }, { agente: 'ondacorta', metodo: 'inductivo' }],
-      'El tendón de Aquiles es superficial: las microondas actúan bien en tejidos próximos a la piel y la tecarterapia resistiva se concentra en tendón y ligamento. La onda corta inductiva es otra opción. Parámetros de fase subaguda.', true),
+      'El tendón de Aquiles es superficial: las microondas actúan bien en tejidos próximos a la piel y la tecarterapia resistiva se concentra en tendón y ligamento. La onda corta inductiva es otra opción. Tecarterapia a 600-900 kHz, microondas a 2450 MHz y parámetros de fase subaguda.', true),
     caso('hombro', 'Dolor de hombro', 'cronico',
       'Hombre de 70 años con dolor y rigidez del hombro derecho desde hace seis meses. Pide «calor profundo». Fase crónica.',
       ['marcapasos'], [],
@@ -185,7 +198,7 @@ var AFCore = (function () {
     caso('obeso', 'Contractura dorsal', 'subagudo',
       'Mujer de 50 años con contractura de la musculatura dorsal desde hace dos semanas. Fase subaguda.',
       ['obesidad'], [{ agente: 'ondacorta', metodo: 'inductivo' }, { agente: 'tecar', metodo: 'capacitivo' }, { agente: 'microondas' }],
-      'Con obesidad se evita la onda corta capacitiva, que calienta la grasa. Sirven la onda corta inductiva, la tecarterapia capacitiva o las microondas, con parámetros de fase subaguda.')
+      'Con obesidad se evita la onda corta capacitiva, que calienta la grasa. Sirven la onda corta inductiva, la tecarterapia capacitiva a 300-500 kHz o las microondas a 915 MHz, con parámetros de fase subaguda.')
   ];
 
   var PEOR = { correcto: 0, mejorable: 1, inseguro: 2 };
@@ -223,6 +236,9 @@ var AFCore = (function () {
     });
     ev.alertas.forEach(function (a) { nota(a.nivel === 'riesgo' ? 'inseguro' : 'mejorable', a.texto); });
     if (!c.aceptadas.some(function (a) { return cumple(a, s); }) && c.aceptadas.length) nota('mejorable', 'El agente o el método elegido no es el más adecuado para este tejido y paciente.');
+    var pide = c.frecuencia[s.agente];
+    var usa = s.agente === 'tecar' ? (s.rango || 'intermedio') : (+s.mhz || 2450);
+    if (pide && usa !== pide) nota('mejorable', 'La frecuencia no corresponde a la profundidad del tejido: aquí va ' + TXT_FRECUENCIA[pide] + '.');
     if (sinPreguntar.length) nota('mejorable', 'No preguntaste por: ' + sinPreguntar.map(function (x) { return x.label.charAt(0).toLowerCase() + x.label.slice(1); }).join('; ') + '.');
     if (res === 'correcto') mensajes.push('Revisaste la seguridad y elegiste agente y parámetros adecuados.');
 

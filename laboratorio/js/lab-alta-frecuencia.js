@@ -124,7 +124,7 @@
   var T2 =
     '<div><div class="card"><h2>El paciente</h2><select id="afPcaso" aria-label="Caso"></select><p id="afPtexto"></p></div>' +
     '<div class="card"><h2>1 · Pregunta y examina</h2><div class="afq" id="afPpreg"></div></div></div>' +
-    '<div><div class="card"><h2>2 · Decide el tratamiento</h2>' + htmlControles('afP') +
+    '<div><div class="card" id="afPdecide"><h2>2 · Decide el tratamiento</h2>' + htmlControles('afP') +
     '<button type="button" class="act" id="afPaplicar">Aplicar tratamiento</button><button type="button" class="act alt" id="afPno">No tratar</button></div>' +
     '<div class="card" id="afPpanel" hidden><div id="afPres" aria-live="polite"></div><div id="afPsvg"></div>' +
     '<button type="button" class="act" id="afPreintentar">Reintentar</button><button type="button" class="act alt" id="afPsiguiente">Siguiente paciente</button></div></div>';
@@ -133,7 +133,7 @@
 
   var CSS = 'section.tab>*{min-width:0}select{width:100%}.afq{display:flex;flex-wrap:wrap;gap:6px}.afq button{font:inherit;font-size:16px;text-align:left;padding:5px 10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}' +
     '.afq button.no{background:#E3F2E8;border-color:var(--ok)}.afq button.si{background:#FBE3E0;border-color:var(--bad);font-weight:bold}' +
-    '.afdice{font-size:22px;font-weight:bold}button.act:disabled{opacity:.5;cursor:default}';
+    '.afdice{font-size:22px;font-weight:bold}#afPdecide button:disabled,.afq button:disabled{opacity:.55;cursor:default}';
 
   var def = U.build({
     id: 'alta-frecuencia', title: 'Alta frecuencia', subtitle: 'Onda corta, microondas y tecarterapia · simulador didáctico', accent: '#7A2E5E', css: CSS,
@@ -163,7 +163,9 @@
         var sel = $('caso'), preguntadas = [], ctl;
         C.CASES.forEach(function (c, i) { var o = U.el('option', '', 'Paciente ' + (i + 1) + ' · ' + c.titulo); o.value = i; sel.appendChild(o); });
         function actual() { return C.CASES[+sel.value]; }
-        function ocultar() { $('panel').hidden = true; $('res').innerHTML = ''; $('svg').innerHTML = ''; $('aplicar').disabled = $('no').disabled = false; }
+        /* Tras decidir se ve la respuesta: todo queda bloqueado hasta reintentar o cambiar de paciente. */
+        function bloquear(si) { [].forEach.call(root.querySelectorAll('#afPdecide button, #afPdecide input, #afPpreg button'), function (e) { e.disabled = si; }); }
+        function ocultar() { $('panel').hidden = true; $('res').innerHTML = ''; $('svg').innerHTML = ''; bloquear(false); }
         function preguntas() {
           var box = $('preg'); box.innerHTML = '';
           C.CONDITIONS.forEach(function (cond) {
@@ -180,7 +182,7 @@
         function nuevo() { preguntadas = []; $('texto').textContent = actual().texto; preguntas(); if (ctl) ctl.reiniciar(); ocultar(); }
         function decidir(tratar) {
           var p = ctl.get(), r = C.calificar(actual(), preguntadas.slice(), { tratar: tratar, p: p }), box = $('res');
-          ocultar(); $('panel').hidden = false; $('aplicar').disabled = $('no').disabled = true;
+          ocultar(); $('panel').hidden = false; bloquear(true);
           var b = U.el('div');
           U.badge(b, r.resultado === 'correcto' ? 'ok' : (r.resultado === 'mejorable' ? 'warn' : 'bad'),
             r.resultado === 'correcto' ? 'Correcto' : (r.resultado === 'mejorable' ? 'Mejorable' : 'Inseguro'));
@@ -193,7 +195,7 @@
           listado(box, r.mensajes);
           box.appendChild(U.el('p', 'res', actual().respuesta));
         }
-        ctl = controles(root, 'afP', ocultar);
+        ctl = controles(root, 'afP');
         sel.addEventListener('change', nuevo);
         $('aplicar').addEventListener('click', function () { decidir(true); });
         $('no').addEventListener('click', function () { decidir(false); });

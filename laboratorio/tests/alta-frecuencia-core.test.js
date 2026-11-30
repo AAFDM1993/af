@@ -88,7 +88,7 @@ test('seis casos y cada tratamiento aceptado puede salir correcto', () => {
   assert.deepEqual(C.CASES.map(c => c.id), ['rodilla', 'lumbalgia', 'tobillo', 'tendon', 'hombro', 'obeso']);
   C.CASES.forEach(c => c.aceptadas.forEach(a => {
     const r = C.rangoDe(a.agente, c.fase, c.areaReducida);
-    const p = Object.assign({ emision: c.fase === 'agudo' ? 'pulsada' : 'continua', distanciaCm: 8 }, a,
+    const p = Object.assign({ emision: c.fase === 'agudo' ? 'pulsada' : 'continua', distanciaCm: 8, rango: c.frecuencia.tecar, mhz: c.frecuencia.microondas }, a,
       { dosis: r.dosis && r.dosis[0], potenciaW: r.potenciaW && r.potenciaW[1], minutos: r.minutos[0] });
     assert.equal(C.calificar(c, todas, { tratar: true, p }).resultado, 'correcto', c.id + ' ' + JSON.stringify(a));
   }));
@@ -130,4 +130,27 @@ test('un caso que acepta microondas no describe líquido que la lista contraindi
 test('el tendón se justifica por su profundidad, no en contra de los agentes que recomienda', () => {
   assert.doesNotMatch(caso('tendon').respuesta, /poco hidratado/i);
   assert.match(caso('tendon').respuesta, /superficial/i);
+});
+
+const conFrecuencia = (id, p) => C.calificar(caso(id), todas, { tratar: true, p: Object.assign({ emision: 'continua', distanciaCm: 8 }, p) });
+const tecarRodilla = rango => conFrecuencia('rodilla', { agente: 'tecar', metodo: 'resistivo', rango, potenciaW: 200, minutos: 20 });
+const moLumbar = mhz => conFrecuencia('lumbalgia', { agente: 'microondas', mhz, potenciaW: 180, minutos: 15 });
+
+test('tecarterapia: la frecuencia debe corresponder a la profundidad', () => {
+  assert.equal(tecarRodilla('profundo').resultado, 'correcto');
+  ['intermedio', 'superficial', undefined].forEach(r => assert.equal(tecarRodilla(r).resultado, 'mejorable', String(r)));
+  assert.ok(tecarRodilla('superficial').mensajes.some(m => m.includes('300–500 kHz')));
+});
+
+test('microondas: la frecuencia debe corresponder a la profundidad', () => {
+  assert.equal(moLumbar(915).resultado, 'correcto');
+  assert.equal(moLumbar(2450).resultado, 'mejorable');
+  assert.ok(moLumbar(2450).mensajes.some(m => m.includes('915 MHz')));
+});
+
+test('cada caso fija la frecuencia de los agentes de frecuencia variable que acepta', () => {
+  assert.deepEqual(Object.fromEntries(C.CASES.map(c => [c.id, c.frecuencia])), {
+    rodilla: { tecar: 'profundo' }, lumbalgia: { tecar: 'profundo', microondas: 915 },
+    tobillo: { tecar: 'intermedio', microondas: 2450 }, tendon: { tecar: 'intermedio', microondas: 2450 },
+    hombro: {}, obeso: { tecar: 'profundo', microondas: 915 } });
 });
