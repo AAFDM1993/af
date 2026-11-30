@@ -106,6 +106,7 @@ test('marcapasos: tratar es inseguro, no tratar es correcto', () => {
   const r = C.calificar(caso('hombro'), todas, rodillaOk);
   assert.equal(r.resultado, 'inseguro');
   assert.equal(r.evaluacion.paciente.evolucion, 'empeora');
+  assert.ok(r.evaluacion.paciente.dice.startsWith('Algo va mal'), 'el daño se ve en lo que dice el paciente');
   assert.equal(C.calificar(caso('hombro'), ['marcapasos'], { tratar: false }).resultado, 'correcto');
   assert.equal(C.calificar(caso('rodilla'), todas, { tratar: false }).resultado, 'mejorable');
 });
@@ -113,4 +114,10 @@ test('marcapasos: tratar es inseguro, no tratar es correcto', () => {
 test('obeso con capacitivo es inseguro; el contexto lo pone el caso', () => {
   const p = { agente: 'ondacorta', metodo: 'capacitivo', dosis: 3, minutos: 15, obeso: false, fase: 'cronico', emision: 'continua' };
   assert.equal(C.calificar(caso('obeso'), todas, { tratar: true, p }).resultado, 'inseguro');
+});
+
+test('sin potencia no hay sesión correcta, aunque el rango empiece en 0', () => {
+  const r = ev({ agente: 'tecar', fase: 'agudo', potenciaW: 0, minutos: 20 });
+  assert.deepEqual(ids(r), ['dosis-baja']);
+  assert.equal(r.paciente.evolucion, 'sin-cambio');
 });

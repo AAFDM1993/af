@@ -140,7 +140,7 @@ var AFCore = (function () {
     if (valor > rango[1]) {
       if (s.fase === 'agudo') alerta('dosis-aguda', 'riesgo', que + ' supera la de la fase aguda: aumenta el dolor, el edema y la inflamación.');
       else alerta('dosis-alta', 'ajustar', que + ' supera el rango de esta fase.');
-    } else if (valor < rango[0]) alerta('dosis-baja', 'ajustar', que + ' está por debajo del rango de esta fase: el estímulo no basta.');
+    } else if (valor < rango[0] || !valor) alerta('dosis-baja', 'ajustar', que + ' está por debajo del rango de esta fase: el estímulo no basta.');
 
     var min = s.minutos || 0;
     if (min < r.minutos[0]) alerta('tiempo-corto', 'ajustar', 'Tiempo menor que ' + r.minutos[0] + ' min: sin efecto suficiente.');
@@ -175,7 +175,7 @@ var AFCore = (function () {
       [], [{ agente: 'ondacorta', emision: 'pulsada' }, { agente: 'tecar' }, { agente: 'microondas' }],
       'En fase aguda se trabaja con la menor dosis: onda corta pulsada en dosis I, tecarterapia de baja potencia (0-60 W) o microondas a 50-75 W durante 7-10 min.', true),
     caso('tendon', 'Dolor en el tendón de Aquiles', 'subagudo',
-      'Corredora de 34 años con tendinopatía del tendón de Aquiles de tres semanas. Duele al iniciar la carrera. Tejido superficial. Fase subaguda.',
+      'Corredora de 34 años con tendinopatía del tendón de Aquiles de tres semanas. Duele al iniciar la carrera. Tejido superficial. Fase subaguda, zona reducida.',
       [], [{ agente: 'microondas' }, { agente: 'tecar', metodo: 'resistivo' }, { agente: 'ondacorta', metodo: 'inductivo' }],
       'El tendón es superficial y poco hidratado: microondas, tecarterapia resistiva u onda corta inductiva, con parámetros de fase subaguda.', true),
     caso('hombro', 'Dolor de hombro', 'cronico',
@@ -219,6 +219,7 @@ var AFCore = (function () {
     contras.filter(function (x) { return presente(x.id); }).forEach(function (x) {
       nota('inseguro', 'Contraindicado: ' + x.label + ' — ' + x.por + '.');
       ev.veredicto = 'riesgo'; ev.paciente.evolucion = 'empeora';
+      ev.paciente.dice = 'Algo va mal, me siento peor.';
     });
     ev.alertas.forEach(function (a) { nota(a.nivel === 'riesgo' ? 'inseguro' : 'mejorable', a.texto); });
     if (!c.aceptadas.some(function (a) { return cumple(a, s); }) && c.aceptadas.length) nota('mejorable', 'El agente o el método elegido no es el más adecuado para este tejido y paciente.');
