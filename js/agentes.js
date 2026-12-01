@@ -48,15 +48,18 @@ function buscarAgente(id) {
 function porId(lista, id) { return lista.filter(x => x.id === id)[0] || null; }
 
 /* ===== MARCO DEL LABORATORIO (lo usan Agentes y Dolor) ===== */
+/* Súbela al cambiar cualquier archivo del laboratorio (y el ?v= de sus scripts en los dos index.html):
+   así el navegador no mezcla una página guardada con archivos nuevos. */
+const LAB_V = '2';
 function marcoLab(labId, titulo) {
   const f = document.createElement('iframe');
-  f.className = 'ag-marco'; f.title = titulo; f.src = 'laboratorio/index.html?embed=1&alto=' + window.innerHeight + '#' + labId; /* alto: para que cada esquema quepa en la pantalla */
+  f.className = 'ag-marco'; f.title = titulo; f.src = 'laboratorio/index.html?embed=1&alto=' + window.innerHeight + '&v=' + LAB_V + '#' + labId; /* alto: para que cada esquema quepa en la pantalla */
   return f;
 }
 /* Abre el mismo módulo solo, ocupando toda la ventana (para proyectar; F11 quita las barras del navegador). */
 function enlaceAmpliar(labId) {
   const a = document.createElement('a');
-  a.className = 'ag-ampliar'; a.href = 'laboratorio/index.html?solo=1#' + labId; a.target = '_blank'; a.rel = 'noopener';
+  a.className = 'ag-ampliar'; a.href = 'laboratorio/index.html?solo=1&v=' + LAB_V + '#' + labId; a.target = '_blank'; a.rel = 'noopener';
   a.textContent = '⛶ Abrir a pantalla completa';
   return a;
 }
@@ -65,7 +68,7 @@ function pedirTeoria(labId, alRecibir) {
   const f = document.createElement('iframe');
   f.title = 'Cargando teoría'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
   f.style.cssText = 'position:absolute;left:-10000px;top:0;width:1000px;height:600px;border:0;visibility:hidden';
-  f.src = 'laboratorio/index.html?embed=1#' + labId;
+  f.src = 'laboratorio/index.html?embed=1&v=' + LAB_V + '#' + labId;
   function oir(e) {
     if (e.source !== f.contentWindow || !e.data || !e.data.labTeoria) return;
     window.removeEventListener('message', oir); f.remove(); alRecibir(e.data.labTeoria);
