@@ -111,9 +111,15 @@
 
   var T3 = U.safeHtml('afS');
 
+  var TE =
+    '<div class="card" style="grid-column:1/-1"><h2>Equipo y paciente</h2>' +
+    seg('afEzona', 'Zona', AFEquipo.ZONAS, 'rodilla') + seg('afEapp', 'Aplicación', AFEquipo.APLICACIONES, 'oc-capacitiva') +
+    '<button type="button" class="act" id="afEpoder" aria-pressed="false">Encender equipo</button><div id="afEsvg"></div>' +
+    '<div class="res"><b>Antes de aplicar en esta zona, revisa:</b><ul class="l" id="afErevisa"></ul><p id="afEconsejo"></p><p class="note">La lista completa está en la pestaña Seguridad.</p></div></div>';
+
   var CSS = 'section.tab>*{min-width:0}select{width:100%}.afq{display:flex;flex-wrap:wrap;gap:6px}.afq button{font:inherit;font-size:16px;text-align:left;padding:5px 10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}' +
     '.afq button.no{background:#E3F2E8;border-color:var(--ok)}.afq button.si{background:#FBE3E0;border-color:var(--bad);font-weight:bold}' +
-    '.afdice{font-size:22px;font-weight:bold}#afPdecide button:disabled,.afq button:disabled{opacity:.55;cursor:default}' + AFEsquemas.CSS;
+    '.afdice{font-size:22px;font-weight:bold}#afPdecide button:disabled,.afq button:disabled{opacity:.55;cursor:default}' + AFEsquemas.CSS + AFEquipo.CSS;
 
   var def = U.build({
     id: 'alta-frecuencia', title: 'Alta frecuencia', subtitle: 'Onda corta, microondas y tecarterapia · simulador didáctico', accent: '#7A2E5E', css: CSS,
@@ -136,6 +142,21 @@
         ctl = controles(root, 'afL', upd);
         U.seg(root.getElementById('afLfase'), function (v) { fase = v; upd(); });
         CONTEXTO.forEach(function (x) { root.getElementById('afL' + x[0]).addEventListener('change', upd); });
+        upd();
+      } },
+      { title: 'Equipo y paciente', html: TE, init: function (root) {
+        function $(id) { return root.getElementById('afE' + id); }
+        var p = { zona: 'rodilla', aplicacion: 'oc-capacitiva', encendido: false };
+        function upd() {
+          $('svg').innerHTML = AFEquipo.svg(p);
+          $('poder').textContent = p.encendido ? 'Apagar equipo' : 'Encender equipo';
+          $('poder').setAttribute('aria-pressed', String(p.encendido));
+          U.fill($('revisa'), AFEquipo.revisar(p.zona, p.aplicacion).map(function (c) { return c.label + (c.nivel === 'precaucion' ? ' (precaución)' : ''); }));
+          $('consejo').textContent = AFEquipo.consejo(p.zona);
+        }
+        U.seg($('zona'), function (v) { p.zona = v; upd(); });
+        U.seg($('app'), function (v) { p.aplicacion = v; upd(); });
+        $('poder').addEventListener('click', function () { p.encendido = !p.encendido; upd(); });
         upd();
       } },
       { title: 'Paciente', html: T2, init: function (root) {

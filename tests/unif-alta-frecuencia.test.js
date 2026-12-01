@@ -32,10 +32,11 @@ test('el agente aparece en la guía y sus scripts se cargan en orden', () => {
 test('el módulo se registra en el laboratorio', () => {
   const ctx = { console };
   vm.createContext(ctx);
-  ['lab-core', 'lab-kit', 'alta-frecuencia-core', 'alta-frecuencia-conceptos', 'lab-alta-frecuencia-esquemas', 'lab-alta-frecuencia']
+  ['lab-core', 'lab-kit', 'alta-frecuencia-core', 'alta-frecuencia-conceptos', 'lab-alta-frecuencia-esquemas', 'lab-alta-frecuencia-equipo', 'lab-alta-frecuencia']
     .forEach(n => vm.runInContext(lee('laboratorio/js/' + n + '.js').replace(/if \(typeof module[^\n]*/g, ''), ctx));
   const def = vm.runInContext("LabCore.getDef('alta-frecuencia')", ctx);
-  ['Práctica libre', 'Paciente', 'Seguridad'].forEach(t => assert.ok(def.html.includes(t), t));
+  ['Práctica libre', 'Equipo y paciente', 'Paciente', 'Seguridad'].forEach(t => assert.ok(def.html.includes(t), t));
   const h = lee('laboratorio/index.html');
+  assert.ok(h.indexOf('js/lab-alta-frecuencia-equipo.js') > 0 && h.indexOf('js/lab-alta-frecuencia.js') > h.indexOf('js/lab-alta-frecuencia-equipo.js'));
   assert.ok(h.indexOf('js/lab-alta-frecuencia-esquemas.js') > 0 && h.indexOf('js/lab-alta-frecuencia.js') > h.indexOf('js/lab-alta-frecuencia-esquemas.js'));
 });
