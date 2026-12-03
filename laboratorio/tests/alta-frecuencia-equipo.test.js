@@ -83,3 +83,84 @@ test('una opción desconocida cae en rodilla con onda corta capacitiva', () => {
   const s = E.svg({ zona: 'x', aplicacion: 'y' });
   assert.ok(s.includes('data-zona="rodilla"') && n(s, 'placa') === 2);
 });
+
+/* ---------- equipos dinámicos: ondas que viajan y cabezal de tecarterapia en movimiento ---------- */
+const MOV = ['circular', 'deslizante', 'quieto'];
+const tec = (movimiento, o) => E.svg(Object.assign({ zona: 'rodilla', aplicacion: 'tecar-capacitiva', encendido: true, movimiento }, o));
+const keyframes = (s, prefijo) => [...s.matchAll(new RegExp('@keyframes (' + prefijo + '[\\w-]+)\\{([^]*?)\\}\\}', 'g'))];
+
+test('ofrece tres movimientos del cabezal', () => {
+  assert.deepEqual(E.MOVIMIENTOS.map(m => m[0]), MOV);
+});
+
+test('con cualquier zona, aplicación y movimiento no hay valores rotos', () => {
+  todas().forEach(p => MOV.forEach(movimiento => {
+    const s = E.svg(Object.assign({ movimiento }, p));
+    assert.ok(!/NaN|undefined|null|Infinity/.test(s), JSON.stringify(p) + movimiento);
+  }));
+});
+
+test('el cabezal de tecarterapia se mueve en circular y deslizante, y se queda quieto si se pide', () => {
+  ['circular', 'deslizante'].forEach(m => {
+    const s = tec(m);
+    assert.equal(n(s, 'cabezal'), 1, m);
+    assert.ok(s.includes('data-movimiento="' + m + '"'), m);
+    assert.equal(keyframes(s, 'afq-m-').length, 1, m);
+    assert.equal(keyframes(s, 'afq-l-').length, 1, m);
+    assert.ok(/class="afq-mueve"/.test(s) && /class="afq-enlace"/.test(s), m);
+  });
+  const q = tec('quieto');
+  assert.ok(q.includes('data-movimiento="quieto"') && keyframes(q, 'afq-').length === 0 && !/class="afq-(mueve|enlace)"/.test(q));
+  assert.ok(tec('inventado').includes('data-movimiento="circular"'));
+});
+
+test('el cabezal recorre una trayectoria distinta en cada movimiento y vuelve al punto de partida', () => {
+  const pasos = m => keyframes(tec(m), 'afq-m-')[0][2].match(/translate\(([-\d.]+)px,([-\d.]+)px\)/g);
+  const c = pasos('circular'), d = pasos('deslizante');
+  assert.ok(c.length >= 12 && d.length >= 12);
+  assert.notDeepEqual(c, d);
+  [c, d].forEach(l => assert.equal(l[0], l[l.length - 1]));
+  assert.ok(c.some(x => !/translate\(([-\d.]+)px,0px\)/.test(x)), 'circular sube y baja');
+});
+
+test('la línea de corriente sigue al cabezal: gira y se estira sin romperse', () => {
+  const pasos = keyframes(tec('circular'), 'afq-l-')[0][2].match(/rotate\(([-\d.]+)deg\) scale\(([\d.]+)\)/g);
+  assert.ok(pasos.length >= 12);
+  pasos.forEach(x => { const m = /rotate\(([-\d.]+)deg\) scale\(([\d.]+)\)/.exec(x); assert.ok(Math.abs(+m[1]) < 40 && +m[2] > 0.6 && +m[2] < 1.6, x); });
+  assert.equal(pasos[0], pasos[pasos.length - 1]);
+});
+
+test('el polo del cabezal viaja con él y el del retorno queda quieto', () => {
+  const s = tec('circular'), i = s.indexOf('class="afq-mueve"'), f = s.indexOf('data-pieza="placa-retorno"');
+  assert.ok(i > 0);
+  const antes = s.slice(i, s.indexOf('data-pieza="lupa"'));
+  assert.equal((antes.match(/data-pieza="polo"/g) || []).length, 2);
+  assert.ok(antes.indexOf('data-pieza="polo"') < antes.indexOf('data-pieza="polo"', antes.indexOf('data-pieza="polo"') + 1));
+  assert.ok(f > 0);
+});
+
+test('las microondas emiten ondas que viajan del reflector a la zona', () => {
+  APLICACIONES.forEach(aplicacion => {
+    const on = E.svg({ zona: 'codo', aplicacion, encendido: true }), off = E.svg({ zona: 'codo', aplicacion, encendido: false });
+    assert.equal(n(on, 'onda'), aplicacion === 'microondas' ? 4 : 0, aplicacion);
+    assert.equal(n(off, 'onda'), 0, aplicacion);
+  });
+  const s = E.svg({ zona: 'codo', aplicacion: 'microondas', encendido: true });
+  assert.equal((s.match(/class="afq-viaja"/g) || []).length, 4);
+  assert.equal(new Set(s.match(/animation-delay:[-\d.]+s/g)).size, 4, 'escalonadas');
+  assert.ok(/afq-viaja\{[^}]*\}/.test(E.CSS) || E.CSS.includes('@keyframes afq-viaja'));
+});
+
+test('la corriente alterna: los campos van y vienen en vez de correr en un solo sentido', () => {
+  APLICACIONES.forEach(aplicacion => {
+    const s = E.svg({ zona: 'rodilla', aplicacion, encendido: true });
+    assert.ok(!s.includes('afq-flujo'), aplicacion);
+    if (aplicacion !== 'microondas') assert.ok(s.includes('class="afq-vaiven"') || s.includes(',afq-vaiven .8s'), aplicacion);
+  });
+  assert.ok(E.CSS.includes('alternate'));
+});
+
+test('al encender se calienta la zona; apagada, no', () => {
+  assert.ok(E.svg({ zona: 'mano', aplicacion: 'microondas', encendido: true }).includes('class="afq-calor"'));
+  assert.ok(!E.svg({ zona: 'mano', aplicacion: 'microondas', encendido: false }).includes('afq-calor'));
+});

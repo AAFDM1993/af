@@ -32,6 +32,8 @@ var AFEquipo = (function () {
     'tecar-resistiva': { agente: 'tecar', titulo: 'Tecarterapia', freq: '300–1200 kHz', modo: 'resistiva', pie: 'Pieza de mano metálica sobre la piel y placa de retorno al otro lado', lupa: ['Dipolos y cargas', 'se mueven → calor'] }
   };
 
+  var MOVIMIENTOS = [['circular', 'Circular'], ['deslizante', 'Deslizante'], ['quieto', 'Quieto']];
+
   function agenteDe(aplicacion) { return (DATOS[aplicacion] || DATOS['oc-capacitiva']).agente; }
   function revisar(zona, aplicacion) {
     var ids = (SITIOS[zona] || SITIOS.rodilla).revisar, validas = C.condicionesDe(agenteDe(aplicacion));
@@ -114,7 +116,33 @@ var AFEquipo = (function () {
     return [p[0] + dx / l * d, p[1] + dy / l * d];
   }
 
-  function montaje(app, z, on) {
+  /* Trayectoria del cabezal de tecarterapia (unidades del dibujo) y cómo giran y se estiran la línea de corriente
+     para seguirlo desde la placa de retorno. Se muestrea en pasos y se cierra en el punto de partida. */
+  var PASOS = 16;
+  function trayectoria(mov, tangente) {
+    var pts = [], i, t;
+    for (i = 0; i <= PASOS; i++) {
+      t = i / PASOS * 2 * Math.PI;
+      pts.push(mov === 'circular' ? [11 * (Math.cos(t) - 1), 11 * Math.sin(t)] : [tangente[0] * 20 * Math.sin(t), tangente[1] * 20 * Math.sin(t)]);
+    }
+    return pts;
+  }
+  function fotogramas(nombre, pts, transformar) {
+    return '@keyframes ' + nombre + '{' + pts.map(function (p, i) { return r1(i / PASOS * 100) + '%{transform:' + transformar(p) + '}'; }).join('') + '}';
+  }
+  function movimiento(id, mov, activa, retorno, tangente) {
+    var pts = trayectoria(mov, tangente), bx = retorno[0], by = retorno[1];
+    var a0 = Math.atan2(activa[1] - by, activa[0] - bx), l0 = Math.sqrt(Math.pow(activa[0] - bx, 2) + Math.pow(activa[1] - by, 2));
+    return '<style>' + fotogramas('afq-m-' + id, pts, function (p) { return 'translate(' + r1(p[0]) + 'px,' + r1(p[1]) + 'px)'; }) +
+      fotogramas('afq-l-' + id, pts, function (p) {
+        var x = activa[0] + p[0] - bx, y = activa[1] + p[1] - by;
+        var da = Math.atan2(y, x) - a0;
+        da = Math.atan2(Math.sin(da), Math.cos(da)); /* siempre el giro corto: evita una vuelta entera al cruzar ±180° */
+        return 'rotate(' + r1(da * 180 / Math.PI) + 'deg) scale(' + Math.round(Math.sqrt(x * x + y * y) / l0 * 1000) / 1000 + ')';
+      }) + '</style>';
+  }
+
+  function montaje(app, z, on, mov, id) {
     var d = DATOS[app], c = z.c, o = '', em = '', polos = '';
     var ang = r1(Math.atan2(z.o[1], z.o[0]) * 180 / Math.PI);
     function fuera(dist) { return [c[0] + z.o[0] * dist, c[1] + z.o[1] * dist]; }
@@ -123,19 +151,20 @@ var AFEquipo = (function () {
       o += cable(285, z.a) + cable(345, z.b) + placa(z.a, z.giro) + placa(z.b, z.giro);
       [-14, 0, 14].forEach(function (k) {
         var mx = (z.a[0] + z.b[0]) / 2 - (z.b[1] - z.a[1]) / 50 * k, my = (z.a[1] + z.b[1]) / 2 + (z.b[0] - z.a[0]) / 50 * k;
-        em += trazo('M' + z.a[0] + ' ' + z.a[1] + ' Q' + r1(mx) + ' ' + r1(my * 2 - (z.a[1] + z.b[1]) / 2) + ' ' + z.b[0] + ' ' + z.b[1], AZUL, 3, { 'stroke-dasharray': '7 5', 'class': 'afq-flujo' });
+        em += trazo('M' + z.a[0] + ' ' + z.a[1] + ' Q' + r1(mx) + ' ' + r1(my * 2 - (z.a[1] + z.b[1]) / 2) + ' ' + z.b[0] + ' ' + z.b[1], AZUL, 3, { 'stroke-dasharray': '7 5', 'class': 'afq-vaiven' });
       });
       polos = polo(alejar(z.a, c, 28), true) + polo(alejar(z.b, c, 28), false);
     } else if (app === 'oc-inductiva') {
       var pb = fuera(62), bob = tag('rect', { x: -11, y: -31, width: 22, height: 62, rx: 10, fill: '#D5D9E3', stroke: '#1F2540', 'stroke-width': 2 });
       [-19, -6, 7, 20].forEach(function (y) { bob += tag('circle', { cx: 0, cy: y, r: 5, fill: '#fff', stroke: '#8A4B12', 'stroke-width': 2.5 }); });
       o += cable(320, pb) + pieza('bobina', local(pb, bob));
-      em += local(c, [-14, 0, 14].map(function (y) { return trazo('M48 ' + y + ' H14', VIO, 2.5, { 'stroke-dasharray': '4 5', 'class': 'afq-flujo' }); }).join('')) +
-        tag('ellipse', { cx: c[0], cy: c[1], rx: 20, ry: 14, fill: 'none', stroke: ROJO, 'stroke-width': 3.5, 'stroke-dasharray': '10 5', 'class': 'afq-flujo' });
+      em += local(c, [-14, 0, 14].map(function (y) { return trazo('M48 ' + y + ' H14', VIO, 2.5, { 'stroke-dasharray': '4 5', 'class': 'afq-vaiven' }); }).join('')) +
+        tag('ellipse', { cx: c[0], cy: c[1], rx: 20, ry: 14, fill: 'none', stroke: ROJO, 'stroke-width': 3.5, 'stroke-dasharray': '10 5', 'class': 'afq-vaiven' });
     } else if (app === 'microondas') {
       var pr = fuera(76);
       o += cable(320, pr) + pieza('reflector', local(pr, tag('path', { d: 'M-12 -34 Q30 0 -12 34 Q8 0 -12 -34 Z', fill: '#3E4766', stroke: '#1F2540', 'stroke-width': 2 }) + tag('circle', { cx: -6, cy: 0, r: 4, fill: '#F5A623' })));
-      em += local(c, [20, 33, 46, 59].map(function (x, i) { var h = 16 + i * 5; return trazo('M' + (x + 4) + ' ' + (-h) + ' Q' + (x - 9) + ' 0 ' + (x + 4) + ' ' + h, NAR, 3, { 'class': 'afq-onda', style: 'animation-delay:' + r1((i - 3) * 0.2) + 's' }); }).join(''));
+      /* frentes de onda que salen del reflector, se ensanchan y se apagan al llegar a la zona */
+      em += local(pr, [0, 1, 2, 3].map(function (i) { return pieza('onda', trazo('M-14 -22 Q-28 0 -14 22', NAR, 3.5, { 'class': 'afq-viaja', style: 'animation-delay:' + r1(-i * 0.5) + 's' })); }).join(''));
     } else {
       var res = app === 'tecar-resistiva';
       var activa = fuera(c === SITIOS.lumbar.c ? 24 : 20), retorno = c === SITIOS.lumbar.c ? [416, 262] : fuera(-24);
@@ -144,9 +173,16 @@ var AFEquipo = (function () {
         tag('rect', { x: -7, y: -17, width: 15, height: 34, rx: 6, fill: res ? '#B7C0CF' : '#F2C94C', stroke: '#1F2540', 'stroke-width': 1.5 });
       o += cable(285, fuera(c === SITIOS.lumbar.c ? 70 : 62)) + cable(345, retorno);
       o += pieza('placa-retorno', tag('rect', { x: retorno[0] - 15, y: retorno[1] - 22, width: 30, height: 44, rx: 6, fill: '#3E4766', 'fill-opacity': 0.35, stroke: '#1F2540', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
-      o += pieza('pieza-mano', local(activa, mango));
-      em += trazo('M' + r1(activa[0]) + ' ' + r1(activa[1]) + ' L' + r1(retorno[0]) + ' ' + r1(retorno[1]), '#0F7B8A', 5, { 'stroke-dasharray': '7 5', 'class': 'afq-flujo' });
-      polos = polo(alejar(activa, retorno, 38), true) + polo(alejar(retorno, activa, 34), false);
+      /* el cabezal (con su polo) se mueve sobre la piel y la línea de corriente lo sigue desde la placa de retorno */
+      var anima = on && mov !== 'quieto', tangente = [-z.o[1], z.o[0]];
+      var cabezal = pieza('pieza-mano', local(activa, mango)) + (on ? polo(alejar(activa, retorno, 38), true) : '');
+      o += pieza('cabezal', anima ? '<g class="afq-mueve" style="animation-name:afq-m-' + id + '">' + cabezal + '</g>' : cabezal, { 'data-movimiento': mov });
+      if (anima) o += movimiento(id, mov, activa, retorno, tangente);
+      em += trazo('M' + r1(activa[0]) + ' ' + r1(activa[1]) + ' L' + r1(retorno[0]) + ' ' + r1(retorno[1]), '#0F7B8A', 5,
+        anima ? { 'stroke-dasharray': '7 5', 'vector-effect': 'non-scaling-stroke', 'class': 'afq-enlace',
+          style: 'animation:afq-l-' + id + ' 4s linear infinite,afq-vaiven .8s ease-in-out infinite alternate;transform-origin:' + r1(retorno[0]) + 'px ' + r1(retorno[1]) + 'px' } :
+          { 'stroke-dasharray': '7 5', 'class': 'afq-vaiven' });
+      polos = polo(alejar(retorno, activa, 34), false);
       o += txt(440, 572, 'Cuadro gris punteado: placa de retorno, al otro lado de la zona', { a: 'middle', fs: 14, c: MUTED });
     }
     return o + (on ? pieza('emision', em) + polos : '');
@@ -157,7 +193,7 @@ var AFEquipo = (function () {
     var L = [668, 270], R = 82, d = DATOS[app];
     var o = trazo('M' + (c[0] + 30) + ' ' + (c[1] - 14) + ' L' + L[0] + ' ' + (L[1] - R) + ' M' + (c[0] + 30) + ' ' + (c[1] + 14) + ' L' + L[0] + ' ' + (L[1] + R), NAR, 1.5, { 'stroke-dasharray': '4 4' });
     o += tag('circle', { cx: L[0], cy: L[1], r: R, fill: '#FDF0EA', stroke: '#1F2540', 'stroke-width': 4 });
-    if (on && app === 'oc-inductiva') o += tag('circle', { cx: L[0], cy: L[1], r: R - 12, fill: 'none', stroke: ROJO, 'stroke-width': 3, 'stroke-dasharray': '12 7', 'class': 'afq-flujo' });
+    if (on && app === 'oc-inductiva') o += tag('circle', { cx: L[0], cy: L[1], r: R - 12, fill: 'none', stroke: ROJO, 'stroke-width': 3, 'stroke-dasharray': '12 7', 'class': 'afq-vaiven' });
     [[-30, -40, 40], [28, -38, -65], [-48, 4, -20], [0, 0, 110], [48, 6, 25], [-26, 44, 155], [30, 42, -130]].forEach(function (q) {
       var forma = '<path d="M0 -9 H-9 a9 9 0 0 0 0 18 H0 Z" fill="' + ROJO + '"/><path d="M0 -9 H9 a9 9 0 0 1 0 18 H0 Z" fill="' + AZUL + '"/>' +
         txt(-9, 5, '+', { a: 'middle', c: '#fff', b: true, fs: 13 }) + txt(9, 5, '−', { a: 'middle', c: '#fff', b: true, fs: 13 });
@@ -175,6 +211,7 @@ var AFEquipo = (function () {
   function svg(p) {
     var zona = SITIOS[p.zona] ? p.zona : 'rodilla', app = DATOS[p.aplicacion] ? p.aplicacion : 'oc-capacitiva', on = !!p.encendido;
     var z = SITIOS[zona], d = DATOS[app];
+    var mov = MOVIMIENTOS.some(function (m) { return m[0] === p.movimiento; }) ? p.movimiento : 'circular';
     var nombreZ = ZONAS.filter(function (x) { return x[0] === zona; })[0][1];
     var nombreA = APLICACIONES.filter(function (x) { return x[0] === app; })[0][1];
     var aria = nombreZ + ', ' + nombreA.toLowerCase() + ', equipo ' + (on ? 'encendido' : 'apagado') + '. ' + d.pie + '.';
@@ -182,19 +219,22 @@ var AFEquipo = (function () {
     o += tag('rect', { width: 760, height: 590, fill: '#fff' });
     o += txt(16, 30, nombreZ + ' · ' + nombreA, { fs: 22, b: true }) + txt(16, 56, d.pie, { fs: 17, i: true, c: ACC });
     o += equipo(d, on) + paciente(zona === 'lumbar');
-    o += pieza('zona', tag('circle', { cx: z.c[0], cy: z.c[1], r: 34, fill: NAR, 'fill-opacity': on ? 0.28 : 0.12, stroke: NAR, 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }));
-    o += montaje(app, z, on) + lupa(app, z.c, on);
+    o += pieza('zona', tag('circle', Object.assign({ cx: z.c[0], cy: z.c[1], r: 34, fill: NAR, 'fill-opacity': on ? 0.28 : 0.12, stroke: NAR, 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }, on ? { 'class': 'afq-calor' } : {})));
+    o += montaje(app, z, on, mov, zona + '-' + app + '-' + mov) + lupa(app, z.c, on);
     return o + '</svg>';
   }
 
   var CSS =
-    '.afqsvg .afq-flujo{animation:afq-flujo 1s linear infinite}@keyframes afq-flujo{to{stroke-dashoffset:-24}}' +
-    '.afqsvg .afq-onda{animation:afq-onda .8s ease-in-out infinite alternate}@keyframes afq-onda{from{opacity:1}to{opacity:.2}}' +
+    /* corriente alterna: el campo va y viene (mitad del ciclo en cada sentido, como los polos) */
+    '.afqsvg .afq-vaiven{animation:afq-vaiven .8s ease-in-out infinite alternate}@keyframes afq-vaiven{from{stroke-dashoffset:0}to{stroke-dashoffset:-12}}' +
+    '.afqsvg .afq-viaja{animation:afq-viaja 2s linear infinite}@keyframes afq-viaja{0%{opacity:0;transform:translate(-6px,0) scale(1,.6)}20%{opacity:1}80%{opacity:.8}100%{opacity:0;transform:translate(-58px,0) scale(1,1.6)}}' +
+    '.afqsvg .afq-calor{animation:afq-calor 2.4s ease-in-out infinite alternate}@keyframes afq-calor{from{fill-opacity:.18}to{fill-opacity:.42}}' +
+    '.afqsvg .afq-mueve{animation-duration:4s;animation-timing-function:linear;animation-iteration-count:infinite}' +
     '.afqsvg .afq-a{animation:afq-a 1.6s steps(1) infinite}@keyframes afq-a{0%{opacity:1}50%,100%{opacity:0}}' +
     '.afqsvg .afq-b{animation:afq-b 1.6s steps(1) infinite}@keyframes afq-b{0%{opacity:0}50%,100%{opacity:1}}' +
     '.afqsvg .afq-giro{animation:afq-giro 1.6s ease-in-out infinite}@keyframes afq-giro{0%,10%{transform:rotate(0deg)}50%,60%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}' +
     '@media (prefers-reduced-motion: reduce){.afqsvg *{animation: none!important}}';
 
-  return { ZONAS: ZONAS, APLICACIONES: APLICACIONES, svg: svg, revisar: revisar, agenteDe: agenteDe, consejo: consejo, CSS: CSS };
+  return { ZONAS: ZONAS, APLICACIONES: APLICACIONES, MOVIMIENTOS: MOVIMIENTOS, svg: svg, revisar: revisar, agenteDe: agenteDe, consejo: consejo, CSS: CSS };
 })();
 if (typeof module !== 'undefined') module.exports = AFEquipo;

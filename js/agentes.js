@@ -50,7 +50,7 @@ function porId(lista, id) { return lista.filter(x => x.id === id)[0] || null; }
 /* ===== MARCO DEL LABORATORIO (lo usan Agentes y Dolor) ===== */
 /* Súbela al cambiar cualquier archivo del laboratorio (y el ?v= de sus scripts en los dos index.html):
    así el navegador no mezcla una página guardada con archivos nuevos. */
-const LAB_V = '2';
+const LAB_V = '3';
 function marcoLab(labId, titulo) {
   const f = document.createElement('iframe');
   f.className = 'ag-marco'; f.title = titulo; f.src = 'laboratorio/index.html?embed=1&alto=' + window.innerHeight + '&v=' + LAB_V + '#' + labId; /* alto: para que cada esquema quepa en la pantalla */

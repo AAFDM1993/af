@@ -114,6 +114,7 @@
   var TE =
     '<div class="card" style="grid-column:1/-1"><h2>Equipo y paciente</h2>' +
     seg('afEzona', 'Zona', AFEquipo.ZONAS, 'rodilla') + seg('afEapp', 'Aplicación', AFEquipo.APLICACIONES, 'oc-capacitiva') +
+    seg('afEmov', 'Movimiento del cabezal', AFEquipo.MOVIMIENTOS, 'circular', 'tecar') +
     '<button type="button" class="act" id="afEpoder" aria-pressed="false">Encender equipo</button><div id="afEsvg"></div>' +
     '<div class="res"><b>Antes de aplicar en esta zona, revisa:</b><ul class="l" id="afErevisa"></ul><p id="afEconsejo"></p><p class="note">La lista completa está en la pestaña Seguridad.</p></div></div>';
 
@@ -146,8 +147,9 @@
       } },
       { title: 'Equipo y paciente', html: TE, init: function (root) {
         function $(id) { return root.getElementById('afE' + id); }
-        var p = { zona: 'rodilla', aplicacion: 'oc-capacitiva', encendido: false };
+        var p = { zona: 'rodilla', aplicacion: 'oc-capacitiva', movimiento: 'circular', encendido: false };
         function upd() {
+          $('mov').closest('.row').hidden = AFEquipo.agenteDe(p.aplicacion) !== 'tecar'; /* solo la tecarterapia mueve el cabezal */
           $('svg').innerHTML = AFEquipo.svg(p);
           $('poder').textContent = p.encendido ? 'Apagar equipo' : 'Encender equipo';
           $('poder').setAttribute('aria-pressed', String(p.encendido));
@@ -156,6 +158,7 @@
         }
         U.seg($('zona'), function (v) { p.zona = v; upd(); });
         U.seg($('app'), function (v) { p.aplicacion = v; upd(); });
+        U.seg($('mov'), function (v) { p.movimiento = v; upd(); });
         $('poder').addEventListener('click', function () { p.encendido = !p.encendido; upd(); });
         upd();
       } },
